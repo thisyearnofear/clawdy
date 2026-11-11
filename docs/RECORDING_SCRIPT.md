@@ -32,6 +32,10 @@ captured at 25 fps). Harness: `/tmp/pw/film.mjs` (`ACT=forge-race|preset-race`, 
 cut list `/tmp/pw/build/cut.sh`, assembly `/tmp/pw/build/assemble.sh`, captions
 `/tmp/pw/build/caps.mjs`.
 
+Those `/tmp` paths are historical — the scratch was deleted on Nov 11 after submission to free
+space. What survives is this file, the two mp4s and the `.srt` in `~/Downloads`, and the unlisted
+YouTube copy. Rebuilding a segment means re-recording it, not re-cutting it.
+
 | # | Source | In–out | Rate | What it proves |
 |---|---|---|---|---|
 | 1 | title card | — | — | "Say a world. Watch it get built. Race it." |
