@@ -62,6 +62,35 @@ loudness-normalized (SFX −16 LUFS / music −18 LUFS / ambience −30 LUFS, TP
 ### music/training_calm (90s)
 - prompt: `focused training montage music: steady motivating electronic pulse, calm determination, light optimistic synths, no vocals, loopable`
 
+## Integration design — how this bank is meant to be played
+
+**The crowd is the arena.** Run a crowd state machine driven by match state:
+`crowd_idle_bed` (pre-match/quiet play) → `crowd_anticipation_bed` (final
+minute, close scores, flood rising) → `crowd_eruption` (banking a decisive
+load, match point, photo finish). Crossfade beds over 2–4s; eruptions are
+one-shots over the bed, not a bed replacement. `crowd_gasp` is for steals and
+near-misses — the bump-event data in recordings tells you exactly when;
+`crowd_short_cheer` for smaller moments (clean overtakes, banking).
+
+**`stinger_rank_up` is the most important sound in the game.** Clawdy's loop is
+watch → coach → train → compete — the rank-up is the reward signal that makes
+training feel real. Never let it be masked: duck everything else 6dB under it.
+`stinger_victory`/`stinger_defeat` close matches; `stinger_round_start` opens them.
+
+**Flood audio is a warning system**: `flood_warning` when the siren/forecast
+fires (players should learn to react to it blind), `flood_surge_bed` while
+water is up. Rover contact sounds: `impact_hit` on bumps (scale with
+collision force), `whoosh` on close passes.
+
+**Music split by mode**: `hype_loop_a/b` (alternate, crossfaded) for matches;
+`training_calm` for the Coach & Train studio; `training_room_bed` as the quiet
+pit-garage layer under coaching.
+
+Integration surface: `services/arenaSound.ts` already has the gesture-gated
+Web Audio graph, one-shot dedup, and voice management — extend it rather than
+building parallel plumbing. The Kenney samples it uses now can be swapped for
+these events one-for-one.
+
 ## Provenance & license
 
 - Generated 2026-11-26 under the Sonilo Pro trial on the papaandthejimjams@gmail.com account.
