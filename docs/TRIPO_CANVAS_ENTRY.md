@@ -70,7 +70,7 @@ The exact node chain, credit costs per node, failure modes, and export quality n
 
 ## Outcome — SUBMITTED Nov 27, 2026 ~18:25 UTC (5.5h before deadline)
 
-Entry submitted via the official Tally form. Public canvas link:
+Submitted under the owner's Tripo Studio profile **thepapajams**. Entry submitted via the official Tally form. Public canvas link:
 `https://studio.tripo3d.ai/canvas/share/01a21e0e-41e3-7a2b-947d-fea65e91825c`
 Use case: game-dev. One supporting image uploaded (textured PBR rover screenshot). Results expected Dec 2.
 
