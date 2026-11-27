@@ -65,3 +65,21 @@ Note what this does (lessons applied): the judge is invited to duplicate and rer
 ## What this leaves behind even if it doesn't place
 
 The exact node chain, credit costs per node, failure modes, and export quality notes get recorded back into [LEAGUE_PLAN.md](LEAGUE_PLAN.md)'s Tripo section — that is the reusable asset-production knowledge the Forge v3 migration will use. That artifact is the real reason for entering.
+
+---
+
+## Outcome — SUBMITTED Nov 27, 2026 ~18:25 UTC (5.5h before deadline)
+
+Entry submitted via the official Tally form. Public canvas link:
+`https://studio.tripo3d.ai/canvas/share/01a21e0e-41e3-7a2b-947d-fea65e91825c`
+Use case: game-dev. One supporting image uploaded (textured PBR rover screenshot). Results expected Dec 2.
+
+### What actually happened vs the plan
+
+- **Exports are subscription-gated** — abort gate 3 (export rights) would have failed had it been properly tested in preflight. It was not testable without a finished model; the paywall only appears at the end. Entry was still valid because **judges inspect the workflow in Canvas, not downloaded files** — but Clawdy did not get the reusable GLB/STL artifact. For any future entry: test export rights on a throwaway model first, before spending credits on the real asset.
+- **Node chain as executed:** Generate Image → Multi-view (4 views) → HD Model → Retopology (20k tris) → Retopology pass 2 (baking) → PBR Texture Generation → AI 3D Lab print-repair node present but not executed.
+- **Print repair not executed:** the AI 3D Lab step quoted 95 credits (vs 60 remaining) and had drifted from the goal (it wanted to assemble a "miniature world" diorama, not repair the rover mesh). Correctly skipped per the one-rerun discipline.
+- **The Canvas agent default-suggests expensive full regenerations.** After the HD model it proposed re-running concept+views+HD from scratch (~45+ credits) even though the model was good. Redirecting it through the main textarea ("proceed directly to retopology") worked and saved the budget. Treat every regeneration proposal as a sales upsell; evaluate the actual artifact first.
+- **Credit ledger (actual):** start 200 → −45 multi-view+HD reconstruction (155) → −35 first retopology (120) → −35 second retopology w/ baking (85) → −25 PBR texture generation (60 remaining). Total spend 140 credits on a free-trial balance. Image generation steps appeared free or trial-covered. Retopology was quoted as a 45-credit bundle but charged 35+35 across two passes — watch the per-step deductions, not just the quote.
+- **Quality confirmed:** chunky silhouette consistent across 4 views, textured copper patina (screenshots in /tmp/canvas-views.png, /tmp/canvas-textured.png). 20k tris is above Clawdy's ~8k internal budget — acceptable for a hero asset, noted for the Forge migration.
+- **Redeem code K8FBC3** was never located in the UI. The share dialog does pay 30 credits/day for sharing and 300 credits per referred signup.
