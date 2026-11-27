@@ -1,13 +1,13 @@
 # Tripothon S1 — Clawdy Submission Plan
 
-> **ARCHIVED (Oct 5, 2026 close; winners Oct 25).** This event is over. The active external opportunity is the Victoria VR AI Builder Hackathon 2026 — see [AI_BUILDER_HACKATHON.md](AI_BUILDER_HACKATHON.md). This file is kept as the historical record of track claims, tool-use evidence, and provenance; do not treat its timeline or open items as live.
+> **ARCHIVED (Oct 5, 2026 close; winners Oct 25).** This event is over. Current external-opportunity execution is consolidated in [OPPORTUNITIES.md](OPPORTUNITIES.md). This file is kept as the historical record of track claims, tool-use evidence, and provenance; do not treat its timeline or open items as live.
 
 > **Event:** Tripothon S1 — The 1st World-Building Hackathon (Tripo3D).
 > **Source:** https://developers.tripo3d.ai/en/events/tripothon-s1
 > **Submission window:** Sep 15 – Oct 5, 2026 (online; closes AoE / UTC-12).
 > **Demo Days:** Oct 5–20, 2026 across seven cities. Winner announcement Oct 25, 2026.
 > **Theme:** Build a world as a Gift — for the kid I used to be.
-> **Status:** submission prep; tool-track evidence reviewed Oct 6. Game direction, Tripo supported by direct use, World Labs a candidate pending eligibility confirmation, Heygears excluded until actual tool use is evidenced. Owner is the project lead.
+> **Historical status at close:** submission prep completed; tool-track evidence was reviewed Oct 6. Game direction, Tripo supported by direct use, World Labs a candidate pending eligibility confirmation, Heygears excluded until actual tool use was evidenced. Owner was the project lead.
 
 ## Why Clawdy fits
 

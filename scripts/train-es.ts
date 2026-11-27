@@ -79,7 +79,9 @@ async function main() {
     ...(chassis ? { traits: buildToTraits(baseBuild(chassis), ruleset) } : {}),
     ...(stealSeek ? { opponentTraits } : {}),
   }
-  const pool = workerPool(context, Math.max(1, cpus().length - 1))
+  const workersIndex = process.argv.indexOf('--workers')
+  const workers = workersIndex === -1 ? Math.max(1, cpus().length - 1) : Math.max(1, Number(process.argv[workersIndex + 1]))
+  const pool = workerPool(context, workers)
 
   const config = {
     gens: arg('gens', 30), pairs: arg('pairs', 8), sigma: arg('sigma', 0.08), lr: arg('lr', 1), seed: arg('seed', 7),

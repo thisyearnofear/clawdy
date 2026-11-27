@@ -2,7 +2,7 @@
 
 Goal: turn the single-player Rush demo into a **train-then-compete league**. You pick a chassis, spend a limited budget to shape it, train a brain, then race other players' brains on shared terrain.
 
-Window: Tripothon S1 closed Oct 5 AoE; the active window is the Victoria VR AI Builder Hackathon 2026 — submissions due Nov 11, 16:30 CEST ([AI_BUILDER_HACKATHON.md](AI_BUILDER_HACKATHON.md)). Anything not verified by the freeze is listed as roadmap and never claimed.
+Window: Tripothon S1 and the Victoria VR AI Builder Hackathon are both closed and archived. External-opportunity execution is tracked in [OPPORTUNITIES.md](OPPORTUNITIES.md); this file remains the league implementation plan, not a live hackathon packet. Anything not verified is listed as roadmap and never claimed.
 
 ## Ground rules (apply to every stream)
 
@@ -130,6 +130,38 @@ Status (Oct 5): bodies, resolver, Forge backend and panel, and STL export are la
 
 Open: a human forge on prod with a real account. Closed Oct 5: all three chassis verified loading on prod (`chassis-hauler|scout|raider.glb` each fetched 200 on selection and the champion swaps bodies live); Forge panel renders in the Coach panel on prod; asset board regenerated (`infra/board/board.html` + `trio.html` render source) with chassis/coaching/Forge tiles and league copy; build-log drafts extended through the league, Forge, and balance posts.
 
+Tripo credit and v3 migration update (Nov 27, 2026): the existing Clawdy
+API key shows **18,900 API credits available and 0 frozen** through the v3
+balance endpoint. Those are **developer API credits**, not Tripo Studio or
+Agentic Canvas credits; Canvas budget, export rights, and licence terms must
+be checked inside Studio separately. Never commit the key. The Agentic
+Canvas Workflow Challenge is tracked in [OPPORTUNITIES.md](OPPORTUNITIES.md);
+the larger Clawdy opportunity is to make the existing Forge path current and
+safe before spending more API credits.
+
+- **Migrate before any new player-facing generation.** `convex/forge.ts` and
+  `scripts/tripo-generate.mjs` still target the legacy v2 host
+  (`https://api.tripo3d.ai/v2/openapi`). Tripo documents v3 as current and v2
+  as scheduled for shutdown after Oct 31, 2026. On Nov 27 the v2 balance and
+  validation endpoints still answered locally, so the Nov 26 Cloudflare 1010
+  result was not universal proof of shutdown; treat v2 as deprecated and
+  unreliable either way. Use `https://openapi.tripo3d.ai/v3`,
+  `POST /generation/text-to-model`, and `GET /tasks/{task_id}` (`POST /files`
+  for uploads) per the v2→v3 migration.
+- **Keep the credit controls.** The 2-per-account and 2,000-credit global
+  Forge caps are product safety rails, not a mistake to remove because the
+  API balance is large. Raise them only as an explicit owner decision with
+  demand evidence.
+- **Spend on quality only after the migration pilot.** Run one low-cost v3
+  Forge pilot end to end, verify GLB orientation/size/render/failure refund,
+  then decide whether newer models or multi-view inputs justify replacing
+  the current chassis assets. Do not regenerate working assets merely
+  because credits exist.
+- **Challenge angle:** the narrow game-plus-print Canvas workflow and its
+  abort gates live in [OPPORTUNITIES.md](OPPORTUNITIES.md). Do not demonstrate
+  the whole training league in one canvas, and do not expose private prompts,
+  keys, or unreleased IP in a public project.
+
 Acceptance:
 - Each chassis renders on prod, verified by the harness. (Done Oct 5: hauler, scout, and raider each fetched their GLB with HTTP 200 on build selection and the champion body swapped live.)
 - Forge fails safely: limit reached, Tripo error, and cap reached each show a clear message. (Messages, refunds and the stranded-poll recovery are covered by tests; the stranded-poll recovery was also seen against real Tripo locally; the messages have not been seen in the UI.)
@@ -195,7 +227,7 @@ Merge order for conflicts: A (types and sim) → B and C (consumers) → D (asse
 - **Balance.** One chassis may dominate. We ship what the data shows and say so. Scope is capped at 3 chassis, 4 modules, and a small stat budget.
 - **Brain compatibility.** Mitigated by the optional observation field and the champion regression test.
 - **Contact rules in Rush.** The largest sim change. It is the first thing cut if it threatens the pins, and those axes are then labelled roadmap.
-- **Forge cost and abuse.** Per-account limit plus a global cap. Tripo had 24,440 credits at last check.
+- **Forge cost and abuse.** Per-account limit plus a global cap. Re-check the v3 API balance before budgeting; API credits do not imply Studio/Canvas budget.
 - **Parallel edits.** Streams touch different files. Shared files (`schema.ts`, `ArenaWorldView.tsx`, `mint-assets.json`) get short-lived branches and quick rebases.
 
 ## Manual items for the project owner

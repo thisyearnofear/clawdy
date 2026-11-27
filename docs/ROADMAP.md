@@ -128,7 +128,8 @@ Validated JSON checkpoint import/export and frozen Match weights are implemented
 | Cargo/flood icons + asset credits | `components/workbench/ViewportHud.tsx` + `public/assets/asset-credits.json` |
 | League auth / brains / challenges / rounds / replay library | `convex/auth.ts` + `convex/league.ts` + `convex/leagueRun.ts` + `services/ladderRunner.ts` |
 | Product authority | `docs/HACKATHON.md` |
-| AI Builder Hackathon window (active) | `docs/AI_BUILDER_HACKATHON.md` |
+| External opportunity portfolio | `docs/OPPORTUNITIES.md` |
+| Victoria VR AI Builder window (archived; no placement) | `docs/AI_BUILDER_HACKATHON.md` |
 | Tripothon S1 window (archived) | `docs/TRIPOTHON.md` |
 | Deploy / Convex | `docs/DEPLOY.md` |
 

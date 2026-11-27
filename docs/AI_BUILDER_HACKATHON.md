@@ -1,11 +1,14 @@
-# Victoria VR AI Builder Hackathon 2026 — Clawdy Plan
+# Victoria VR AI Builder Hackathon 2026 — Archived Clawdy Plan
+
+> **ARCHIVED — outcome recorded Nov 27, 2026.** Clawdy was submitted on Nov 11, 2026 at 14:48:44 UTC and **did not win or place** when winners were announced on Nov 25. This file is now the historical record of the build-period plan, submission packet, evidence, and risk register. Do not treat its timeline, freeze instructions, or registration notes as live work. Current external-opportunity execution is consolidated in [OPPORTUNITIES.md](OPPORTUNITIES.md).
+>
+> **Post-mortem status:** complete (Nov 27, 2026). Winners researched from the official posts; four open-source repos found and studied (Theras AI, Refloor, PromptGoldberg, Agerous, Incant Online). The comparison table, lessons, and reusable techniques live in [OPPORTUNITIES.md](OPPORTUNITIES.md#victoria-vr-ai-builder-hackathon-archive).
 
 > **Event:** AI Builder Hackathon 2026 (Victoria VR).
 > **Source (build-period brief):** https://victoriavr.com/news/ai-builder-hackathon-2026-the-building-period-2042daf3
 > **Build period:** Sep 11 – Nov 11, 2026. **Submission deadline:** Nov 11, 2026, 16:30 CEST.
 > **Winners:** Nov 25, 2026. **Prize pool:** €20,000 (1st €10k, 2nd €5k, 3rd €3k, 4th €1.5k, 5th €500).
-> **Status:** ACTIVE — this is the only open external opportunity. [TRIPOTHON.md](TRIPOTHON.md) is closed and archived.
-> **Registration:** the registration period closed; early-benefit participants were contacted by email. Confirm our registered/eligible status before submitting.
+> **Historical registration note:** the registration period closed before submission; eligibility was confirmed during the build window and the entry was submitted.
 
 ## The challenge, in their words
 
@@ -28,7 +31,7 @@ Clawdy's spine is literally natural language → working logic → observable be
 - The NL understanding is now real: four key-gated LLM translators (`/api/arena-intent`, `/api/coach-intent`, `/api/doctrine`, `/api/caster`) with bounded client-side resolvers and deterministic fallbacks. It is still a *bounded* contract — the LLM proposes, resolvers dispose — frame it as "plain language compiles to validated structures," not "prompt-to-anything."
 - The arena *terrain* is authored, not prompt-generated (the Marble-generated first arena was retired Sep 26; see git history). But plain language now **re-parameters the 3D scene live**: Describe this Clash remakes floods, core placement/values, duration and the rival on the pinned world — the "3D scenes" half of the rule is parameterization with a playability proof, not geometry generation. Forge adds a bounded free-text descriptor so words also shape the champion's body.
 - Judge-facing risk (now reduced, not removed): "autonomous agents" + "AI-generated gameplay systems" remain our strongest named directions; lead with them *and* the describe-the-arena beat.
-- Structural gaps identified in the Nov 10 post-Tracks-A–D review — the world is still authored, the entry still reads as a game, and the payoff is too deep — are addressed by **[Winning plan II](#winning-plan-ii--prompt-to-world-certified-nov-10-5-people)** (Tracks F–I), which is the active plan.
+- Structural gaps identified in the Nov 10 post-Tracks-A–D review — the world is still authored, the entry still reads as a game, and the payoff is too deep — are addressed by **[Winning plan II](#winning-plan-ii--prompt-to-world-certified-nov-10-5-people)** (Tracks F–I), which was the final build-window plan.
 
 **Positioning line:** *an AI-native training league where plain language becomes working logic — you coach a rover in words, its weights actually change, and you watch the 3D arena prove whether your coaching held.*
 
@@ -102,7 +105,7 @@ compiles, weights train, the rover visibly does the dumb thing described → the
 Prompt-to-world, working logic, and autonomous agents in ~90 seconds, with receipts
 (held-out board, replay links) no other entry will have.
 
-### Timeline (~20h remaining, deadline Nov 11 16:30 CEST)
+### Build-window timeline (historical; deadline was Nov 11 16:30 CEST)
 
 | Hours | Milestone |
 | --- | --- |
@@ -658,7 +661,7 @@ form has no picker (see packet table).
   sentence, Forge chassis generation via Tripo, World Labs Spark splats, Convex
   server-run ladder with replay-verified results.
 
-## Remaining timeline (deadline Nov 11, 16:30 CEST)
+## Build-window remaining timeline (historical; deadline was Nov 11, 16:30 CEST)
 
 | When | Milestone |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 Date: 2026-10-01 · Target: Tripothon hackathon, live demo · Status: DRAFT for review (no code changed)
 
-> Note (Nov 10, 2026): Tripothon S1 is closed. The active event is the Victoria VR AI Builder Hackathon 2026 — see [../AI_BUILDER_HACKATHON.md](../AI_BUILDER_HACKATHON.md).
+> Note (Nov 27, 2026): Tripothon S1 and the Victoria VR AI Builder Hackathon are both closed. Current external-opportunity execution is consolidated in [../OPPORTUNITIES.md](../OPPORTUNITIES.md); this file is a historical design draft, not a live event plan.
 
 ## TL;DR
 

@@ -43,7 +43,9 @@ async function main() {
   if (ruleset !== undefined && (ruleset as string) !== 'skirmish') throw new Error('--ruleset must be skirmish')
   if (ruleset && !chassis) throw new Error('--ruleset needs --chassis')
   const context: EsContext = { rushBase, opponents, ...(chassis ? { traits: buildToTraits(baseBuild(chassis), ruleset) } : {}) }
-  const pool = workerPool(context, Math.max(1, cpus().length - 1))
+  const workersIndex = process.argv.indexOf('--workers')
+  const workers = workersIndex === -1 ? Math.max(1, cpus().length - 1) : Math.max(1, Number(process.argv[workersIndex + 1]))
+  const pool = workerPool(context, workers)
 
   const seeds = Array.from({ length: variants }, (_, index) => 9001 + index)
   const run = async (checkpoint: PolicyCheckpoint) => {

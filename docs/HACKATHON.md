@@ -382,7 +382,8 @@ Do not claim that:
 - [DEPLOY.md](DEPLOY.md): release and configuration gates, not a legacy chain deployment recipe.
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md): two-minute evidence-first presentation.
 - [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md): unchecked release criteria until verified.
-- [AI_BUILDER_HACKATHON.md](AI_BUILDER_HACKATHON.md): Victoria VR AI Builder Hackathon 2026 — the active opportunity plan, submission packet, and risk register.
+- [OPPORTUNITIES.md](OPPORTUNITIES.md): active external-opportunity portfolio, deadline sequencing, reuse rules, and post-mortem intake.
+- [AI_BUILDER_HACKATHON.md](AI_BUILDER_HACKATHON.md): Victoria VR AI Builder Hackathon 2026 — archived submission packet and evidence record; no win or placement.
 - [TRIPOTHON.md](TRIPOTHON.md): Tripothon S1 (Tripo3D) — closed and archived; kept for track-claim and tool-use provenance.
 - [eval-holdout.json](eval-holdout.json): held-out evaluation results (safe collector vs trained champion).
 
