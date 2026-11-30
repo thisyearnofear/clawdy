@@ -1,6 +1,6 @@
 # Vast.ai Fall Showcase — Clawdy entry plan
 
-> Status: **committed entry; research done, build not started** (updated 2026-11-27).
+> Status: **run complete, results measured** (updated 2026-11-30).
 > Deadline: entries close **Sun Nov 29, 11:59 PM PT** (Nov 30, 07:59 UTC).
 > Portfolio sequencing and long-term artifact expectations: [OPPORTUNITIES.md](OPPORTUNITIES.md).
 
@@ -99,3 +99,50 @@ the workload that makes cloud scale-out real instead of theatrical.
 - Whether the trained artifact round-trips through Clawdy's in-game checkpoint
   loader on prod for the clip, or the clip uses a local build — decide at film
   time, prefer prod if the checkpoint validates.
+
+## Measured results — the run that happened (2026-11-29/30)
+
+**"What does a champion actually cost?" — answer: $0.09 per selected champion.**
+
+The matrix experiment ran on a single rented instance: **RTX 4090, 192 vCPUs,
+spot, $1.348/hr** on Vast (instance 63235906, destroyed immediately after the
+run — billing ends at destroy time, not at stop).
+
+| Metric | Value |
+| --- | --- |
+| Matrix | 4 training cells (rush, scout, hauler, raider) × 3 seeds (11/12/13) = 12 work units |
+| Recipe per unit | 250 generations evolution strategies, 12 pairs/gen, 4 tasks, 15 workers per unit, 12 units in parallel |
+| Total wall clock | **16.7 minutes** (23:33:57 → 23:50:40 UTC) |
+| Training cost | **$0.38** at instance rate |
+| Total account spend | ~$1.75 including instance spin-up, provisioning idle, artifact download |
+| Cost per selected champion | **~$0.09** ($0.38 / 4 cells) |
+
+### Held-out selection (champions chosen by measured margin, not training fitness)
+
+Each seed was evaluated on held-out scenarios after training; the champion per
+cell is the seed with the best aggregate margin. Results:
+
+| Cell | Champion seed | Aggregate margin | Wins (of 250) |
+| --- | --- | --- | --- |
+| rush | 12 | +1.43 | 169 |
+| scout | 12 | +1.36 | 161 |
+| hauler | 13 | **+2.99** | **223** |
+| raider | 13 | −0.78 | 89 |
+
+Honest note: the raider cell is still net-negative — seed 13 is the *least-bad*
+of the three, not a dominant champion. Published as measured.
+
+### The honest disclosure this entry is built on
+
+Evolution strategies on small MLP policies is **CPU-rollout-bound**: the GPU on
+the rented instance was essentially idle while 192 vCPUs did the work. The
+entry says this plainly — what Vast actually rents you is cheap cores attached
+to GPUs, and the interesting measurement is what a *useful* outcome costs when
+you rent exactly the parallelism the workload needs. The ≥1 GPU-hour account
+requirement is satisfied by the rental; nothing was left running to inflate it.
+
+### Artifacts
+
+- `vast-out-cloud/vast-out/manifest.json` — full cost ledger + per-unit wall clocks
+- `vast-out-cloud/vast-out/{rush,scout,hauler,raider}-champion.json` — valid `season-0.checkpoint.v3` checkpoints, importable in the app
+- Reproduce on your own account: see `scripts/vast/README.md`

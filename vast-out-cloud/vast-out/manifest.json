@@ -1,0 +1,317 @@
+{
+  "startedAt": "2026-11-29T23:33:57.657Z",
+  "finishedAt": "2026-11-29T23:50:40.359Z",
+  "host": {
+    "cpus": 192,
+    "parallel": 12,
+    "workersPerUnit": 15
+  },
+  "config": {
+    "gens": 250,
+    "pairs": 12,
+    "tasks": 4,
+    "seeds": [
+      11,
+      12,
+      13
+    ]
+  },
+  "totalWallClockMs": 1002693,
+  "units": [
+    {
+      "unit": "rush-s12",
+      "cell": "rush",
+      "seed": 12,
+      "checkpointPath": "vast-out/rush-s12.json",
+      "wallClockMs": 670329,
+      "exitCode": 0
+    },
+    {
+      "unit": "rush-s11",
+      "cell": "rush",
+      "seed": 11,
+      "checkpointPath": "vast-out/rush-s11.json",
+      "wallClockMs": 676457,
+      "exitCode": 0
+    },
+    {
+      "unit": "rush-s13",
+      "cell": "rush",
+      "seed": 13,
+      "checkpointPath": "vast-out/rush-s13.json",
+      "wallClockMs": 679692,
+      "exitCode": 0
+    },
+    {
+      "unit": "hauler-s13",
+      "cell": "hauler",
+      "seed": 13,
+      "checkpointPath": "vast-out/hauler-s13.json",
+      "wallClockMs": 705652,
+      "exitCode": 0
+    },
+    {
+      "unit": "hauler-s12",
+      "cell": "hauler",
+      "seed": 12,
+      "checkpointPath": "vast-out/hauler-s12.json",
+      "wallClockMs": 716965,
+      "exitCode": 0
+    },
+    {
+      "unit": "hauler-s11",
+      "cell": "hauler",
+      "seed": 11,
+      "checkpointPath": "vast-out/hauler-s11.json",
+      "wallClockMs": 719422,
+      "exitCode": 0
+    },
+    {
+      "unit": "scout-s11",
+      "cell": "scout",
+      "seed": 11,
+      "checkpointPath": "vast-out/scout-s11.json",
+      "wallClockMs": 747370,
+      "exitCode": 0
+    },
+    {
+      "unit": "scout-s12",
+      "cell": "scout",
+      "seed": 12,
+      "checkpointPath": "vast-out/scout-s12.json",
+      "wallClockMs": 748091,
+      "exitCode": 0
+    },
+    {
+      "unit": "scout-s13",
+      "cell": "scout",
+      "seed": 13,
+      "checkpointPath": "vast-out/scout-s13.json",
+      "wallClockMs": 752050,
+      "exitCode": 0
+    },
+    {
+      "unit": "raider-s12",
+      "cell": "raider",
+      "seed": 12,
+      "checkpointPath": "vast-out/raider-s12.json",
+      "wallClockMs": 850760,
+      "exitCode": 0
+    },
+    {
+      "unit": "raider-s11",
+      "cell": "raider",
+      "seed": 11,
+      "checkpointPath": "vast-out/raider-s11.json",
+      "wallClockMs": 855495,
+      "exitCode": 0
+    },
+    {
+      "unit": "raider-s13",
+      "cell": "raider",
+      "seed": 13,
+      "checkpointPath": "vast-out/raider-s13.json",
+      "wallClockMs": 857228,
+      "exitCode": 0
+    }
+  ],
+  "cells": [
+    {
+      "cell": "rush",
+      "seeds": [
+        {
+          "seed": 12,
+          "margins": {
+            "safe": -0.12,
+            "greedy": 0.82,
+            "weather": -0.48,
+            "poach": 4.56,
+            "starter": 2.38
+          },
+          "aggregateMargin": 1.432,
+          "wins": 169,
+          "matches": 250,
+          "wallClockMs": 11529
+        },
+        {
+          "seed": 11,
+          "margins": {
+            "safe": -0.18,
+            "greedy": 0.8,
+            "weather": -0.42,
+            "poach": 4.3,
+            "starter": 2.34
+          },
+          "aggregateMargin": 1.3679999999999999,
+          "wins": 169,
+          "matches": 250,
+          "wallClockMs": 11339
+        },
+        {
+          "seed": 13,
+          "margins": {
+            "safe": -0.56,
+            "greedy": 0.36,
+            "weather": 0,
+            "poach": 4.12,
+            "starter": 0.24
+          },
+          "aggregateMargin": 0.8320000000000001,
+          "wins": 149,
+          "matches": 250,
+          "wallClockMs": 11447
+        }
+      ],
+      "selectedSeed": 12,
+      "championPath": "vast-out/rush-champion.json"
+    },
+    {
+      "cell": "scout",
+      "seeds": [
+        {
+          "seed": 11,
+          "margins": {
+            "safe": -1.44,
+            "greedy": -1.92,
+            "weather": -1.94,
+            "poach": 4.6,
+            "starter": 0.02
+          },
+          "aggregateMargin": -0.13600000000000004,
+          "wins": 115,
+          "matches": 250,
+          "wallClockMs": 13259
+        },
+        {
+          "seed": 12,
+          "margins": {
+            "safe": 0.94,
+            "greedy": -0.86,
+            "weather": -0.24,
+            "poach": 6.32,
+            "starter": 0.66
+          },
+          "aggregateMargin": 1.364,
+          "wins": 161,
+          "matches": 250,
+          "wallClockMs": 13126
+        },
+        {
+          "seed": 13,
+          "margins": {
+            "safe": 0.32,
+            "greedy": 0.24,
+            "weather": -0.72,
+            "poach": 3.1,
+            "starter": 0.26
+          },
+          "aggregateMargin": 0.64,
+          "wins": 103,
+          "matches": 250,
+          "wallClockMs": 12968
+        }
+      ],
+      "selectedSeed": 12,
+      "championPath": "vast-out/scout-champion.json"
+    },
+    {
+      "cell": "hauler",
+      "seeds": [
+        {
+          "seed": 13,
+          "margins": {
+            "safe": 2.8,
+            "greedy": 2.06,
+            "weather": 0.38,
+            "poach": 3.92,
+            "starter": 5.78
+          },
+          "aggregateMargin": 2.9880000000000004,
+          "wins": 223,
+          "matches": 250,
+          "wallClockMs": 11899
+        },
+        {
+          "seed": 12,
+          "margins": {
+            "safe": 2.26,
+            "greedy": 0.86,
+            "weather": 0.08,
+            "poach": 4.42,
+            "starter": 6.56
+          },
+          "aggregateMargin": 2.836,
+          "wins": 199,
+          "matches": 250,
+          "wallClockMs": 11579
+        },
+        {
+          "seed": 11,
+          "margins": {
+            "safe": 2.32,
+            "greedy": 0.86,
+            "weather": 0.08,
+            "poach": 4.32,
+            "starter": 6.56
+          },
+          "aggregateMargin": 2.8280000000000003,
+          "wins": 200,
+          "matches": 250,
+          "wallClockMs": 11803
+        }
+      ],
+      "selectedSeed": 13,
+      "championPath": "vast-out/hauler-champion.json"
+    },
+    {
+      "cell": "raider",
+      "seeds": [
+        {
+          "seed": 12,
+          "margins": {
+            "safe": -3.1,
+            "greedy": -2.4,
+            "weather": -3.32,
+            "poach": 4.56,
+            "starter": 0
+          },
+          "aggregateMargin": -0.8520000000000001,
+          "wins": 87,
+          "matches": 250,
+          "wallClockMs": 12148
+        },
+        {
+          "seed": 11,
+          "margins": {
+            "safe": -3.1,
+            "greedy": -2.4,
+            "weather": -3.6,
+            "poach": 4.34,
+            "starter": 0
+          },
+          "aggregateMargin": -0.952,
+          "wins": 84,
+          "matches": 250,
+          "wallClockMs": 12238
+        },
+        {
+          "seed": 13,
+          "margins": {
+            "safe": -2.62,
+            "greedy": -2.3,
+            "weather": -3.5,
+            "poach": 4.5,
+            "starter": 0
+          },
+          "aggregateMargin": -0.784,
+          "wins": 89,
+          "matches": 250,
+          "wallClockMs": 12099
+        }
+      ],
+      "selectedSeed": 13,
+      "championPath": "vast-out/raider-champion.json"
+    }
+  ],
+  "instanceCostPerHourUsd": 1.348
+}
