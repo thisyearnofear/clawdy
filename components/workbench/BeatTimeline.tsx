@@ -8,6 +8,7 @@
  * render as shaded spans.
  */
 import { MOMENT_LABELS, MOMENT_LEAD_TICKS, type MatchMoment } from '../../services/matchTimeline'
+import { ticksAsSeconds } from './readouts'
 import styles from '../environment/ArenaScene.module.css'
 
 const PIP_CLASS: Record<string, string> = {
@@ -44,8 +45,8 @@ export function BeatTimeline({ moments, floods, tick, durationTicks, onJump }: {
           type="button"
           className={`${styles.beatPip} ${PIP_CLASS[moment.kind] ?? styles.beatPip}`}
           style={{ left: pct(moment.tick) }}
-          title={`${MOMENT_LABELS[moment.kind]} · ${(moment.tick / 20).toFixed(1)}s`}
-          aria-label={`Jump to ${MOMENT_LABELS[moment.kind]} at ${(moment.tick / 20).toFixed(1)} seconds`}
+          title={`${MOMENT_LABELS[moment.kind]} · ${ticksAsSeconds(moment.tick)}`}
+          aria-label={`Jump to ${MOMENT_LABELS[moment.kind]} at ${ticksAsSeconds(moment.tick)}`}
           onClick={() => onJump(Math.max(0, moment.tick - MOMENT_LEAD_TICKS[moment.kind]))}
         />
       ))}

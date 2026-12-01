@@ -165,6 +165,12 @@ export function CoachPanel({
           </button>
         </div>
 
+        {approvedCount > 0 && phase === 'running' && !coachingLocked && (
+          <p className={styles.correctionNote} role="status">
+            Training unlocks at full time. Finish this run, or skip ahead from the clock controls.
+          </p>
+        )}
+
         <div className={styles.examplesList}>
           {examples.length === 0 ? (
             <div className={styles.exampleEmpty}>

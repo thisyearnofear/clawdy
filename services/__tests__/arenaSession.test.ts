@@ -67,6 +67,18 @@ describe('application episode session', () => {
     session.dispose()
   })
 
+  it('keeps match time proportional to wall time within the per-frame cap', () => {
+    const { session } = setup()
+    session.start()
+    // Four frames each carrying exactly one cap of debt (5 ticks at 1×).
+    // One second of wall time must become one second of match time — the
+    // per-frame budget bounds work per pump, it must not stretch the match.
+    for (let i = 0; i < 4; i++) session.advanceMicroseconds(250000)
+    expect(session.getSnapshot().episode.tick).toBe(20)
+    expect(session.getSnapshot().phase).toBe('finished')
+    session.dispose()
+  })
+
   it('keeps liveEpisode fresh while throttling React HUD publishes', () => {
     const { session } = setup()
     const notify = vi.fn()

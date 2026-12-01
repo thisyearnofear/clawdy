@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('../../components/ConvexClientProvider', () => ({ ConvexLineageBadge: () => null }))
 
 import { CoachPanel } from '../../components/workbench/CoachPanel'
+import { ticksAsSeconds } from '../../components/workbench/readouts'
 import { BuildScreen } from '../../components/workbench/BuildScreen'
 import { TrainingControls } from '../../components/workbench/TrainingControls'
 import { LessonComparison } from '../../components/workbench/LessonComparison'
@@ -87,6 +88,28 @@ describe('CoachPanel hierarchy', () => {
     const html = coachPanel({ isTraining: true, approvedCount: 2, trainMessage: 'Teaching from the approved notes…' })
     expect(html).toContain('Training…')
     expect(html).toContain('Teaching from the approved notes…')
+  })
+
+  it('states the training unlock while approved lessons wait on a live run', () => {
+    const html = coachPanel({ approvedCount: 3, phase: 'running' })
+    expect(html).toContain('Training unlocks at full time. Finish this run, or skip ahead from the clock controls.')
+  })
+
+  it('hides the unlock note before the run or in a scored match', () => {
+    // The Train button tooltip names the lock in every phase; the note is
+    // the sentence pointing at the clock controls.
+    expect(coachPanel({ approvedCount: 3, phase: 'ready' })).not.toContain('skip ahead from the clock controls')
+    expect(coachPanel({ approvedCount: 0, phase: 'running' })).not.toContain('skip ahead from the clock controls')
+    expect(coachPanel({ approvedCount: 3, phase: 'running', coachingLocked: true })).not.toContain('skip ahead from the clock controls')
+  })
+})
+
+describe('ticksAsSeconds', () => {
+  it('renders simulation ticks as wall-clock seconds', () => {
+    expect(ticksAsSeconds(0)).toBe('0.0 s')
+    expect(ticksAsSeconds(10)).toBe('0.5 s')
+    expect(ticksAsSeconds(20)).toBe('1.0 s')
+    expect(ticksAsSeconds(40)).toBe('2.0 s')
   })
 })
 

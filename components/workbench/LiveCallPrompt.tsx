@@ -3,7 +3,7 @@
 import { Compass, X } from 'lucide-react'
 import type { LiveCallContext } from '../../services/liveCall'
 import styles from '../environment/ArenaScene.module.css'
-import { friendlyActionLabel } from './readouts'
+import { friendlyActionLabel, ticksAsSeconds } from './readouts'
 
 /**
  * The mid-race coaching verb. Appears once per unranked run at a decision tick
@@ -41,7 +41,7 @@ export function LiveCallPrompt({
             onClick={() => onCall(option.edgeId)}
           >
             <span>{option.label}</span>
-            <small>{option.travelTicks} ticks</small>
+            <small>{ticksAsSeconds(option.travelTicks)}</small>
           </button>
         ))}
       </div>

@@ -1,4 +1,4 @@
-import type { ArenaAction, ArenaAgentState, ArenaObservation } from '../../services/arenaEpisode'
+import { ARENA_RULES, type ArenaAction, type ArenaAgentState, type ArenaObservation } from '../../services/arenaEpisode'
 import { formatDecisionCaption } from '../../services/decisionCaption'
 import type { CollectorStrategy } from '../../services/arenaPolicy'
 import { POLICY_SCHEMA_VERSION, type PolicyCheckpoint } from '../../services/policyModel'
@@ -115,4 +115,13 @@ export function describeArenaDecision(
   if (outcome.action?.type === 'collect') return 'Collected an energy core.'
   if (outcome.action?.type === 'drain') return 'Spent energy to clear the low routes.'
   return 'Observing the next opportunity.'
+}
+
+/**
+ * Simulation ticks as wall-clock seconds. Ticks are an internal unit (50 ms
+ * each); a player choosing between routes is weighing fractions of a second,
+ * so that is what the workbench shows them.
+ */
+export function ticksAsSeconds(ticks: number): string {
+  return `${((ticks * ARENA_RULES.stepMs) / 1000).toFixed(1)} s`
 }

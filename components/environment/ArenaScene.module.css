@@ -131,7 +131,7 @@
 .scorebug strong { font-size: 15px; letter-spacing: -0.02em; }
 .scorebug .you { color: #2b5c33; }
 .scorebug .foe { color: #8a5a24; }
-.scorebug .sep { color: #8a9387; }
+.scorebug .sep { color: #657067; }
 .scorebug .floodWarn { color: #165d75; background: #d8edf2; padding: 2px 6px; border-radius: 3px; }
 .scorebug .drained { color: #2b5c33; background: #dde9d4; padding: 2px 6px; border-radius: 3px; }
 .hudIcon { display: inline-block; width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; background: currentColor; -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: contain; mask-size: contain; }
@@ -287,7 +287,7 @@
 .agentStats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
 .agentStats dt { font-size: 9px; color: var(--muted); margin-bottom: 5px; }
 .agentStats dd { margin: 0; font: 15px var(--font-geist-mono), monospace; }
-.agentStats small { color: #8a9387; font-size: 10px; }
+.agentStats small { color: #657067; font-size: 10px; }
 .decision { margin: 12px -13px 0; padding: 10px 13px; min-height: 44px; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.5; color: #657467; }
 .ruleCard { margin-top: auto; padding-top: 1px; }
 .ruleCard > strong { font-size: 11px; font-weight: 600; }
@@ -814,7 +814,7 @@ a.secondaryButton { text-decoration: none; }
 .bootProgress { display: flex; flex-direction: column; gap: 12px; width: min(100%, 360px); }
 .bootLine { width: 100%; height: 3px; border-radius: 999px; background: linear-gradient(90deg, #789965, #e3e9d9); transform-origin: left center; animation: bootSweep 2.2s ease-in-out infinite; }
 .bootLine[data-stage='3'] { animation: none; transform: scaleX(1); background: #6a8d61; }
-.bootSteps { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; font: 10px var(--font-geist-mono), monospace; letter-spacing: 0.08em; color: #9aa498; }
+.bootSteps { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; font: 10px var(--font-geist-mono), monospace; letter-spacing: 0.08em; color: #657067; }
 .bootSteps li[data-done='true'] { color: var(--ink); }
 .stageEnter { animation: stageIn 420ms ease both; }
 .hintEnter { animation: hintIn 360ms ease both; }
