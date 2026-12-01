@@ -23,6 +23,9 @@ export const POLICY_LABELS: Record<CollectorStrategy, string> = {
 }
 
 export const PLAY_HINT_KEY = 'clawdy_play_hint_v1'
+export const FIRST_CLASH_KEY = 'clawdy_first_clash_v1'
+export const PROVED_KEY = 'clawdy_proved_v1'
+export const PROVE_HANDOFF_KEY = 'clawdy_prove_handoff_v1'
 export const COACH_NUDGE_KEY = 'clawdy_coach_nudge_v1'
 export const COACH_ANYTIME_KEY = 'clawdy_coach_anytime_v1'
 export const COACH_MISTAKE_KEY = 'clawdy_coach_mistake_v1'
@@ -45,6 +48,28 @@ export function markHintDismissed(): void {
     window.sessionStorage.setItem(PLAY_HINT_KEY, '1')
   } catch { /* private mode: the hint just comes back next visit */ }
 }
+
+function readFlag(key: string): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(key) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markFlag(key: string): void {
+  try {
+    window.localStorage.setItem(key, '1')
+  } catch { /* private mode: first-run behaviors just repeat next visit */ }
+}
+
+export const readFirstClashStarted = (): boolean => readFlag(FIRST_CLASH_KEY)
+export const markFirstClashStarted = (): void => markFlag(FIRST_CLASH_KEY)
+export const readProved = (): boolean => readFlag(PROVED_KEY)
+export const markProved = (): void => markFlag(PROVED_KEY)
+export const readProveHandoffShown = (): boolean => readFlag(PROVE_HANDOFF_KEY)
+export const markProveHandoffShown = (): void => markFlag(PROVE_HANDOFF_KEY)
 
 export function actionsEqual(a: ArenaAction, b: ArenaAction): boolean {
   if (a.type !== b.type) return false

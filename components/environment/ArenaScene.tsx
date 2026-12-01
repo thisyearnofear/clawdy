@@ -50,6 +50,7 @@ import {
 import {
   getChampionLook,
   loadChampionIdentity,
+  normalizeChampionName,
   saveChampionIdentity,
   type ChampionIdentity,
 } from '../../services/championIdentity'
@@ -114,7 +115,7 @@ import { buildStealStoryboard, detectFullLoadSteal, type StealStoryboard } from 
 import { requestStealClip, stubStealClip, type StealClipResult } from '../../services/stealHighlightClip'
 import { formatDecisionCaption, perkTelegraphMoment, playerDoorLabel, PLAYER_DOOR_COPY } from '../../services/decisionCaption'
 import { courseForRuleset, isSkirmishUnlocked, skirmishDisclosure, subscribeSkirmishUnlock, unlockSkirmish } from '../../services/workbenchRuleset'
-import { actionsEqual, COACH_ANYTIME_KEY, COACH_MISTAKE_KEY, COACH_NUDGE_KEY, friendlyActionLabel, isExecutableCheckpoint, markHintDismissed, readHintDismissed, routeLabel, stationLabel } from '../workbench/readouts'
+import { actionsEqual, COACH_ANYTIME_KEY, COACH_MISTAKE_KEY, COACH_NUDGE_KEY, friendlyActionLabel, isExecutableCheckpoint, markFirstClashStarted, markHintDismissed, markProved, markProveHandoffShown, readFirstClashStarted, readHintDismissed, readProved, readProveHandoffShown, routeLabel, stationLabel } from '../workbench/readouts'
 import styles from './ArenaScene.module.css'
 
 const WorldView = dynamic(() => import('./ArenaWorldView'), { ssr: false })
@@ -1287,6 +1288,7 @@ function Workbench({
     // Compete handoff ("Controls off…") only when the held-out match begins —
     // not on idle Match toggle, and not when merely resuming a pause.
     if (playMode === 'compete' && !resuming) {
+      markProved()
       setModeBanner({ mode: 'compete', handoff: true })
       if (modeBannerTimer.current) window.clearTimeout(modeBannerTimer.current)
       modeBannerTimer.current = window.setTimeout(() => setModeBanner(null), 1100)
@@ -1295,6 +1297,19 @@ function Workbench({
   }
   const startMatchRef = useRef(primaryAction)
   useEffect(() => { startMatchRef.current = primaryAction })
+  // First-run default: drop straight into an unranked Clash. The doors stay
+  // visible but nothing requires a choice before play; audio joins on the
+  // first gesture (the sound engine creates its context from one). Never
+  // auto-starts a scored Prove run — that door always needs an explicit tap.
+  const autoStartedRef = useRef(false)
+  useEffect(() => {
+    if (autoStartedRef.current || !visualReady || view.phase !== 'ready' || isTraining || sharedReplay || tournamentRunning) return
+    if (playMode === 'compete' || readFirstClashStarted()) return
+    autoStartedRef.current = true
+    markFirstClashStarted()
+    recordFunnelEvent('run.autostart', `mode=${playMode}`)
+    startMatchRef.current()
+  }, [visualReady, view.phase, isTraining, sharedReplay, tournamentRunning, playMode])
   const canBroadcast = visualReady && !isTraining && (view.phase === 'ready' || view.phase === 'finished')
   const primaryLabel = view.phase === 'running' ? 'Pause' : view.phase === 'paused' ? 'Resume' : view.phase === 'finished' ? 'Play again' : view.phase === 'review' ? 'Back to match' : view.phase === 'error' ? 'Reload world' : 'Play'
 
@@ -1820,6 +1835,15 @@ function Workbench({
       trainingBusyRef.current = false
       setIsTraining(false)
       setTrainMessage(message)
+      // First-train handoff: the meta loop is learned by doing, so Prove is
+      // introduced only once the player owns a trained brain — and only until
+      // they've tried it once.
+      if (!readProved() && !readProveHandoffShown()) {
+        markProveHandoffShown()
+        setRunTip('New brain trained — Prove it holds: switch to Prove for the held-out Match.')
+        if (runTipTimer.current) window.clearTimeout(runTipTimer.current)
+        runTipTimer.current = window.setTimeout(() => setRunTip(null), 5200)
+      }
       queueTrainingJobSync({
         jobId,
         status: 'succeeded',
@@ -2962,6 +2986,7 @@ export default function ArenaScene() {
     <div className={styles.shell}>
       <BrandHeader
         championName={championIdentity.name}
+        onRenameChampion={name => setChampionIdentity(prev => ({ ...prev, name: normalizeChampionName(name) }))}
         onOpenHelp={() => setHelpOpen(true)}
       />
       {loaded ? (

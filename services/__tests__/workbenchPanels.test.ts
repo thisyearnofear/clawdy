@@ -5,7 +5,16 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('../../components/ConvexClientProvider', () => ({ ConvexLineageBadge: () => null }))
 
 import { CoachPanel } from '../../components/workbench/CoachPanel'
-import { ticksAsSeconds } from '../../components/workbench/readouts'
+import { BrandHeader } from '../../components/workbench/BrandHeader'
+import {
+  markFirstClashStarted,
+  markProved,
+  markProveHandoffShown,
+  readFirstClashStarted,
+  readProved,
+  readProveHandoffShown,
+  ticksAsSeconds,
+} from '../../components/workbench/readouts'
 import { BuildScreen } from '../../components/workbench/BuildScreen'
 import { TrainingControls } from '../../components/workbench/TrainingControls'
 import { LessonComparison } from '../../components/workbench/LessonComparison'
@@ -101,6 +110,48 @@ describe('CoachPanel hierarchy', () => {
     expect(coachPanel({ approvedCount: 3, phase: 'ready' })).not.toContain('skip ahead from the clock controls')
     expect(coachPanel({ approvedCount: 0, phase: 'running' })).not.toContain('skip ahead from the clock controls')
     expect(coachPanel({ approvedCount: 3, phase: 'running', coachingLocked: true })).not.toContain('skip ahead from the clock controls')
+  })
+})
+
+describe('first-run flags', () => {
+  it('round-trips through localStorage when a window is available', () => {
+    const store = new Map<string, string>()
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => { store.set(key, value) },
+      },
+    })
+    try {
+      expect(readFirstClashStarted()).toBe(false)
+      expect(readProved()).toBe(false)
+      expect(readProveHandoffShown()).toBe(false)
+      markFirstClashStarted()
+      markProved()
+      markProveHandoffShown()
+      expect(readFirstClashStarted()).toBe(true)
+      expect(readProved()).toBe(true)
+      expect(readProveHandoffShown()).toBe(true)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('stays quiet without a window (SSR)', () => {
+    expect(readFirstClashStarted()).toBe(false)
+    expect(readProved()).toBe(false)
+    expect(() => markFirstClashStarted()).not.toThrow()
+    expect(() => markProved()).not.toThrow()
+  })
+})
+
+describe('BrandHeader rename', () => {
+  const header = (props: Partial<Parameters<typeof BrandHeader>[0]> = {}) =>
+    renderToStaticMarkup(createElement(BrandHeader, { championName: 'Champion', onOpenHelp: noop, ...props }))
+
+  it('offers the rename affordance only when a rename handler is wired', () => {
+    expect(header({ onRenameChampion: noop })).toContain('click the name to rename')
+    expect(header()).not.toContain('click the name to rename')
   })
 })
 
