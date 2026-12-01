@@ -29,6 +29,7 @@ import { useCoachingWorker } from '../utils/useCoachingWorker'
 import { liveCallContext, resolveLiveCallPreference, type LiveCallContext } from '../../services/liveCall'
 import { engagementView, heroLedeMode } from '../../services/engagement'
 import { loadEngagementProgress, returnVisitGapHours, saveEngagementProgress } from '../../services/engagementProgress'
+import { reentryView } from '../../services/reentryView'
 import {
   FIRST_RUN_PLAY_SPEED,
   isUnrankedPlayMode,
@@ -239,6 +240,10 @@ function Workbench({
   const [trainFocusLine, setTrainFocusLine] = useState<string | null>(null)
   const [modeBanner, setModeBanner] = useState<{ mode: WorkbenchPlayMode; handoff?: boolean } | null>(null)
   const [runTip, setRunTip] = useState<string | null>(null)
+  // Return-visit greeting: the gap is captured at boot (before the stamp
+  // refreshes), but the greeting itself is computed live so a brain trained
+  // in a previous session counts even though stored checkpoints hydrate late.
+  const [reentryDismissed, setReentryDismissed] = useState(false)
   // Forge CTA stays closed until the first Clash minute has telegraphed perks.
   const [perkTelegraphDone, setPerkTelegraphDone] = useState(() => {
     if (typeof window === 'undefined') return false
@@ -474,6 +479,11 @@ function Workbench({
     if (progress.hasCompletedRun && gapHours !== null) {
       recordFunnelEvent('session.return', `gap=${gapHours}h`)
     }
+    // Small-screen operability is verified, not assumed: viewport and coarse
+    // pointer ride with boot so phone sessions can be read in the funnel.
+    try {
+      recordFunnelEvent('session.context', `w=${window.innerWidth} h=${window.innerHeight} coarse=${window.matchMedia?.('(pointer: coarse)').matches ?? 'unknown'}`)
+    } catch { /* funnel is best-effort */ }
     saveEngagementProgress({ ...progress, lastVisitAt: Date.now() })
   }, [])
 
@@ -1311,6 +1321,19 @@ function Workbench({
     startMatchRef.current()
   }, [visualReady, view.phase, isTraining, sharedReplay, tournamentRunning, playMode])
   const canBroadcast = visualReady && !isTraining && (view.phase === 'ready' || view.phase === 'finished')
+  // The gap is read at boot (before the stamp refreshes below); the greeting
+  // itself is computed live so a brain trained in a previous session counts
+  // even though stored checkpoints hydrate after mount.
+  const [returnGap] = useState<number | null>(() => {
+    try {
+      return returnVisitGapHours(loadEngagementProgress().lastVisitAt, Date.now())
+    } catch {
+      return null
+    }
+  })
+  const reentry = !reentryDismissed
+    ? reentryView({ gapHours: returnGap, hasCompletedRun, hasOwnBrain, hasProved: readProved() })
+    : null
   const primaryLabel = view.phase === 'running' ? 'Pause' : view.phase === 'paused' ? 'Resume' : view.phase === 'finished' ? 'Play again' : view.phase === 'review' ? 'Back to match' : view.phase === 'error' ? 'Reload world' : 'Play'
 
   // Fast-forward is pure presentation: the episode is deterministic and the
@@ -2641,6 +2664,26 @@ function Workbench({
         </section>
         <aside className={styles.sidebar} aria-label="Competitor status">
           <div className={styles.sidebarHeader}><span>THE FIELD</span><span className={styles.timer}>{clock}</span></div>
+          {reentry && view.phase === 'ready' && !isTraining && !tournamentRunning && !sharedReplay && (
+            <div className={styles.trainingStatusCard} data-tone="success" role="status">
+              <Sparkles size={14} aria-hidden />
+              <span><strong>Welcome back — {reentry.gapLabel}.</strong> {reentry.proveFirst ? 'Your trained brain is waiting. Prove it holds on the held-out Match.' : 'Your champion is ready. Jump back in.'}</span>
+              <button
+                type="button"
+                className={styles.secondaryButton}
+                onClick={() => {
+                  setReentryDismissed(true)
+                  if (reentry.proveFirst) switchPlayMode('compete')
+                  else startMatchRef.current()
+                }}
+              >
+                {reentry.proveFirst ? 'Prove it holds' : 'Race Clash'}
+              </button>
+              <button type="button" className={styles.secondaryButton} onClick={() => setReentryDismissed(true)}>
+                Later
+              </button>
+            </div>
+          )}
           <RulesetPicker
             rulesetId={rulesetId}
             unlocked={skirmishUnlocked}
