@@ -45,7 +45,7 @@ describe('ruleset panels', () => {
 
   it('locks the picker during a run', () => {
     expect((picker({ disabled: true, canSkip: true }).match(/disabled=""/g) ?? []).length).toBe(3)
-    expect(picker({ disabled: true, canSkip: true })).toContain('Reset to a fresh setup')
+    expect(picker({ disabled: true, canSkip: true })).toContain('Doors are locked during a race')
   })
 
   it('shows all chassis perks only for Skirmish', () => {

@@ -49,7 +49,7 @@ export function draftRecordedCorrection(
     observation: structuredClone(context.observation),
     originalAction: structuredClone(context.originalAction),
     preferredAction: structuredClone(preferredAction),
-    rationale: `Coach chose ${preferredAction.type === 'move' ? preferredAction.edgeId : preferredAction.type} instead of ${context.originalAction.type === 'move' ? context.originalAction.edgeId : context.originalAction.type} at tick ${context.tick}. This is a preference, not a measured improvement.`,
+    rationale: `Coach chose ${preferredAction.type === 'move' ? preferredAction.edgeId : preferredAction.type} instead of ${context.originalAction.type === 'move' ? context.originalAction.edgeId : context.originalAction.type} at ${(context.tick / 20).toFixed(1)}s. This is a preference, not a measured improvement.`,
     approved: false,
     source: 'draft' as const,
     provenance: { kind: 'human' as const },

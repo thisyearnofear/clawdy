@@ -86,7 +86,7 @@ export function LessonComparison({
       )}
       {divergence ? (
         <p className={styles.correctionNote}>
-          First different accepted decision at tick {divergence.tick}: parent chose <em>{friendlyActionLabel(divergence.parentAction)}</em>, trained chose <em>{friendlyActionLabel(divergence.childAction)}</em>.
+          First different accepted decision at {(divergence.tick / 20).toFixed(1)}s: parent chose <em>{friendlyActionLabel(divergence.parentAction)}</em>, trained chose <em>{friendlyActionLabel(divergence.childAction)}</em>.
           <button type="button" className={styles.actionButtonSmall} onClick={onJumpToDivergence}>
             Jump to first different decision
           </button>

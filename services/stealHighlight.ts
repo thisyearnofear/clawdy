@@ -87,7 +87,7 @@ export function buildStealStoryboard(facts: StealHighlightFacts): StealStoryboar
   const loser = loserLabel(facts.loserId)
   const cargoWord = facts.stolen === 1 ? 'core' : 'cores'
   const title = 'FULL-LOAD STEAL'
-  const subtitle = `${winner} takes ${facts.stolen} ${cargoWord} at tick ${facts.tick}`
+  const subtitle = `${winner} takes ${facts.stolen} ${cargoWord} at ${(facts.tick / 20).toFixed(1)}s`
   const beats: StealStoryboardBeat[] = [
     {
       id: 'approach',

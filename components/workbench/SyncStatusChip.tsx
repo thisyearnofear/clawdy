@@ -17,7 +17,7 @@ export function SyncStatusChip({ quiet = false }: { quiet?: boolean }) {
   if (sync.phase === 'off' || sync.phase === 'booting') return null
   const message = sync.phase === 'error'
     ? sync.message ?? 'Cloud sync hit a snag — your progress is still safe on this device.'
-    : sync.message ?? `Offline — ${sync.queued} change${sync.queued === 1 ? '' : 's'} saved here, will sync once you're back online.`
+    : sync.message ?? `Sync unavailable — ${sync.queued} lesson${sync.queued === 1 ? '' : 's'} saved in this browser.`
   const Icon = sync.phase === 'error' ? CloudOff : WifiOff
   return (
     <p className="convexLineage" data-state={sync.phase === 'error' ? 'error' : 'queued'} data-quiet={quiet || undefined} role="status">

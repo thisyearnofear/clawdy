@@ -157,6 +157,8 @@ export function CoachPanel({
             className={styles.primaryButton}
             disabled={approvedCount === 0 || isTraining || phase === 'running' || coachingLocked}
             onClick={onTrain}
+            title={phase === 'running' ? 'Training unlocks at full time — finish the match to train' : undefined}
+            aria-label={phase === 'running' ? `Train (${approvedCount}) — unavailable until the match reaches full time` : undefined}
           >
             <Sparkles size={13} />
             {isTraining ? 'Training…' : `Train (${approvedCount})`}
@@ -188,7 +190,7 @@ export function CoachPanel({
                       className={ex.approved ? styles.approveButton : styles.rejectButton}
                       onClick={() => onToggleApprove(ex.id)}
                       disabled={isEval || busy || coachingLocked}
-                      aria-label={isEval ? 'Held-out scenario: cannot approve for training' : ex.approved ? `Unapprove correction at tick ${ex.tick}` : `Approve correction at tick ${ex.tick}`}
+                      aria-label={isEval ? 'Held-out scenario: cannot approve for training' : ex.approved ? `Unapprove correction at ${(ex.tick / 20).toFixed(1)} seconds` : `Approve correction at ${(ex.tick / 20).toFixed(1)} seconds`}
                       title={isEval ? 'Held-out scenario: cannot approve for training' : ex.approved ? 'Approved for training' : 'Click to approve'}
                     >
                       {ex.approved ? <CheckCircle2 size={13} /> : 'Approve'}
@@ -197,7 +199,7 @@ export function CoachPanel({
                       className={styles.rejectButton}
                       onClick={() => onRemoveExample(ex.id)}
                       disabled={busy || coachingLocked}
-                      aria-label={`Remove example at tick ${ex.tick}`}
+                      aria-label={`Remove example at ${(ex.tick / 20).toFixed(1)} seconds`}
                       title="Remove example"
                     >
                       <XCircle size={13} />

@@ -461,7 +461,7 @@ async function flush(): Promise<void> {
         }
         outbox.shift() // rejected-stale / unknown: a later pull converges
         persist()
-        setPhase('error', "The cloud pushed back on a couple of changes — no action needed, the next sync sorts it out.")
+        setPhase('error', "Couldn't save to the cloud — your lesson is kept in this browser.")
         continue
       }
     }

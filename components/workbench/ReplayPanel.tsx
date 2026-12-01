@@ -111,7 +111,7 @@ export function ReplayPanel({
       {coachContext ? (
         <div className={styles.correctionBox}>
           <p className={styles.correctionSituation}>
-            Decision at tick {coachContext.tick} — it chose <em>{friendlyActionLabel(coachContext.originalAction)}</em>
+            Decision at {(coachContext.tick * ARENA_RULES.stepMs / 1000).toFixed(1)}s — it chose <em>{friendlyActionLabel(coachContext.originalAction)}</em>
           </p>
           {coachContext.alternatives.length === 0 ? (
             <p className={styles.correctionNote}>No teachable alternative here — the shared controller would make the same call.</p>
@@ -154,7 +154,7 @@ export function ReplayPanel({
               )}
               {selectedAction && (
                 <div className={styles.correctionPreview} role="status">
-                  <span>Tick {coachContext.tick} · It chose <em>{friendlyActionLabel(coachContext.originalAction)}</em> · You prefer <em>{friendlyActionLabel(selectedAction)}</em></span>
+                  <span>{(coachContext.tick * ARENA_RULES.stepMs / 1000).toFixed(1)}s · It chose <em>{friendlyActionLabel(coachContext.originalAction)}</em> · You prefer <em>{friendlyActionLabel(selectedAction)}</em></span>
                   <button
                     type="button"
                     className={styles.mistakeCoachButton}

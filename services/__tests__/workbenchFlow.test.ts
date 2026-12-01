@@ -79,11 +79,11 @@ describe('computeNextStep — golden branch order (mirrors the pre-extraction Ar
 
   it('open studio gates on approved count, with singular/plural label', () => {
     expect(step({ phase: 'review', studioOpen: true, approvedCount: 1 })).toEqual({
-      label: 'Train from 1 approved note',
+      label: 'Train from 1 recorded lesson',
       run: 'train',
     })
     expect(step({ phase: 'review', studioOpen: true, approvedCount: 4 })).toEqual({
-      label: 'Train from 4 approved notes',
+      label: 'Train from 4 recorded lessons',
       run: 'train',
     })
   })

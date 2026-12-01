@@ -30,7 +30,7 @@ export function LiveCallPrompt({
         </button>
       </div>
       <p className={styles.liveCallHint}>
-        It&rsquo;s driving <em>{friendlyActionLabel(context.plannedAction!)}</em>. Pick a different route — it heads that way for the rest of this race, and the note trains after.
+        Next action: <em>{friendlyActionLabel(context.plannedAction!)}</em>. Pick a different route — it heads that way for the rest of this race, and the note trains after.
       </p>
       <div className={styles.liveCallOptions}>
         {context.routeOptions.map(option => (
@@ -41,7 +41,7 @@ export function LiveCallPrompt({
             onClick={() => onCall(option.edgeId)}
           >
             <span>{option.label}</span>
-            <small>{option.travelTicks}t</small>
+            <small>{option.travelTicks} ticks</small>
           </button>
         ))}
       </div>

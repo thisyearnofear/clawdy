@@ -832,7 +832,7 @@ function Workbench({
         observation: structuredClone(liveCall.observation),
         originalAction: structuredClone(liveCall.plannedAction ?? { type: 'wait' as const }),
         preferredAction: preferred,
-        rationale: `Called live at tick ${liveCall.tick}: take ${routeLabel(edgeId)} instead of ${liveCall.plannedAction ? friendlyActionLabel(liveCall.plannedAction) : 'waiting'}.`,
+        rationale: `Called at ${(liveCall.tick * ARENA_RULES.stepMs / 1000).toFixed(1)}s: take ${routeLabel(edgeId)} instead of ${liveCall.plannedAction ? friendlyActionLabel(liveCall.plannedAction) : 'waiting'}.`,
         approved: true,
         source: 'approved' as const,
         provenance: { kind: 'human' as const },
@@ -997,7 +997,7 @@ function Workbench({
     pushFeed([{ text: 'Rival sighted on the same stretch — close enough to contest.', tone: 'info' }])
     // A beat worth watching pulls fast-forward back to real time.
     pullToWatchableRealtime()
-    setRunTip('Rival sighted nearby — contested ground is presentation only; routes and pickups decide the score.')
+    setRunTip('Rival sighted nearby.')
     if (runTipTimer.current) window.clearTimeout(runTipTimer.current)
     runTipTimer.current = window.setTimeout(() => setRunTip(null), 4200)
   }, [view.phase, view.episode.tick, runTip, session, pushFeed, pullToWatchableRealtime])
@@ -1468,7 +1468,7 @@ function Workbench({
     } finally {
       proposeBusyRef.current = false
     }
-    setTrainMessage(`That note doesn't match a legal move at tick ${coachContext.tick} — try different wording, or pick an alternative in Replay.`)
+    setTrainMessage(`That note doesn't match a legal move at ${(coachContext.tick * ARENA_RULES.stepMs / 1000).toFixed(1)}s — try different wording, or pick an alternative in Replay.`)
   }
 
   /**
@@ -2390,7 +2390,7 @@ function Workbench({
           </button>
         </div>
         <div className={styles.runMeta}>
-          <span>{view.episode.tick} / {activeCourse.scenario.durationTicks}</span>
+          <span aria-label={`Match progress: ${view.episode.tick} of ${activeCourse.scenario.durationTicks} ticks, ${(view.episode.tick * ARENA_RULES.stepMs / 1000).toFixed(1)}s elapsed of 60 seconds`} title="Match progress — simulation ticks, 20 per second">{view.episode.tick} / {activeCourse.scenario.durationTicks}</span>
           {view.episode.tick > 0 && (
             <button onClick={download} aria-label="Download recorded run"><Download size={16} />Save run</button>
           )}
@@ -2550,7 +2550,7 @@ function Workbench({
             <div className={`${styles.result} ${styles.hintEnter}`} role="status">
               <span>{playMode === 'compete' ? 'MATCH COMPLETE' : 'ROUND COMPLETE'}</span>
               <h2>{view.episode.winner === 'champion' ? 'Your champion takes it.' : view.episode.winner === 'rival' ? 'The house rival wins.' : 'An even contest.'}</h2>
-              <p>{coachingLocked ? 'This was a scored match. Coaching stays off — try Practice if you want to teach it.' : 'Watch the replay, then coach the moment it went wrong.'}</p>
+              <p>{coachingLocked ? 'This was a scored match. Coaching stays off — try Practice if you want to teach it.' : 'Watch the replay, then coach the moment that decided it.'}</p>
               <p>{withProverb('The replay is the receipt: what did your teaching change?', PROVERBS.receipt, flavourZh)}</p>
               {view.episode.winner === 'rival' && <p>{withProverb('Not yet. The student passes the master when the teaching holds.', PROVERBS.surpass, flavourZh)}</p>}
               <div className={styles.replayButtons}>
@@ -2629,7 +2629,7 @@ function Workbench({
               proveSelected={playMode === 'compete'}
             />
           )}
-          <div className={styles.modeToggle} role="group" aria-label="Play door" data-flash={modeBanner?.mode ?? undefined}>
+          <div className={styles.modeToggle} role="group" aria-label="Play mode" data-flash={modeBanner?.mode ?? undefined}>
             <button
               type="button"
               aria-pressed={playMode !== 'compete'}

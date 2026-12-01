@@ -110,7 +110,7 @@ export function computeNextStep(state: NextStepInput): NextStepResult {
   }
   if (studioOpen && !coachingLocked && approvedCount > 0) {
     return withOptional({
-      label: `Train from ${approvedCount} approved note${approvedCount === 1 ? '' : 's'}`,
+      label: `Train from ${approvedCount} recorded lesson${approvedCount === 1 ? '' : 's'}`,
       run: 'train',
     })
   }

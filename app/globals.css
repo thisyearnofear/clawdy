@@ -62,6 +62,14 @@
 .convexLineage[data-quiet][data-state='error'] { color: #8a6a5f; }
 .convexLineage[data-quiet][data-state='queued'] { color: #7c8579; }
 
+/* Keep the keyboard ring visible on every control, including ones that ship
+   with the browser default suppressed. */
+:root :where(button, a, [role="button"], input, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink, #233531);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 @layer base {
   body {
     background: var(--background);

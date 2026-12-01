@@ -44,8 +44,8 @@ export function BeatTimeline({ moments, floods, tick, durationTicks, onJump }: {
           type="button"
           className={`${styles.beatPip} ${PIP_CLASS[moment.kind] ?? styles.beatPip}`}
           style={{ left: pct(moment.tick) }}
-          title={`${MOMENT_LABELS[moment.kind]} · t${moment.tick}`}
-          aria-label={`Jump to ${MOMENT_LABELS[moment.kind]} at tick ${moment.tick}`}
+          title={`${MOMENT_LABELS[moment.kind]} · ${(moment.tick / 20).toFixed(1)}s`}
+          aria-label={`Jump to ${MOMENT_LABELS[moment.kind]} at ${(moment.tick / 20).toFixed(1)} seconds`}
           onClick={() => onJump(Math.max(0, moment.tick - MOMENT_LEAD_TICKS[moment.kind]))}
         />
       ))}

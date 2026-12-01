@@ -159,7 +159,7 @@ describe('LessonComparison presentation', () => {
       onJumpToDivergence: noop,
     }))
     expect(html).toContain('+3')
-    expect(html).toContain('First different accepted decision at tick 10')
+    expect(html).toContain('First different accepted decision at 0.5s')
     expect(html).toContain('take the valley')
     expect(html).toContain('take the ridge')
     expect(html).toContain('Jump to first different decision')

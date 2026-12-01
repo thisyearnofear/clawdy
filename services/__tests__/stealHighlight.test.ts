@@ -56,7 +56,7 @@ describe('steal storyboard from battle facts', () => {
     expect(board.id).toContain('88')
     expect(board.title).toBe('FULL-LOAD STEAL')
     expect(board.subtitle).toContain('3 cores')
-    expect(board.subtitle).toContain('tick 88')
+    expect(board.subtitle).toContain('4.4s')
     expect(board.prompt).toContain('steals a glowing full cargo load of 3')
     expect(board.audioPrompt).toContain('no spoken instructions')
     expect(board.beats).toHaveLength(4)

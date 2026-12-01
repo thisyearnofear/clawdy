@@ -56,7 +56,7 @@ export function RulesetPicker({
         </button>
       )}
       <p className={styles.buildReadout}>
-        {disabled ? 'Reset to a fresh setup to change doors.' : unlocked || canSkip
+        {disabled ? 'Doors are locked during a race — they unlock at full time.' : unlocked || canSkip
           ? 'Player doors are Clash vs Prove only.'
           : 'Publish your first brain to unlock Clash permanently.'}
       </p>
