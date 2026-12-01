@@ -107,6 +107,8 @@ import { HelpDrawer } from '../workbench/HelpDrawer'
 import { ReplayPanel } from '../workbench/ReplayPanel'
 import { ReceiptsStrip } from '../workbench/ReceiptsStrip'
 import { TournamentBracket } from '../workbench/TournamentBracket'
+import { DailyProveCard } from '../workbench/DailyProveCard'
+import { currentStreak, dailyProveForDate, loadDailyProveStore, recordDailyProveResult } from '../../services/dailyProve'
 import { ViewportHud, type HudFeedEvent } from '../workbench/ViewportHud'
 import { RulesetPicker } from '../workbench/RulesetPicker'
 import { WorldForgePanel, worldReceiptCertificate, type WorldReceipt } from '../workbench/WorldForgePanel'
@@ -906,11 +908,17 @@ function Workbench({
   // Track I: the Prove receipt latches the champion's banked score when a
   // scored board finishes — the strip's held-out segment.
   const [proveBanked, setProveBanked] = useState<number | null>(null)
+  // Daily shared Prove board: one UTC date key for everyone, local best + streak.
+  const [dailyBoard] = useState(() => dailyProveForDate())
+  const [dailyStore, setDailyStore] = useState(() => loadDailyProveStore())
   useEffect(() => {
     if (view.phase !== 'finished' || playMode !== 'compete') return
+    const banked = view.episode.agents.find(agent => agent.id === 'champion')?.banked ?? 0
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the receipt is a one-shot latch on the finished transition; phase changes only land here
-    setProveBanked(view.episode.agents.find(agent => agent.id === 'champion')?.banked ?? 0)
-  }, [view.phase, playMode, view.episode])
+    setProveBanked(banked)
+    const record = recordDailyProveResult(loadDailyProveStore(), dailyBoard.dateKey, banked)
+    setDailyStore(prev => ({ ...prev, [dailyBoard.dateKey]: record.best }))
+  }, [view.phase, playMode, view.episode, dailyBoard.dateKey])
 
   useEffect(() => {
     const sound = new ArenaSound(() => setSoundState('unavailable'))
@@ -2694,6 +2702,17 @@ function Workbench({
             onProve={() => switchPlayMode('compete')}
             proveSelected={playMode === 'compete'}
           />
+          {hasCompletedRun && !sharedReplay && (
+            <DailyProveCard
+              seasonDay={dailyBoard.seasonDay}
+              dateKey={dailyBoard.dateKey}
+              bestToday={dailyStore[dailyBoard.dateKey] ?? null}
+              streak={currentStreak(dailyStore, dailyBoard.dateKey)}
+              proveSelected={playMode === 'compete'}
+              disabled={view.phase !== 'ready' || isTraining || tournamentRunning}
+              onProve={() => switchPlayMode('compete')}
+            />
+          )}
           {view.phase === 'review' && sharedReplayActive && sharedReplay && (
             <section className={styles.replayPanel} aria-label="Shared league replay">
               <div className={styles.replayHead}>
