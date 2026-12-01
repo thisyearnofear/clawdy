@@ -37,6 +37,19 @@ Kenney remains the current supporting-prop/audio source; the terrain and custom 
 
 ---
 
+## Status ledger — December 1, 2026
+
+Playtest-polish pass from an external review bundle. The bundle's runtime DOM patch was not merged; each diagnosis was fixed at the source instead.
+
+| Status | Work | Remaining boundary |
+| --- | --- | --- |
+| Implemented in repo | Match clock decoupled from frame rate: per-frame debt cap 0.1s → 0.25s, catch-up 3 → 5 ticks/frame, plus one-way auto stepdown to the lite render tier when rolling frame time stays above ~42ms (`ArenaWorldView.tsx`, `services/arenaSession.ts`) | Verified by unit tests only; slow-device and mobile frame-rate verification not performed. |
+| Implemented in repo | Sync `upsertExample` Server Error on collect lessons fixed at the validator: server `arenaActionV` now accepts the client-sent `resourceId` (optional for old mirrors), with a regression test pinning the real client shape (`convex/lib/payload.ts`, `convex/__tests__/sync.test.ts`) | Takes effect live only after a Convex deploy; prod-log check for a second error source still open. |
+| Implemented in repo | Player-facing copy in seconds (broadcast/cinematic reasons, workbench, coach), muted-token contrast fix, focus ring, share PNG + `robots.txt` | Share-card appearance not yet checked in a link-preview validator. |
+| Open verification | Signed-in production Forge journey; Skirmish evaluation/deployment checks | Unchanged; see open items below and in [LEAGUE_PLAN.md](LEAGUE_PLAN.md). |
+
+---
+
 ## What we will not become
 
 - A prompt RPG with no weight update
