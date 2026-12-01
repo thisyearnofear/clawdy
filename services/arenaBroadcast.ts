@@ -163,24 +163,24 @@ export function broadcastTriggersBetween(prev: ArenaSnapshot, curr: ArenaSnapsho
   const triggers: BroadcastTrigger[] = []
 
   if (!prev.weather.flooded && curr.weather.flooded) {
-    triggers.push({ kind: 'flood', agentId: null, reason: `flood begins at tick ${curr.tick}`, priority: BROADCAST_TRIGGER_PRIORITIES.flood })
+    triggers.push({ kind: 'flood', agentId: null, reason: `flood begins at ${(curr.tick / 20).toFixed(1)}s`, priority: BROADCAST_TRIGGER_PRIORITIES.flood })
   }
 
   for (const agent of curr.agents) {
     const before = prev.agents.find(candidate => candidate.id === agent.id)
     if (!before) continue
     if (agent.recoveries > before.recoveries) {
-      triggers.push({ kind: 'recovery', agentId: agent.id, reason: `${agent.id} recovered at tick ${curr.tick}`, priority: BROADCAST_TRIGGER_PRIORITIES.recovery })
+      triggers.push({ kind: 'recovery', agentId: agent.id, reason: `${agent.id} recovered at ${(curr.tick / 20).toFixed(1)}s`, priority: BROADCAST_TRIGGER_PRIORITIES.recovery })
     }
     if (agent.banked > before.banked) {
-      triggers.push({ kind: 'bank', agentId: agent.id, reason: `${agent.id} banked ${agent.banked - before.banked} at tick ${curr.tick}`, priority: BROADCAST_TRIGGER_PRIORITIES.bank })
+      triggers.push({ kind: 'bank', agentId: agent.id, reason: `${agent.id} banked ${agent.banked - before.banked} at ${(curr.tick / 20).toFixed(1)}s`, priority: BROADCAST_TRIGGER_PRIORITIES.bank })
     }
   }
 
   for (const resource of curr.resources) {
     const before = prev.resources.find(candidate => candidate.id === resource.id)
     if (before && before.collectedBy === null && resource.collectedBy !== null) {
-      triggers.push({ kind: 'collect', agentId: resource.collectedBy, reason: `${resource.collectedBy} collected ${resource.id} at tick ${curr.tick}`, priority: BROADCAST_TRIGGER_PRIORITIES.collect })
+      triggers.push({ kind: 'collect', agentId: resource.collectedBy, reason: `${resource.collectedBy} collected ${resource.id} at ${(curr.tick / 20).toFixed(1)}s`, priority: BROADCAST_TRIGGER_PRIORITIES.collect })
     }
   }
 

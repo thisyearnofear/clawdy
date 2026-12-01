@@ -13,7 +13,9 @@ import { v } from 'convex/values'
 const arenaActionV = v.union(
   v.object({ type: v.literal('wait') }),
   v.object({ type: v.literal('bank') }),
-  v.object({ type: v.literal('collect') }),
+  // Collect carries its target core: the client always sends resourceId
+  // (services/arenaEpisode.ts). Optional so older mirrors still validate.
+  v.object({ type: v.literal('collect'), resourceId: v.optional(v.string()) }),
   v.object({ type: v.literal('drain') }),
   v.object({ type: v.literal('move'), edgeId: v.string() }),
 )

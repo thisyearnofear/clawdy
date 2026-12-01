@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -60,14 +60,47 @@ type WorldProps = {
   onError: (error: Error) => void
 }
 
-/** Cap one display frame's sim debt so a hitch doesn't dump a multi-tick spike. */
-const MAX_FRAME_DELTA_S = 0.1
+/**
+ * Cap one display frame's sim debt so a hitch doesn't dump a multi-tick
+ * spike — but keep it wide enough (0.25 s = 5 ticks at 20 Hz) that a slow
+ * device still advances at full match speed instead of running the clock
+ * slower than wall time. Anything older is genuinely lost time; the debt
+ * cap in ArenaSession carries the rest across frames.
+ */
+const MAX_FRAME_DELTA_S = 0.25
 
 function EpisodeClock({ session }: { session: ArenaSession }) {
   useFrame((_, delta) => {
     const capped = Math.min(Math.max(delta, 0), MAX_FRAME_DELTA_S)
     session.advanceMicroseconds(Math.round(capped * 1_000_000))
   }, -100)
+  return null
+}
+
+/**
+ * Auto quality stepdown: if the rolling frame time stays above ~42 ms for a
+ * sustained stretch, the GPU is the bottleneck (this is exactly the shape
+ * that used to slow the match clock). Drop to the lite tier once — lower
+ * pixel ratio, no shadows, fewer props, 30 fps cap — so frames recover
+ * instead of the match running long. One-way; a reload restores full
+ * quality on a capable device.
+ */
+function AutoQuality({ onSlow }: { onSlow: () => void }) {
+  const samples = useRef<number[]>([])
+  const fired = useRef(false)
+  const onSlowRef = useRef(onSlow)
+  useEffect(() => { onSlowRef.current = onSlow })
+  useFrame((_, delta) => {
+    if (fired.current) return
+    samples.current.push(delta)
+    if (samples.current.length < 120) return
+    const avg = samples.current.reduce((a, b) => a + b, 0) / samples.current.length
+    samples.current = []
+    if (avg > 0.042) {
+      fired.current = true
+      onSlowRef.current()
+    }
+  })
   return null
 }
 
@@ -1019,7 +1052,8 @@ function detectLiteGraphics() {
 }
 
 export default memo(function ArenaWorldView(props: WorldProps) {
-  const [lite] = useState(detectLiteGraphics)
+  const [lite, setLite] = useState(detectLiteGraphics)
+  const stepDown = useCallback(() => setLite(true), [])
   return (
     <Canvas
       // "percentage" = PCFShadowMap explicitly: fiber maps bare `true` to
@@ -1041,7 +1075,7 @@ export default memo(function ArenaWorldView(props: WorldProps) {
       }}
       fallback={<p role="alert">This device could not create a WebGL view.</p>}
     >
-      {lite ? <FrameLimiter fps={30} /> : null}
+      {lite ? <FrameLimiter fps={30} /> : <AutoQuality onSlow={stepDown} />}
       <ArenaEnvironment lite={lite} />
       <World {...props} lite={lite} />
     </Canvas>

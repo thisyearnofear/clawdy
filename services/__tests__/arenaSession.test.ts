@@ -36,8 +36,8 @@ describe('application episode session', () => {
     session.selectPolicy('champion', 'weather')
     session.start()
     expect(() => session.selectPolicy('champion', 'greedy')).toThrow('locked')
-    session.advanceMicroseconds(250000) // 5 ticks of debt, capped at 3/frame
-    expect(session.liveEpisode().tick).toBe(3)
+    session.advanceMicroseconds(250000) // 5 ticks of debt, capped at 5/frame
+    expect(session.liveEpisode().tick).toBe(5)
     session.advanceMicroseconds(0)
     expect(session.liveEpisode().tick).toBe(5)
     session.pause()
@@ -55,11 +55,11 @@ describe('application episode session', () => {
     const { session } = setup()
     session.start()
     session.advanceMicroseconds(1000000)
-    expect(session.liveEpisode().tick).toBe(3)
+    expect(session.liveEpisode().tick).toBe(5)
     session.advanceMicroseconds(0)
-    expect(session.liveEpisode().tick).toBe(6)
+    expect(session.liveEpisode().tick).toBe(10)
     session.advanceMicroseconds(0)
-    expect(session.liveEpisode().tick).toBe(9)
+    expect(session.liveEpisode().tick).toBe(15)
     // Drain remaining debt across pumps until the short fixture finishes.
     for (let i = 0; i < 8; i++) session.advanceMicroseconds(0)
     expect(session.getSnapshot().phase).toBe('finished')
@@ -270,9 +270,9 @@ describe('application episode session', () => {
     session.start()
     session.setSpeed(4)
     // 250ms wall at 4× = 1000ms sim debt = 20 ticks; the per-frame cap widens
-    // to 12 under 4× so the first pump takes 12 and debt carries forward.
+    // to 20 under 4× so the first pump takes all 20.
     session.advanceMicroseconds(250000)
-    expect(session.liveEpisode().tick).toBe(12)
+    expect(session.liveEpisode().tick).toBe(20)
     session.advanceMicroseconds(0)
     expect(session.liveEpisode().tick).toBe(20)
     session.dispose()
@@ -284,7 +284,7 @@ describe('application episode session', () => {
     session.on('action_result', event => { seen.push(event.tick) })
     session.start()
     session.setSpeed(4)
-    session.advanceMicroseconds(250000) // 12 ticks; lastOutcome lands on a decision tick inside the window
+    session.advanceMicroseconds(250000) // 20 ticks at 4×; lastOutcome lands on a decision tick inside the window
     session.advanceMicroseconds(0) // flush the rest of the debt
     // The last decision before tick 20 is at tick 15 — under the old
     // same-tick check (outcome.tick === live.tick === 20) it would be dropped.

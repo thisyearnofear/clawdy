@@ -46,7 +46,7 @@ function exampleDoc(id: string) {
     tick: 20,
     observation: { schemaVersion: 'arena-observation-v2', tick: 20 },
     originalAction: { type: 'wait' as const },
-    preferredAction: { type: 'collect' as const },
+    preferredAction: { type: 'collect' as const, resourceId: 'core-0' },
     rationale: 'collect on node beats walking off it',
     approved: true,
     source: 'approved' as const,
@@ -141,6 +141,22 @@ describe('sync protocol', () => {
     await expect(t.mutation(api.sync.upsertExample, exampleArgs(GUEST_A, 'ex-200', 2000)))
       .rejects.toThrow(/cap-exceeded/)
   }, 30_000)
+
+  it('upsertExample accepts the client collect shape (resourceId on collect actions)', async () => {
+    const t = t0()
+    const args = {
+      ...exampleArgs(GUEST_A, 'ex-collect', 1000),
+      doc: {
+        ...exampleDoc('ex-collect'),
+        originalAction: { type: 'collect' as const, resourceId: 'core-7' },
+        preferredAction: { type: 'collect' as const, resourceId: 'core-7' },
+      },
+    }
+    const res = await t.mutation(api.sync.upsertExample, args)
+    expect(res.status).toBe('ok')
+    const rows = await t.query(api.sync.pull, { guestKey: GUEST_A })
+    expect(rows.examples.filter(e => e.exampleId === 'ex-collect')).toHaveLength(1)
+  })
 
   it('sync upserts never duplicate a record (transactional read-then-insert)', async () => {
     const t = t0()

@@ -45,24 +45,24 @@ function detectEvents(checkpoints: { state: ArenaSnapshot }[]): CinematicEvent[]
     const curr = checkpoints[index].state
 
     if (!prev.weather.flooded && curr.weather.flooded) {
-      events.push({ index, kind: 'flood', agentId: null, reason: `flood begins at tick ${curr.tick}`, priority: 2 })
+      events.push({ index, kind: 'flood', agentId: null, reason: `flood begins at ${(curr.tick / 20).toFixed(1)}s`, priority: 2 })
     }
 
     for (const agent of curr.agents) {
       const before = prev.agents.find(candidate => candidate.id === agent.id)
       if (!before) continue
       if (agent.recoveries > before.recoveries) {
-        events.push({ index, kind: 'recovery', agentId: agent.id, reason: `${agent.id} recovered at tick ${curr.tick}`, priority: 1 })
+        events.push({ index, kind: 'recovery', agentId: agent.id, reason: `${agent.id} recovered at ${(curr.tick / 20).toFixed(1)}s`, priority: 1 })
       }
       if (agent.banked > before.banked) {
-        events.push({ index, kind: 'bank', agentId: agent.id, reason: `${agent.id} banked ${agent.banked - before.banked} at tick ${curr.tick}`, priority: 3 })
+        events.push({ index, kind: 'bank', agentId: agent.id, reason: `${agent.id} banked ${agent.banked - before.banked} at ${(curr.tick / 20).toFixed(1)}s`, priority: 3 })
       }
     }
 
     for (const resource of curr.resources) {
       const before = prev.resources.find(candidate => candidate.id === resource.id)
       if (before && before.collectedBy === null && resource.collectedBy !== null) {
-        events.push({ index, kind: 'collect', agentId: resource.collectedBy, reason: `${resource.collectedBy} collected ${resource.id} at tick ${curr.tick}`, priority: 4 })
+        events.push({ index, kind: 'collect', agentId: resource.collectedBy, reason: `${resource.collectedBy} collected ${resource.id} at ${(curr.tick / 20).toFixed(1)}s`, priority: 4 })
       }
     }
   }

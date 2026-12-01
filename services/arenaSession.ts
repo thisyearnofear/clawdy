@@ -20,8 +20,13 @@ export interface ArenaSessionView {
   scored: boolean
 }
 
-/** Soft cap on sim ticks per display frame — prefer smooth catch-up over spikes. */
-export const VISUAL_MAX_TICKS_PER_FRAME = 3
+/**
+ * Soft cap on sim ticks per display frame — prefer smooth catch-up over
+ * spikes. 5 ticks = 0.25 s at 20 Hz, matching the render-layer debt cap, so
+ * a slow frame still advances at full match speed and leftover debt carries
+ * to the next pump instead of slowing the clock.
+ */
+export const VISUAL_MAX_TICKS_PER_FRAME = 5
 
 /** Playback multipliers the workbench offers. Presentation only — the sim
  *  stays fixed-step and deterministic regardless of pump speed. */
