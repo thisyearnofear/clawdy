@@ -47,6 +47,7 @@ Playtest-polish pass from an external review bundle. The bundle's runtime DOM pa
 | Implemented in repo | Sync `upsertExample` Server Error on collect lessons fixed at the validator: server `arenaActionV` now accepts the client-sent `resourceId` (optional for old mirrors), with a regression test pinning the real client shape (`convex/lib/payload.ts`, `convex/__tests__/sync.test.ts`) | Takes effect live only after a Convex deploy; prod-log check for a second error source still open. |
 | Implemented in repo | Player-facing copy in seconds (broadcast/cinematic reasons, workbench, coach), muted-token contrast fix, focus ring, share PNG + `robots.txt` | Share-card appearance not yet checked in a link-preview validator. |
 | Open verification | Signed-in production Forge journey; Skirmish evaluation/deployment checks | Unchanged; see open items below and in [LEAGUE_PLAN.md](LEAGUE_PLAN.md). |
+| Implemented in repo | Single door switcher: duplicate Clash/Prove toggle removed, `RulesetPicker` now renders in every state (including shared replays) with one `disabled` rule; first-loop playtest script added (`docs/PLAYTEST.md`) | Untested with real players; pass bar (2 of 3 unaided completions) not yet measured. |
 
 ---
 

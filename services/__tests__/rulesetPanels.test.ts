@@ -43,6 +43,18 @@ describe('ruleset panels', () => {
     expect(html).toContain('Unranked race')
   })
 
+  it('stays on screen as the only door switcher when a replay owns the field', () => {
+    // The retired duplicate toggle rendered beside the picker in every state
+    // except shared replays, where the picker vanished instead. One
+    // switcher, one rule: always rendered, disabled while a replay, race,
+    // or tournament owns the field.
+    const html = picker({ disabled: true, canSkip: true })
+    expect(html).toContain('aria-label="Play door"')
+    expect(html).toContain('Clash')
+    expect(html).toContain('Prove')
+    expect(html).toContain('Doors are locked during a race')
+  })
+
   it('locks the picker during a run', () => {
     expect((picker({ disabled: true, canSkip: true }).match(/disabled=""/g) ?? []).length).toBe(3)
     expect(picker({ disabled: true, canSkip: true })).toContain('Doors are locked during a race')

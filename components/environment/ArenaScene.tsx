@@ -2617,37 +2617,16 @@ function Workbench({
         </section>
         <aside className={styles.sidebar} aria-label="Competitor status">
           <div className={styles.sidebarHeader}><span>THE FIELD</span><span className={styles.timer}>{clock}</span></div>
-          {!sharedReplayActive && (
-            <RulesetPicker
-              rulesetId={rulesetId}
-              unlocked={skirmishUnlocked}
-              canSkip={skirmishDisclosure({ unlocked: skirmishUnlocked, hasCompletedRun, hasOwnBrain }).canSkip}
-              disabled={view.phase !== 'ready' || isTraining || tournamentRunning || !!sharedReplay}
-              onChange={next => switchRuleset(next)}
-              onSkip={skipToSkirmish}
-              onProve={() => switchPlayMode('compete')}
-              proveSelected={playMode === 'compete'}
-            />
-          )}
-          <div className={styles.modeToggle} role="group" aria-label="Play mode" data-flash={modeBanner?.mode ?? undefined}>
-            <button
-              type="button"
-              aria-pressed={playMode !== 'compete'}
-              disabled={view.phase !== 'ready' || isTraining || (playMode !== 'compete' && (rulesetId === 'skirmish' || playMode === 'rush'))}
-              onClick={() => skipToSkirmish()}
-            >Clash</button>
-            <button
-              type="button"
-              aria-pressed={playMode === 'compete'}
-              disabled={view.phase !== 'ready' || isTraining || playMode === 'compete'}
-              onClick={() => switchPlayMode('compete')}
-            >Prove</button>
-          </div>
-          <p className={`${styles.buildReadout} ${styles.rulesetModeNote}`}>
-            {playMode === 'compete'
-              ? 'Prove locks coaching on a held-out Match. Switch to Clash for an unranked race with chassis perks.'
-              : 'Clash is the game — unranked race with chassis perks. Prove is the held-out test.'}
-          </p>
+          <RulesetPicker
+            rulesetId={rulesetId}
+            unlocked={skirmishUnlocked}
+            canSkip={skirmishDisclosure({ unlocked: skirmishUnlocked, hasCompletedRun, hasOwnBrain }).canSkip}
+            disabled={view.phase !== 'ready' || isTraining || tournamentRunning || !!sharedReplay}
+            onChange={next => switchRuleset(next)}
+            onSkip={skipToSkirmish}
+            onProve={() => switchPlayMode('compete')}
+            proveSelected={playMode === 'compete'}
+          />
           {view.phase === 'review' && sharedReplayActive && sharedReplay && (
             <section className={styles.replayPanel} aria-label="Shared league replay">
               <div className={styles.replayHead}>
