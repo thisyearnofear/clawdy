@@ -9,6 +9,7 @@ describe('engagementView', () => {
     expect(view.showBroadcastPanel).toBe(false)
     expect(view.showRulesDetail).toBe(false)
     expect(view.showTournament).toBe(false)
+    expect(view.showTournamentTeaser).toBe(true)
     expect(view.showAgentDetail).toBe(false)
     expect(view.showCameraSwitcher).toBe(false)
     // The hero must name exactly one action on a first visit.
@@ -23,6 +24,7 @@ describe('engagementView', () => {
     expect(view.showBroadcastCta).toBe(true)
     // Still held back: these are rewards for investing, not onboarding.
     expect(view.showTournament).toBe(false)
+    expect(view.showTournamentTeaser).toBe(true)
     expect(view.showBroadcastPanel).toBe(false)
   })
 
@@ -30,6 +32,7 @@ describe('engagementView', () => {
     const view = engagementView({ hasCompletedRun: true, hasOwnBrain: true })
     expect(view.stage).toBe('trained')
     expect(view.showTournament).toBe(true)
+    expect(view.showTournamentTeaser).toBe(false)
     expect(view.showBroadcastPanel).toBe(true)
     expect(view.showAgentDetail).toBe(true)
   })

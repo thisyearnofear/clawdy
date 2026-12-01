@@ -66,7 +66,12 @@ export function ReceiptsStrip({ world, brainsTrained, approvedLessons, practiceD
     segments.push({
       key: 'delta',
       good: practiceDelta >= 0,
-      text: `${practiceDelta >= 0 ? '+' : ''}${practiceDelta} banked vs parent`,
+      text:
+        practiceDelta > 0
+          ? `+${practiceDelta} banked vs parent · coaching held`
+          : practiceDelta < 0
+            ? `${practiceDelta} banked vs parent · still learning`
+            : 'even with parent',
     })
   }
 

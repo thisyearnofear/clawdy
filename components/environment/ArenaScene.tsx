@@ -2882,6 +2882,15 @@ function Workbench({
         </div>
       )}
 
+      {engagement.showTournamentTeaser && !engagement.showTournament && (
+        <section className={styles.replay} aria-label="League teaser">
+          <div>
+            <strong>League · single elimination</strong>
+            <span>Server rounds every 6h · a shared Prove board every day · the house fields Careful, Greedy and Weather. Train your first brain to enter.</span>
+          </div>
+        </section>
+      )}
+
       {engagement.showTournament && (
         <details className={styles.tournamentDetails}>
           <summary>Tournament · single elimination</summary>

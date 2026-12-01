@@ -208,7 +208,7 @@ describe('LessonComparison presentation', () => {
       onWatch: noop,
       onJumpToDivergence: noop,
     }))
-    expect(html).toContain('Fresh re-run · Parent vs Trained')
+    expect(html).toContain('Not yet: -2 — a dip before it clicks')
     expect(html).toContain('Score change')
     expect(html).toContain('-2')
     expect(html).toContain('No different accepted decisions on this fresh re-run.')

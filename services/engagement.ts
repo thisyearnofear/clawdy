@@ -37,6 +37,13 @@ export interface EngagementView {
   showRulesDetail: boolean
   /** Show the tournament section at all. */
   showTournament: boolean
+  /**
+   * Show the one-line league teaser before the bracket unlocks. Names only
+   * things that exist (server rounds, the daily Prove board, the house
+   * field) — never invented player counts — so a first visit sees a living
+   * league without unlocking the bracket itself.
+   */
+  showTournamentTeaser: boolean
   /** Show full agent cards rather than a collapsed name + score. */
   showAgentDetail: boolean
   /** Show the Camera / Follow you / Follow rival switcher. */
@@ -68,6 +75,7 @@ const FIRST_VISIT: EngagementView = {
   showBroadcastPanel: false,
   showRulesDetail: false,
   showTournament: false,
+  showTournamentTeaser: true,
   showAgentDetail: false,
   showCameraSwitcher: false,
   showRunControls: false,
@@ -90,6 +98,7 @@ const AFTER_TRAIN: EngagementView = {
   stage: 'trained',
   showBroadcastPanel: true,
   showTournament: true,
+  showTournamentTeaser: false,
   showAgentDetail: true,
 }
 

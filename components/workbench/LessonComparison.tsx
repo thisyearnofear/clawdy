@@ -48,7 +48,13 @@ export function LessonComparison({
     <section className={styles.lessonCard} aria-label="Practice comparison" role="status">
       <div className={styles.trainingResultHeader}>
         <GitCompareArrows size={14} />
-        <strong>Fresh re-run · Parent vs Trained</strong>
+        <strong>
+          {delta > 0
+            ? `Coaching paid off: +${delta} banked`
+            : delta < 0
+              ? `Not yet: ${delta} — a dip before it clicks`
+              : 'Even score — check what moved'}
+        </strong>
       </div>
       <p className={styles.correctionNote}>
         These scores are from a <strong>fresh matched re-run</strong> of both brains on this practice board — not the race you just coached or watched.
