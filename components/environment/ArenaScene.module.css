@@ -819,7 +819,7 @@ a.secondaryButton { text-decoration: none; }
 .bootLine[data-stage='3'] { animation: none; transform: scaleX(1); background: #6a8d61; }
 .bootSteps { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; font: 10px var(--font-geist-mono), monospace; letter-spacing: 0.08em; color: #657067; }
 .bootSteps li[data-done='true'] { color: var(--ink); }
-.stageEnter { animation: stageIn 420ms ease both; }
+.stageEnter { animation: stageIn 420ms ease backwards; }
 .hintEnter { animation: hintIn 360ms ease both; }
 .playPulse { animation: playPulse 1.6s ease-in-out infinite; }
 
