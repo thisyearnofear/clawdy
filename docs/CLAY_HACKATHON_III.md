@@ -1,8 +1,9 @@
 # CLAY Hackathon III — Clawdy Implementation Plan
 
-> Status: **committed plan — build not started** (December 10, 2026).
+> Status: **active build — canonical mainnet proof verified** (December 13, 2026).
 > Product authority remains [HACKATHON.md](HACKATHON.md). This file is the execution contract for the CLAY Hackathon III entry and the baseline for the post-event review.
 > Event page: <https://hackathon.lofitheyeti.com>
+> Form-ready copy: [CLAY_SUBMISSION_COPY.md](CLAY_SUBMISSION_COPY.md)
 
 ## Decision and authority
 
@@ -41,8 +42,8 @@ Proceed under conservative assumptions while waiting for answers: disclose all p
 | Enter CLAY III with Clawdy | **Approved** |
 | Sui/Walrus used only as an evidence/proof layer | **Approved boundary** |
 | No wallet onboarding, chain selector, token reward, payment, auction, lease, or financial role | **Binding non-goal** |
-| Mainnet package/proof publication | **Pending explicit owner approval after cost dry-run**; no real-money write is authorized by this document |
-| Self-service guest proof publication | **Recommended, but feature-gated and rate-limited**; confirm before exposing publicly |
+| Mainnet package/proof publication | **Approved within a small bounded publisher budget**; first canonical proof published and verified December 13 |
+| Self-service guest proof publication | **Live with per-browser/global caps and a low-balance publisher key** |
 | Lofi character/brand use | **Do not use unless organizer permission/brand kit is confirmed**; use an original frost motif if a cosmetic pass earns time |
 
 ## Why this shape
@@ -554,11 +555,11 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 | 2026-12-13 | Production frontend deployed and full desktop judge path verified | `ccdd1db` | GitHub `main` pushed; Vercel status success; fresh production browser completed guided doctrine → approve 3 lessons → train → comparison → publish → `Open proof` → `VERIFIED`; independent CLI verifier passed artifact/replay/policy/result/Sui checks; 390px proof page had `innerWidth=390`, `bodyScrollWidth=390`, no horizontal overflow | production browser proof `U8P1XnA7Lx2E`; artifact `4e7a270f6077643f6d7601a78e7fa063d47b274fa6533d5bc6d25976d24a31b3`; canonical pack `2f959bba1ac8261ea41d55b3288c9e85904a6dcd51f85767def5df5e1950448a`; checkpoint `e645efcf701cdc0f0af3bc5247c06fea855f0299634009fa554712572b6718ed`; blob `uW9h5-7brGbREsQqipRUlvoodgbSfPtHHCvnsUOWmnw` (object `0xb3e2eee84a0b36e188f888bcacaeece6efb47c260586895167a3f627b7920599`, end epoch 612); proof object `0x797c497e9bea847c3f95072967c949e2a2c774310e03d20c9117cc2370158aeb`; tx `A4cT63PH43nTpPbqm7wpuYZTkN2aNkzzksTKrzV4L35o` |
 | 2026-12-13 | Shared-replay conversion and first-boot race fixed | `77131d3` | New pure autostart predicate test passed; `npm test` 96 files / 904 tests passed; production build passed; Vercel deployment `FEV7xU6Njpdu2sLW4ZatGkX7xL4k` succeeded; production proof page `U8P1XnA7Lx2E` still renders `VERIFIED` | Shared-replay boots no longer race the first-Clash autostart; explicit replay opens pause a live local run before review; shared replay panel now has a “Train your own brain” conversion action |
 | 2026-12-13 | Offline/degraded-service gameplay check | `77131d3` plus local dev configuration | Sandbox-hosted dev build booted with `NEXT_PUBLIC_CONVEX_URL` empty; fresh browser completed doctrine → 3 approvals → train → comparison, then started a live Clash and advanced to tick 121 with score 2–0; no browser errors beyond known library warnings | Proof card correctly reported “Convex is offline in this build, so proof publication is unavailable”; gameplay, training, comparison, and live simulation remained local-first |
-| 2026-12-13 | Mainnet Walrus/Sui cost measured and publisher funded | working tree pending commit | 96,602-byte/3-epoch quote: 35,319,375 WAL base units (`0.035319375` WAL); mainnet anchor dry-run after deployment: 3,862,000 mist; publisher funding verified on-chain | Publisher `0x9921eed4d357ad088405dff353e8df5abc3c7f2fb36705caac0d4b85d570e680` received 1 WAL and 1.25 SUI total after a corrected gas estimate; initial 0.5 SUI estimate was insufficient because package publication cost measured about 1.04 SUI |
+| 2026-12-13 | Mainnet Walrus/Sui cost measured and publisher funded | `3e333d8` | 96,602-byte/3-epoch quote: 35,319,375 WAL base units (`0.035319375` WAL); mainnet anchor dry-run after deployment: 3,862,000 mist; publisher funding verified on-chain | Publisher `0x9921eed4d357ad088405dff353e8df5abc3c7f2fb36705caac0d4b85d570e680` received 1 WAL and 1.25 SUI total after a corrected gas estimate; initial 0.5 SUI estimate was insufficient because package publication cost measured about 1.04 SUI |
 | 2026-12-13 | Mainnet proof registry deployed and validated | `3e333d8` | Publish tx `5QhZFNJdUewbh5aPcgbyKvDag3Wd3gqexk9A8z5Kp246` succeeded; package object is immutable/version 1; `anchor_proof` metadata reads back on mainnet; post-publish balance 0.210437802 SUI + 1 WAL | mainnet package `0x25207be9b7a3814e018c5fbb608dd83374de49faad0b2bdfdaa2740c46c979c7`; upgrade cap `0x059f4e1c24e0a4cc82f89ffb5188f250c51b80c0d8761cfbc6e364896ae5da58` is owned by the operator funding wallet `0xd125bd40c0090265b29828b0692b6a5e999223dc3146f19ec48eb843c6703bd1`, not the hot publisher key; publication gas 1,039,562,396 mist |
 | 2026-12-13 | Production Convex switched to mainnet | `3bf9c4f` | `proofs:availability` returned configured/mainnet with the deployed package; `PROOF_PUBLICATION_MAX_WAL_COST=40000000` and `PROOF_PUBLICATION_MAX_UPLOAD_TIP_MIST=5000000` set server-side | First mainnet attempt `Ums0MCztd9cW` failed before any Walrus/Sui write because the relay required a 2,579,480-mist tip while the cap was 1,000,000; no blob or anchor was created |
-| 2026-12-13 | First canonical mainnet proof published from production | working tree pending commit | Fresh production browser completed guided doctrine → approve 3 lessons → train → publish → live; proof page rendered `VERIFIED`; independent CLI verification passed artifact bytes, schema, checkpoint/recording digests, both replay simulations, both frozen-policy reproductions, result, and Sui object readback | proof `a0wTdHPS6Fa-`; artifact `56aac255eb0ab909b3a3472454c24bafecfde3f5520daa0054beae02aaffda85`; canonical pack `8b63dd0215308109bc0f8b772be4631810e0802dc2052c185afb26919132949c`; checkpoint `cc0803d3a5e26c69b6ee30f3c9be6a9530cf6c20bdf08c8601930bd3d0c920d0`; blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` (object `0x81bde935fde3e340e33f871bcbe132126dd7f5e5f3317ccaaa4cc043c49fa756`, end epoch 48); proof object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5`; tx `57cguu7csb7jkQRke5DPP9QuQdgQapB6hoLg66KAN3iH` |
-| 2026-12-13 | Mainnet publisher spend measured | working tree pending commit | Balance changed from 210,437,802 mist + 1,000,000,000 WAL base units after package publication to 201,778,649 mist + 964,680,625 WAL base units after the proof | Actual first-proof spend: 8,659,153 mist (`0.008659153` SUI) + 35,319,375 WAL base units (`0.035319375` WAL); WAL matched the preflight quote exactly, SUI includes relay/register/certify/anchor effects |
+| 2026-12-13 | First canonical mainnet proof published from production | `a430b98` | Fresh production browser completed guided doctrine → approve 3 lessons → train → publish → live; proof page rendered `VERIFIED`; independent CLI verification passed artifact bytes, schema, checkpoint/recording digests, both replay simulations, both frozen-policy reproductions, result, and Sui object readback | proof `a0wTdHPS6Fa-`; artifact `56aac255eb0ab909b3a3472454c24bafecfde3f5520daa0054beae02aaffda85`; canonical pack `8b63dd0215308109bc0f8b772be4631810e0802dc2052c185afb26919132949c`; checkpoint `cc0803d3a5e26c69b6ee30f3c9be6a9530cf6c20bdf08c8601930bd3d0c920d0`; blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` (object `0x81bde935fde3e340e33f871bcbe132126dd7f5e5f3317ccaaa4cc043c49fa756`, end epoch 48); proof object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5`; tx `57cguu7csb7jkQRke5DPP9QuQdgQapB6hoLg66KAN3iH` |
+| 2026-12-13 | Mainnet publisher spend measured | `a430b98` | Balance changed from 210,437,802 mist + 1,000,000,000 WAL base units after package publication to 201,778,649 mist + 964,680,625 WAL base units after the proof | Actual first-proof spend: 8,659,153 mist (`0.008659153` SUI) + 35,319,375 WAL base units (`0.035319375` WAL); WAL matched the preflight quote exactly, SUI includes relay/register/certify/anchor effects |
 
 ## Pre-submission checklist
 
@@ -578,9 +579,9 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 - [x] Desktop browser path verified on production.
 - [ ] Mobile/390px browser path verified on production.
 - [ ] 3–5 minute video recorded on production.
-- [ ] Square logo exported.
+- [x] Square logo exported.
 - [x] Public GitHub repo current.
-- [ ] README/submission copy separates pre-existing and in-window work.
+- [x] README/submission copy separates pre-existing and in-window work.
 - [ ] Submission completed early enough to leave deadline buffer.
 
 ## Post-event review record
