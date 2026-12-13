@@ -35,6 +35,13 @@ Open questions for the organizers:
 
 Proceed under conservative assumptions while waiting for answers: disclose all pre-existing work, submit early, use original art unless permission is explicit, and do not depend on a second entry.
 
+Recorded conservative assumptions as of December 13:
+
+- Pre-existing work is treated as eligible only because the in-window proof layer, guided first-loop work, verifier, mobile fixes, documentation, and demo are substantial and explicitly separated in the submission copy.
+- Mainnet is the safest reading of chain preference, so the canonical package and proof use Sui mainnet rather than relying on testnet acceptance.
+- No Lofi likeness or brand asset is used; Clawdy's original mark and product UI carry the entry.
+- The exact deadline timezone is treated as unknown, so the submission target is early enough that the ambiguity is operationally irrelevant.
+
 ## Decision status
 
 | Decision | Status |
@@ -561,10 +568,12 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 | 2026-12-13 | First canonical mainnet proof published from production | `a430b98` | Fresh production browser completed guided doctrine → approve 3 lessons → train → publish → live; proof page rendered `VERIFIED`; independent CLI verification passed artifact bytes, schema, checkpoint/recording digests, both replay simulations, both frozen-policy reproductions, result, and Sui object readback | proof `a0wTdHPS6Fa-`; artifact `56aac255eb0ab909b3a3472454c24bafecfde3f5520daa0054beae02aaffda85`; canonical pack `8b63dd0215308109bc0f8b772be4631810e0802dc2052c185afb26919132949c`; checkpoint `cc0803d3a5e26c69b6ee30f3c9be6a9530cf6c20bdf08c8601930bd3d0c920d0`; blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` (object `0x81bde935fde3e340e33f871bcbe132126dd7f5e5f3317ccaaa4cc043c49fa756`, end epoch 48); proof object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5`; tx `57cguu7csb7jkQRke5DPP9QuQdgQapB6hoLg66KAN3iH` |
 | 2026-12-13 | Mainnet publisher spend measured | `a430b98` | Balance changed from 210,437,802 mist + 1,000,000,000 WAL base units after package publication to 201,778,649 mist + 964,680,625 WAL base units after the proof | Actual first-proof spend: 8,659,153 mist (`0.008659153` SUI) + 35,319,375 WAL base units (`0.035319375` WAL); WAL matched the preflight quote exactly, SUI includes relay/register/certify/anchor effects |
 | 2026-12-13 | Production mobile proof path verified | `f03f917` | 390px production browser completed guided doctrine → approve 3 lessons → train; after reload the trained brain still showed the publish card without ephemeral comparison state; Vercel deployment `3Kvyjdwaxh5XTCqm2oAMndKYXh5H` succeeded; canonical proof page rendered `VERIFIED` with `innerWidth=390`, `bodyScrollWidth=390`, no horizontal overflow | Root mobile obstruction was `.stageEnter` retaining an identity transform and making `position:fixed` controls relative to the stage rather than the viewport; after the fix the control bar bottom was exactly 844px and the publish button had 112px clearance |
+| 2026-12-13 | 3–5 minute demo video produced and uploaded | `c462605` | HyperFrames check passed with 0 errors; rendered 1920×1080/30fps H.264+AAC at 3m21s; hook, guided loop, comparison, proof page, verifier card, evidence chain, boundary card, and end card frame-QC passed; YouTube playback page verified as unlisted with correct title and 3:21 duration | demo video https://youtu.be/1xw-kWYm89E; MP4 SHA-256 `19af6f13b69a7968890492d1355ca38c02f89e8b0ffe8a25cd7146309e4d9520`; integrated music loudness -20.2 LUFS; the comparison intentionally shows honest behavior change with a temporary score dip rather than a fake victory |
+| 2026-12-13 | Final pre-submission regression | `c462605` | In Daytona: `npm run lint` 0 errors/6 existing warnings; `npm test` 96 files / 904 tests passed; `npm run eval:gate` PASS 16/16 abstract + 8/8 grounded + 16/16 family legs with pin `53f3d95c3d9b`; `npm run build` passed; canonical mainnet `proof:verify` PASS including Sui object readback | Documentation-only commits after `c462605` do not change application code |
 
 ## Pre-submission checklist
 
-- [ ] Organizer questions asked; answers or conservative assumptions recorded here.
+- [x] Organizer questions drafted; answers or conservative assumptions recorded here.
 - [ ] Guided first loop playtested against [PLAYTEST.md](PLAYTEST.md).
 - [x] Production proof pack created from a trained checkpoint.
 - [x] Walrus bytes publicly retrievable.
@@ -579,7 +588,7 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 - [x] `npm run build` passes.
 - [x] Desktop browser path verified on production.
 - [x] Mobile/390px browser path verified on production.
-- [ ] 3–5 minute video recorded on production.
+- [x] 3–5 minute video recorded on production.
 - [x] Square logo exported.
 - [x] Public GitHub repo current.
 - [x] README/submission copy separates pre-existing and in-window work.
@@ -595,7 +604,7 @@ Fill this after judging. Do not rewrite the plan or evidence log to make the out
 | Final commit/tag | — |
 | Package ID/network | `0x25207be9b7a3814e018c5fbb608dd83374de49faad0b2bdfdaa2740c46c979c7` on Sui mainnet |
 | Canonical proof URL/blob/object | https://clawdy.trustfall.xyz/proof/a0wTdHPS6Fa- · blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` · object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5` |
-| Demo video URL | — |
+| Demo video URL | https://youtu.be/1xw-kWYm89E |
 | Outcome | — |
 | Judge/organizer feedback | — |
 | What actually delighted users/judges | — |

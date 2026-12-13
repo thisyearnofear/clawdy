@@ -55,6 +55,7 @@ npm run proof:verify -- \
 ## Links
 
 - Live app: https://clawdy.trustfall.xyz/
+- Demo video: https://youtu.be/1xw-kWYm89E
 - Repository: https://github.com/thisyearnofear/clawdy
 - Square logo PNG: `public/clay-logo-1024.png`
 - Square logo SVG source: `public/clay-logo.svg`
