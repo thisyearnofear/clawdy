@@ -3,14 +3,15 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { ARENA_WORLD } from '../services/arenaCourse'
-import { buildAgentProofPack } from '../services/agentProof'
+import { buildAgentProofPack, sha256Hex } from '../services/agentProof'
 import { importCheckpointJson } from '../services/checkpointStorage'
 import { buildLadderContext, runPublicCertificationMatch } from '../services/ladderRunner'
+import { encodeProofArtifact } from '../services/proofArtifact'
 import { SEASON_0_BASE_CHECKPOINT } from '../services/policyModel'
 import { SEASON_0_STARTER_CHECKPOINT } from '../services/starterCheckpoint'
 
 function usage(): never {
-  console.error('Usage: npx tsx scripts/create-proof-pack.ts <output.json> [subject-checkpoint.json] [seed]')
+  console.error('Usage: npx tsx scripts/create-proof-pack.ts <output.json.gz> [subject-checkpoint.json] [seed]')
   process.exit(2)
 }
 
@@ -52,10 +53,12 @@ async function main() {
       colliderSha256: ARENA_WORLD.colliderSha256,
     },
   })
-  writeFileSync(output, built.canonical)
+  const artifact = await encodeProofArtifact(built.canonical)
+  writeFileSync(output, artifact)
   console.log(`wrote ${output}`)
+  console.log(`artifact sha256: ${await sha256Hex(artifact)}`)
   console.log(`canonical pack sha256: ${built.canonicalPackSha256}`)
-  console.log(`bytes: ${new TextEncoder().encode(built.canonical).byteLength}`)
+  console.log(`bytes: ${artifact.byteLength} compressed (${new TextEncoder().encode(built.canonical).byteLength} canonical JSON)`)
   console.log(`certification: subject ${match.banked.a}, opponent ${match.banked.b}, winner ${match.winner ?? 'tie'}`)
 }
 

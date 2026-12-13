@@ -105,6 +105,7 @@ import { FirstLoopGuide } from '../workbench/FirstLoopGuide'
 import { alignBuildToForgedLook, type ForgedLook } from '../../services/forgeView'
 import { LessonComparison } from '../workbench/LessonComparison'
 import { LiveCallPrompt } from '../workbench/LiveCallPrompt'
+import { ProofPublicationCard } from '../workbench/ProofPublicationCard'
 import { HelpDrawer } from '../workbench/HelpDrawer'
 import { ReplayPanel } from '../workbench/ReplayPanel'
 import { ReceiptsStrip } from '../workbench/ReceiptsStrip'
@@ -2987,6 +2988,7 @@ function Workbench({
             onRecompare={recompare}
             recompareBusy={recompareBusy}
           />
+          <ProofPublicationCard key={activeCheckpoint.weightsHash} checkpoint={activeCheckpoint} />
         </div>
       )}
 

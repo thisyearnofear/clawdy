@@ -128,6 +128,62 @@ export default defineSchema({
     .index('by_guest_job', ['guestKey', 'jobId'])
     .index('by_guest_seen', ['guestKey', 'serverSeenAt']),
 
+  // Public evidence publication jobs (docs/CLAY_HACKATHON_III.md). Rows are a
+  // cache/index of the state machine only: Walrus bytes and the immutable Sui
+  // object are the public evidence once live. The full checkpoint is stored so
+  // a crashed job can be retried deterministically; it is public proof input,
+  // never private account data.
+  proofJobs: defineTable({
+    proofId: v.string(),
+    ownerKey: v.string(),
+    checkpointId: v.string(),
+    weightsHash: v.string(),
+    checkpointSha256: v.string(),
+    checkpointJson: v.string(),
+    seed: v.number(),
+    status: v.union(
+      v.literal('queued'),
+      v.literal('certifying'),
+      v.literal('uploading'),
+      v.literal('anchoring'),
+      v.literal('live'),
+      v.literal('failed'),
+    ),
+    packStorageId: v.optional(v.id('_storage')),
+    artifactSha256: v.optional(v.string()),
+    packBytes: v.optional(v.number()),
+    costEstimateJson: v.optional(v.string()),
+    walrusUploadStepJson: v.optional(v.string()),
+    walrusBlobId: v.optional(v.string()),
+    walrusBlobObjectId: v.optional(v.string()),
+    walrusBlobUrl: v.optional(v.string()),
+    walrusEndEpoch: v.optional(v.number()),
+    suiNetwork: v.optional(v.string()),
+    suiPackageId: v.optional(v.string()),
+    suiTransactionDigest: v.optional(v.string()),
+    suiProofObjectId: v.optional(v.string()),
+    publisherAddress: v.optional(v.string()),
+    error: v.optional(v.string()),
+    leaseId: v.optional(v.string()),
+    leaseUntil: v.optional(v.number()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+    deadline: v.number(),
+  })
+    .index('by_proof', ['proofId'])
+    .index('by_owner_created', ['ownerKey', 'createdAt'])
+    .index('by_status', ['status']),
+
+  // Proof publication is paid for by a server wallet, so attempts are budgeted
+  // both per browser/account key and globally per rolling day. Guest keys are
+  // not strong identity; the global cap is the real abuse backstop.
+  proofAttempts: defineTable({
+    ownerKey: v.string(),
+    at: v.number(),
+  })
+    .index('by_owner_at', ['ownerKey', 'at'])
+    .index('by_at', ['at']),
+
   // Server-verified ladder: one best entry per account. Rows are written only by
   // internal mutations after the server has replayed the submission itself.
   // `mode` / `build` / `chassis` are additive (league plan, Stream C): entries

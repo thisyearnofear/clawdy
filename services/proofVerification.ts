@@ -173,17 +173,11 @@ export async function verifyAgentProofPack(input: unknown): Promise<AgentProofVe
   }
 }
 
-/** Compare a canonical artifact digest with the exact bytes supplied by storage. */
-export async function verifyArtifactBytes(bytes: Uint8Array, expectedCanonicalSha256: string): Promise<AgentProofVerificationCheck> {
+/** Verify the exact public artifact bytes against the digest anchored on Sui. Compression/encoding is irrelevant here: the chain commits to bytes, not to a re-serialized object. */
+export async function verifyArtifactBytes(bytes: Uint8Array, expectedArtifactSha256: string): Promise<AgentProofVerificationCheck> {
   const rawSha256 = await sha256Hex(bytes)
-  try {
-    const parsed = JSON.parse(new TextDecoder().decode(bytes)) as unknown
-    const canonical = await canonicalSha256(parsed)
-    if (canonical !== expectedCanonicalSha256) {
-      return fail('artifact-bytes', 'stored artifact canonical digest matches anchor', `expected ${expectedCanonicalSha256}, canonical ${canonical}, raw ${rawSha256}`)
-    }
-    return pass('artifact-bytes', 'stored artifact canonical digest matches anchor', rawSha256 === canonical ? rawSha256 : `canonical ${canonical}; stored bytes hash ${rawSha256}`)
-  } catch (error) {
-    return fail('artifact-bytes', 'stored artifact canonical digest matches anchor', error instanceof Error ? error.message : String(error))
+  if (rawSha256 !== expectedArtifactSha256) {
+    return fail('artifact-bytes', 'stored artifact SHA-256 matches anchor', `expected ${expectedArtifactSha256}, got ${rawSha256}`)
   }
+  return pass('artifact-bytes', 'stored artifact SHA-256 matches anchor', rawSha256)
 }

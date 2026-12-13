@@ -52,6 +52,17 @@ CONVEX_DEPLOYMENT=prod:accomplished-capybara-638 npx convex env set TRIPO_API_KE
 
 (Set on prod Oct 5; verified the same day by comparing a hash of the prod value with the local key. `npx convex env get` prints the secret, so compare hashes, not values.) Without it `forge.start` fails with `forge-not-configured`; nothing else depends on it. Optional: `FORGE_PER_ACCOUNT_LIMIT` (default 2) and `FORGE_GLOBAL_CREDIT_CAP` (default 2000 credits; a forge reserves 40).
 
+Public proof publication (`convex/proofRun.ts`) uses a dedicated low-value chain publisher key, server-side only. Never paste the key into git, docs, logs, or client-visible env vars:
+
+```bash
+# read the key from an operator-held file; do not print it
+CONVEX_DEPLOYMENT=prod:accomplished-capybara-638 npx convex env set PROOF_PUBLISHER_PRIVATE_KEY "$(cat /path/to/proof-testnet-ed25519.key)"
+CONVEX_DEPLOYMENT=prod:accomplished-capybara-638 npx convex env set PROOF_PUBLICATION_NETWORK testnet
+CONVEX_DEPLOYMENT=prod:accomplished-capybara-638 npx convex env set ASSET_BASE_URL https://clawdy.trustfall.xyz
+```
+
+The testnet Move package is compiled into `services/suiPublication.ts`; use `PROOF_PUBLICATION_PACKAGE_ID` only for a newer package. Optional hard caps are `PROOF_PUBLICATION_WALRUS_EPOCHS` (default 3), `PROOF_PUBLICATION_MAX_WAL_COST` (base units), `PROOF_PUBLICATION_MAX_UPLOAD_TIP_MIST`, `PROOF_PUBLICATION_MAX_ESTIMATED_SUI_MIST`, `PROOF_PUBLICATION_PER_OWNER_MS`, and `PROOF_PUBLICATION_GLOBAL_DAILY_CAP`. Mainnet is non-default and requires explicit owner approval plus a separately funded/bounded publisher key. `convex/crons.ts` runs the proof sweep every 2 minutes; the action also uses lease ids so a restart cannot duplicate an in-flight paid write.
+
 **The Forge needs the sweep cron.** A failed scheduled action is not retried, so a transient poll failure would otherwise leave a forge pending forever (player blocked, credits held). `convex/crons.ts` runs `forge.sweep` every 2 minutes to fail overdue forges and restart quiet polls; it ships with the normal `npx convex deploy`.
 
 **Deploy from committed code.** `npx convex deploy` bundles the working tree, including other people's uncommitted edits (for example a half-done change to `services/chassis.ts`, which the league code imports). Deploy from a clean checkout of `main` instead:
@@ -77,7 +88,7 @@ Writes `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` into `.env.local`. With 
 
 **Payload validators must accept every field the client sends.** Convex object validators reject unknown fields, so a validator that omits a client-sent field breaks sync with a bare Server Error — as happened when `arenaActionV` omitted `resourceId` on collect actions and every collect lesson failed `upsertExample` (Dec 2026). `convex/__tests__/sync.test.ts` pins the real client collect shape as a regression test; update it whenever the `ArenaAction` shapes in `services/arenaEpisode.ts` change.
 
-**Schema changes are a two-push, reviewed procedure.** `convex/schema.ts` changes with new *optional* columns go to a **preview/dev** deployment first together with any backfill (`npx convex run sync:backfillLegacy` — idempotent; stamps owner/LWW clocks and promotes legacy `payload` blobs into the typed `doc` column, flagging rejects as `payloadRejected` instead of destroying them). Verify on the preview, then push to prod. Never deploy a schema that narrows or reinterprets existing columns without the backfill having run. `convex.json` is not required: the default deploy ships every module in `convex/`.
+**Schema changes are a two-push, reviewed procedure.** `convex/schema.ts` changes with new *optional* columns go to a **preview/dev** deployment first together with any backfill (`npx convex run sync:backfillLegacy` — idempotent; stamps owner/LWW clocks and promotes legacy `payload` blobs into the typed `doc` column, flagging rejects as `payloadRejected` instead of destroying them). Verify on the preview, then push to prod. Never deploy a schema that narrows or reinterprets existing columns without the backfill having run. `convex.json` is required for the current deployment because Node actions must externalize the Mysten/Sui/Walrus packages; the default deploy still ships every module in `convex/`.
 
 **Production (Vercel):** set `NEXT_PUBLIC_CONVEX_URL` to the **prod** deployment URL (e.g. `https://<deployment>.convex.cloud`) on the Vercel project, then redeploy so the client bundle inlines it. Live app: [https://clawdy.trustfall.xyz/](https://clawdy.trustfall.xyz/). Dashboard: Convex project `clawdy` on the team that owns the deployment. Sign-in needs extra Convex env vars on each deployment: see [AUTH.md](AUTH.md#deployments).
 

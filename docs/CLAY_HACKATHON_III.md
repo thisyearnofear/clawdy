@@ -183,11 +183,12 @@ The existing `weightsHash` remains a compatibility fingerprint. It is explicitly
 Add and use strong digests:
 
 - `checkpointSha256` over canonical checkpoint bytes;
-- `canonicalPackSha256` over the exact canonical evidence-pack bytes;
+- `canonicalPackSha256` over the canonical evidence-pack JSON as a logical pack digest;
+- `artifactSha256` over the exact stored artifact bytes;
 - `recordingSha256[]` over canonical recording bytes;
 - `manifestSha256` if the manifest is separable from embedded evidence.
 
-The Move anchor uses `canonicalPackSha256`, not the legacy `weightsHash`.
+Replay checkpoints make the canonical JSON repetitive. The public artifact is therefore gzip-compressed canonical JSON (`gzip+json-v1`); raw canonical JSON remains a legacy read path for early test artifacts. Compression is transport encoding, not a change to the inner proof schema. The Move anchor uses `artifactSha256` over the exact Walrus bytes, not the legacy `weightsHash` and not a re-serialization-dependent JSON digest.
 
 ### Privacy rules
 
@@ -232,8 +233,8 @@ overall: PASS
 
 ### Verification tiers
 
-1. Download Walrus bytes and recompute `canonicalPackSha256`.
-2. Validate checkpoint schema and recompute `checkpointSha256`.
+1. Download Walrus bytes and recompute `artifactSha256`; then decode `gzip+json-v1` bytes into the canonical proof JSON.
+2. Validate checkpoint schema and recompute `checkpointSha256` and the logical `canonicalPackSha256`.
 3. Re-simulate recordings with the pinned rules and confirm zero divergence.
 4. If feasible, re-run the checkpoint through `ArenaRunner` and confirm the policy reproduces the recorded actions/result, not merely that the action log is internally consistent.
 5. Read the Sui anchor object/event and compare the digest.
@@ -543,22 +544,29 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 | 2026-12-13 | Move proof registry compile check | uncommitted working tree | `sui move build` passed cleanly for `move/clawdy-proof` | No package publication or anchor transaction yet |
 | 2026-12-13 | Daytona sandbox regression checkpoint | uncommitted working tree in `clawdy-clay` (`sbx_2tkmAFJNLaXsu82qUyBkM7-us-east-ash-1`) | `npm test`: 92 files / 883 tests passed; `npm run lint`: 0 errors, 6 warnings; `npx tsc --noEmit`: passed; `npm run build`: passed; `npm run eval:gate`: PASS with pin `53f3d95c3d9b` | Heavy verification moved off the owner's constrained Mac; no `.env*` secrets copied to the sandbox |
 | 2026-12-13 | Local proof-pack CLI checkpoint | uncommitted working tree in Daytona | `npm run proof:create -- /tmp/clawdy-proof.json` wrote a 1,783,973-byte canonical pack; `npm run proof:verify -- /tmp/clawdy-proof.json` passed artifact, checkpoint, replay, policy-reproduction, and result checks | Canonical pack SHA-256 for this starter fixture: `f0e3f7d0dc5d719bfa6db854a31001874830824f068cb4dfd31c33a8b04dec69`; certification starter 6 vs base 2 |
+| 2026-12-13 | Gzip artifact encoding and digest semantics landed | uncommitted working tree in Daytona | Artifact bytes compressed from 1,783,973 canonical JSON bytes to 92,611 gzip bytes; verification passed all 13 pack checks | `artifactSha256` is the exact stored-byte digest anchored on Sui; `canonicalPackSha256` remains the logical inner JSON digest |
+| 2026-12-13 | First signed Walrus relay upload and Sui testnet anchor | uncommitted working tree in Daytona | CLI verifier passed artifact bytes, schema, checkpoint/recording digests, both replay simulations, both frozen-policy reproductions, aggregate result, and the independent Sui object readback | artifact `8afb4bab40f758cada6342828e86e6fe42747cadb44676cef4679ebbd39c39b5`; Walrus blob `r7XahE3xEhTTtilZ2aSW8PuEBEhK5120f3DKLg35tNY` (object `0xc9b5e8156c51b91dbe059acf31075bd5c7a6da9d8c10048d7f4369411f87d1da`, end epoch 612); package `0xfbb6f358168a17a0613fb5a069e12db4cf0f99526423acee2b1dad02e14f75a1`; tx `tAsjpuoFu16aotXze6bxi7jie9oQowq8BPnCVsugGYM`; proof object `0x97d6d9b0e4541a0c326977f46e4c476e77b19c0be72eb9ec750651efec38b2b6` |
+| 2026-12-13 | Convex proof-publication state machine hardened | uncommitted working tree in Daytona | `convex/__tests__/proofs.test.ts`: 6 tests passed, covering public metadata redaction, per-owner/global caps, sweep timeout/restart, terminal-state protection, and lease takeover/expiry | Jobs use lease id + expiry around paid Walrus/Sui work; public queries do not expose checkpoint JSON, owner keys, cost internals, or upload resume state |
+| 2026-12-13 | Server-paid proof validated on a local Convex backend | uncommitted working tree in Daytona | Browser-independent action smoke reached `live`; CLI verifier then passed the artifact and Sui anchor | proof `jk70RUuOiUnj`; artifact `333488bc183a1be8f95f407df547d2bd26ef6fb236dc73f37d6d90ca4eb75fa3`; blob `3Xb-xNd9DOS8Ey3pJdtk1xRuDeknCDy6ZxsEYVQthDg`; proof object `0x43bedf379ee5db1aca532a9362b0c2f6b80d9593fdc5a49f15e675e047cf9a71`; tx `F9rATEnKTpnxNdqYW3WhwoSVmL2tAdLYiRWsZnhKcDKZ` |
+| 2026-12-13 | Publish ceremony and public proof UI browser-verified | uncommitted working tree in Daytona | Fresh desktop browser completed guided doctrine → approve 3 lessons → train → comparison → publish → `Open proof` → `VERIFIED`; mobile 390px proof page verified with no horizontal overflow | Browser-created trained checkpoint proof `IFXWRdKzFvTK`; artifact `4c5ee4a552b723e21a6666e437f5c9ba22411650747f25e28aa74e88f4883d73`; blob `1TAEjdnp93WPgQ3Lb76vIZiY5jaDGpLhZCU187i7Mvg`; proof object `0xddbed777b01faff24c7e733e4b7873d22a0015d1da85f8f6d6f2eb302e71c5cf`; tx `M5HXpZBDCTHUV821ymNo7NrfmU6T9LtbEqBXwqUH18H` |
+| 2026-12-13 | Convex production deployment and server-paid prod validation | uncommitted working tree in Daytona | `CONVEX_DEPLOYMENT=prod:accomplished-capybara-638 npx convex deploy --yes --typecheck=disable` succeeded; prod `proofs:availability` reports configured/testnet; a prod action smoke reached `live`; independent CLI verification passed | prod proof `l2apImaIwX-h`; artifact `74128b7f6425c67ac5b8550482080f399742acf7a4580a9ec510b9502571dcfe`; blob `Ofjz_nrjb0bk56EhXwbHat988dz_7y51YX0fFhfEx2k` (object `0xb4527f1902d14fddc749bec1e591c390e514b0f9f2b9599b2dc7e91b8f0d1530`, end epoch 612); proof object `0xc740bf866f220a6325448605df871fd4c22bc17ebfbc782e2b7fa8b2559760b4`; tx `FvF4y7XJQSn7jyvb2toPMBdo2Tuvk4rAPR7wSwKcXr1b` |
+| 2026-12-13 | Final regression checkpoint after proof integration | uncommitted working tree in Daytona | `npm test`: 96 files / 903 tests passed; `npm run lint`: 0 errors, 6 warnings; `npm run build`: passed; `npm run eval:gate`: PASS with pin `53f3d95c3d9b`; TypeScript passed during build | Sandbox needed `ca-certificates` installed before the anonymous local Convex backend could start; production frontend/Vercel redeploy remains separate |
 
 ## Pre-submission checklist
 
 - [ ] Organizer questions asked; answers or conservative assumptions recorded here.
 - [ ] Guided first loop playtested against [PLAYTEST.md](PLAYTEST.md).
-- [ ] Production proof pack created from a trained checkpoint.
-- [ ] Walrus bytes publicly retrievable.
-- [ ] Sui anchor confirmed and Package ID recorded.
-- [ ] CLI verifier passes canonical proof and fails tampered fixtures.
-- [ ] Proof page recomputes hashes and labels network/status accurately.
-- [ ] Privacy scan completed: no raw notes, account IDs, secrets, hidden seeds, or private layouts in pack.
+- [x] Production proof pack created from a trained checkpoint.
+- [x] Walrus bytes publicly retrievable.
+- [x] Sui anchor confirmed and Package ID recorded.
+- [x] CLI verifier passes canonical proof and fails tampered fixtures.
+- [x] Proof page recomputes hashes and labels network/status accurately.
+- [x] Privacy scan completed: no raw notes, account IDs, secrets, hidden seeds, or private layouts in pack.
 - [ ] Core game works with proof services disabled/unconfigured.
-- [ ] `npm run lint` passes.
-- [ ] `npm test` passes.
-- [ ] `npm run eval:gate` reproduces pin `53f3d95c3d9b`.
-- [ ] `npm run build` passes.
+- [x] `npm run lint` passes.
+- [x] `npm test` passes.
+- [x] `npm run eval:gate` reproduces pin `53f3d95c3d9b`.
+- [x] `npm run build` passes.
 - [ ] Desktop browser path verified on production.
 - [ ] Mobile/390px browser path verified on production.
 - [ ] 3–5 minute video recorded on production.

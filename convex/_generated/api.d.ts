@@ -19,8 +19,11 @@ import type * as league from "../league.js";
 import type * as leagueRun from "../leagueRun.js";
 import type * as lib_identity from "../lib/identity.js";
 import type * as lib_payload from "../lib/payload.js";
+import type * as lib_ruleset from "../lib/ruleset.js";
 import type * as lineage from "../lineage.js";
 import type * as matches from "../matches.js";
+import type * as proofRun from "../proofRun.js";
+import type * as proofs from "../proofs.js";
 import type * as sync from "../sync.js";
 import type * as trainingJobs from "../trainingJobs.js";
 
@@ -42,8 +45,11 @@ declare const fullApi: ApiFromModules<{
   leagueRun: typeof leagueRun;
   "lib/identity": typeof lib_identity;
   "lib/payload": typeof lib_payload;
+  "lib/ruleset": typeof lib_ruleset;
   lineage: typeof lineage;
   matches: typeof matches;
+  proofRun: typeof proofRun;
+  proofs: typeof proofs;
   sync: typeof sync;
   trainingJobs: typeof trainingJobs;
 }>;

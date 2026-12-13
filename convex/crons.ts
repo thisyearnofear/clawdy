@@ -20,4 +20,7 @@ crons.interval('league skirmish round', { hours: 6 }, internal.leagueRun.runRoun
 // Forge safety net (Stream D): fail overdue forges and restart quiet polls. See convex/forge.ts sweep.
 crons.interval('forge sweep', { minutes: 2 }, internal.forge.sweep, {})
 
+// Proof publication safety net: restart quiet state machines and expire jobs past the action deadline.
+crons.interval('proof publication sweep', { minutes: 2 }, internal.proofs.sweep, {})
+
 export default crons
