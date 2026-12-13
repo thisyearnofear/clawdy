@@ -39,7 +39,7 @@ export function proofChainConfigFromEnv(env: Record<string, string | undefined>,
     publisherSecretKey: env.PROOF_PUBLISHER_PRIVATE_KEY ?? null,
     walrusEpochs: integerEnv(env.PROOF_PUBLICATION_WALRUS_EPOCHS, 3, 1, 53),
     maxWalCostBaseUnits: bigintEnv(env.PROOF_PUBLICATION_MAX_WAL_COST, BigInt(25_000_000)),
-    maxUploadTipMist: integerEnv(env.PROOF_PUBLICATION_MAX_UPLOAD_TIP_MIST, 1_000_000, 0, 20_000_000),
+    maxUploadTipMist: integerEnv(env.PROOF_PUBLICATION_MAX_UPLOAD_TIP_MIST, network === 'mainnet' ? 5_000_000 : 1_000_000, 0, 20_000_000),
     maxEstimatedSuiMist: bigintEnv(env.PROOF_PUBLICATION_MAX_ESTIMATED_SUI_MIST, BigInt(50_000_000)),
   }
 }

@@ -61,9 +61,11 @@ describe('proof chain helpers', () => {
     const testnet = proofChainConfigFromEnv({}, CLAWDY_PROOF_TESTNET_PACKAGE_ID, CLAWDY_PROOF_MAINNET_PACKAGE_ID)
     expect(testnet.network).toBe('testnet')
     expect(testnet.packageId).toBe(CLAWDY_PROOF_TESTNET_PACKAGE_ID)
+    expect(testnet.maxUploadTipMist).toBe(1_000_000)
     expect(proofChainConfigured(testnet)).toBe(false)
     const mainnet = proofChainConfigFromEnv({ PROOF_PUBLICATION_NETWORK: 'mainnet' }, CLAWDY_PROOF_TESTNET_PACKAGE_ID, CLAWDY_PROOF_MAINNET_PACKAGE_ID)
     expect(mainnet.packageId).toBe(CLAWDY_PROOF_MAINNET_PACKAGE_ID)
+    expect(mainnet.maxUploadTipMist).toBe(5_000_000)
   })
 
   it('parses cost and epoch caps with conservative bounds', () => {
