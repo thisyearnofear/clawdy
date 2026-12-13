@@ -560,6 +560,7 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 | 2026-12-13 | Production Convex switched to mainnet | `3bf9c4f` | `proofs:availability` returned configured/mainnet with the deployed package; `PROOF_PUBLICATION_MAX_WAL_COST=40000000` and `PROOF_PUBLICATION_MAX_UPLOAD_TIP_MIST=5000000` set server-side | First mainnet attempt `Ums0MCztd9cW` failed before any Walrus/Sui write because the relay required a 2,579,480-mist tip while the cap was 1,000,000; no blob or anchor was created |
 | 2026-12-13 | First canonical mainnet proof published from production | `a430b98` | Fresh production browser completed guided doctrine → approve 3 lessons → train → publish → live; proof page rendered `VERIFIED`; independent CLI verification passed artifact bytes, schema, checkpoint/recording digests, both replay simulations, both frozen-policy reproductions, result, and Sui object readback | proof `a0wTdHPS6Fa-`; artifact `56aac255eb0ab909b3a3472454c24bafecfde3f5520daa0054beae02aaffda85`; canonical pack `8b63dd0215308109bc0f8b772be4631810e0802dc2052c185afb26919132949c`; checkpoint `cc0803d3a5e26c69b6ee30f3c9be6a9530cf6c20bdf08c8601930bd3d0c920d0`; blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` (object `0x81bde935fde3e340e33f871bcbe132126dd7f5e5f3317ccaaa4cc043c49fa756`, end epoch 48); proof object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5`; tx `57cguu7csb7jkQRke5DPP9QuQdgQapB6hoLg66KAN3iH` |
 | 2026-12-13 | Mainnet publisher spend measured | `a430b98` | Balance changed from 210,437,802 mist + 1,000,000,000 WAL base units after package publication to 201,778,649 mist + 964,680,625 WAL base units after the proof | Actual first-proof spend: 8,659,153 mist (`0.008659153` SUI) + 35,319,375 WAL base units (`0.035319375` WAL); WAL matched the preflight quote exactly, SUI includes relay/register/certify/anchor effects |
+| 2026-12-13 | Production mobile proof path verified | `f03f917` | 390px production browser completed guided doctrine → approve 3 lessons → train; after reload the trained brain still showed the publish card without ephemeral comparison state; Vercel deployment `3Kvyjdwaxh5XTCqm2oAMndKYXh5H` succeeded; canonical proof page rendered `VERIFIED` with `innerWidth=390`, `bodyScrollWidth=390`, no horizontal overflow | Root mobile obstruction was `.stageEnter` retaining an identity transform and making `position:fixed` controls relative to the stage rather than the viewport; after the fix the control bar bottom was exactly 844px and the publish button had 112px clearance |
 
 ## Pre-submission checklist
 
@@ -577,7 +578,7 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 - [x] `npm run eval:gate` reproduces pin `53f3d95c3d9b`.
 - [x] `npm run build` passes.
 - [x] Desktop browser path verified on production.
-- [ ] Mobile/390px browser path verified on production.
+- [x] Mobile/390px browser path verified on production.
 - [ ] 3–5 minute video recorded on production.
 - [x] Square logo exported.
 - [x] Public GitHub repo current.
@@ -592,8 +593,8 @@ Fill this after judging. Do not rewrite the plan or evidence log to make the out
 | --- | --- |
 | Submission timestamp | — |
 | Final commit/tag | — |
-| Package ID/network | — |
-| Canonical proof URL/blob/object | — |
+| Package ID/network | `0x25207be9b7a3814e018c5fbb608dd83374de49faad0b2bdfdaa2740c46c979c7` on Sui mainnet |
+| Canonical proof URL/blob/object | https://clawdy.trustfall.xyz/proof/a0wTdHPS6Fa- · blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` · object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5` |
 | Demo video URL | — |
 | Outcome | — |
 | Judge/organizer feedback | — |
