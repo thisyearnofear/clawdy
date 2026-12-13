@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ArenaScenario } from '../arenaEpisode'
 import type { ArenaMotion } from '../arenaPhysics'
-import { guidedFirstLoopStep, parseGuidedFirstLoopState, shouldReserveGuidedFirstLoop, shouldStartGuidedFirstLoop } from '../guidedFirstLoop'
+import { guidedFirstLoopStep, parseGuidedFirstLoopState, shouldAutoStartFirstClash, shouldReserveGuidedFirstLoop, shouldStartGuidedFirstLoop } from '../guidedFirstLoop'
 import { generatePracticeRecording } from '../practiceRecording'
 import { SEASON_0_STARTER_CHECKPOINT } from '../starterCheckpoint'
 
@@ -33,6 +33,15 @@ describe('guided first-loop state', () => {
     expect(shouldStartGuidedFirstLoop({ ...base, bootedSharedReplay: true })).toBe(false)
     expect(shouldStartGuidedFirstLoop({ ...base, storedState: 'done' })).toBe(false)
     expect(shouldStartGuidedFirstLoop({ ...base, storedState: 'dismissed' })).toBe(false)
+  })
+
+  it('suppresses legacy first-Clash autostart for shared-replay boots', () => {
+    const base = { bootedSharedReplay: false, guidedFirstLoopExpected: false, competeSelected: false, firstClashStarted: false }
+    expect(shouldAutoStartFirstClash(base)).toBe(true)
+    expect(shouldAutoStartFirstClash({ ...base, bootedSharedReplay: true })).toBe(false)
+    expect(shouldAutoStartFirstClash({ ...base, guidedFirstLoopExpected: true })).toBe(false)
+    expect(shouldAutoStartFirstClash({ ...base, competeSelected: true })).toBe(false)
+    expect(shouldAutoStartFirstClash({ ...base, firstClashStarted: true })).toBe(false)
   })
 
   it('parses only known stored states', () => {

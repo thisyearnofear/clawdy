@@ -46,6 +46,24 @@ export function shouldReserveGuidedFirstLoop(input: {
 }
 
 /**
+ * The legacy first-visit Clash autostart is helpful on a normal boot but is
+ * actively harmful on a shared-replay boot: the replay fetch is asynchronous,
+ * so an auto-started live run can make `reviewFrom` reject the shared recording
+ * before the player ever sees it. Shared-replay conversion is explicit instead.
+ */
+export function shouldAutoStartFirstClash(input: {
+  bootedSharedReplay: boolean
+  guidedFirstLoopExpected: boolean
+  competeSelected: boolean
+  firstClashStarted: boolean
+}): boolean {
+  return !input.bootedSharedReplay
+    && !input.guidedFirstLoopExpected
+    && !input.competeSelected
+    && !input.firstClashStarted
+}
+
+/**
  * Exactly one coaching action — the doctrine — starts the loop. Approval and
  * training are review/commit steps, not additional coaching instructions.
  */

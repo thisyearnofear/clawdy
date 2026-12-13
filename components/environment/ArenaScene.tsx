@@ -29,7 +29,7 @@ import { useCoachingWorker } from '../utils/useCoachingWorker'
 import { liveCallContext, resolveLiveCallPreference, type LiveCallContext } from '../../services/liveCall'
 import { engagementView, heroLedeMode } from '../../services/engagement'
 import { loadEngagementProgress, returnVisitGapHours, saveEngagementProgress } from '../../services/engagementProgress'
-import { GUIDED_FIRST_LOOP_STORAGE_KEY, guidedFirstLoopStep, parseGuidedFirstLoopState, shouldReserveGuidedFirstLoop, shouldStartGuidedFirstLoop, type GuidedFirstLoopUiStatus } from '../../services/guidedFirstLoop'
+import { GUIDED_FIRST_LOOP_STORAGE_KEY, guidedFirstLoopStep, parseGuidedFirstLoopState, shouldAutoStartFirstClash, shouldReserveGuidedFirstLoop, shouldStartGuidedFirstLoop, type GuidedFirstLoopUiStatus } from '../../services/guidedFirstLoop'
 import { reentryView } from '../../services/reentryView'
 import {
   FIRST_RUN_PLAY_SPEED,
@@ -255,6 +255,7 @@ function Workbench({
     try { return window.sessionStorage.getItem('clawdy_skirmish_perk_tip_v1') === '1' } catch { return false }
   })
   const [sharedReplay, setSharedReplay] = useState<SharedReplay | null>(null)
+  const sharedConversionPendingRef = useRef(false)
   const floodWarnedRef = useRef<number | null>(null)
   const lastEncounterTickRef = useRef<number | null>(null)
   const modeBannerTimer = useRef<number | null>(null)
@@ -611,6 +612,10 @@ function Workbench({
           markers: doc.markers,
         })
         setCinematic(true)
+        // Opening a replay is an explicit navigation. Pause a live local run
+        // first; otherwise first-run/autostarted Clash would make reviewFrom
+        // reject the very link the player asked to inspect.
+        if (session.getSnapshot().phase === 'running') session.pause()
         session.reviewFrom(recordings[0])
         recordFunnelEvent('share.open', `kind=${doc.kind}`)
         if (consumeUrl) window.history.replaceState(null, '', window.location.pathname)
@@ -628,6 +633,23 @@ function Workbench({
     const stop = subscribeOpenReplay(shareId => { void loadShare(shareId, false) })
     return () => { cancelled = true; stop() }
   }, [convex, session])
+
+  const trainOwnFromSharedReplay = () => {
+    if (!sharedReplay) return
+    recordFunnelEvent('share.train-own', sharedReplay.kind)
+    const practice = courseForRuleset(selectWorkbenchCourse(course, rushCourse, 'practice'), build, undefined)
+    setSharedReplay(null)
+    setCinematic(false)
+    setStudioOpen(false)
+    setTrainMessage('Your turn — an unranked Clash is starting. Coach the replay after it finishes.')
+    session.reset()
+    session.setScored(false)
+    session.setCourse(practice)
+    setRulesetId(undefined)
+    setPlayMode('practice')
+    setActiveCourse(practice)
+    sharedConversionPendingRef.current = true
+  }
 
   const selectSharedSide = (index: number) => {
     setSharedReplay(current => {
@@ -1387,19 +1409,34 @@ function Workbench({
   }
   const startMatchRef = useRef(primaryAction)
   useEffect(() => { startMatchRef.current = primaryAction })
+  const autoStartedRef = useRef(false)
+  // Conversion from a shared replay is explicit, unlike the first-visit
+  // autostart: once React has returned the session to a fresh Practice-ready
+  // render, start the Clash using the current (not stale-review) primary action.
+  useEffect(() => {
+    if (!sharedConversionPendingRef.current || sharedReplay || view.phase !== 'ready' || isTraining || tournamentRunning) return
+    sharedConversionPendingRef.current = false
+    autoStartedRef.current = true
+    markFirstClashStarted()
+    startMatchRef.current()
+  }, [sharedReplay, view.phase, isTraining, tournamentRunning])
   // First-run default: drop straight into an unranked Clash. The doors stay
   // visible but nothing requires a choice before play; audio joins on the
   // first gesture (the sound engine creates its context from one). Never
   // auto-starts a scored Prove run — that door always needs an explicit tap.
-  const autoStartedRef = useRef(false)
   useEffect(() => {
     if (autoStartedRef.current || !visualReady || view.phase !== 'ready' || isTraining || sharedReplay || tournamentRunning) return
-    if (guidedFirstLoopExpected || playMode === 'compete' || readFirstClashStarted()) return
+    if (!shouldAutoStartFirstClash({
+      bootedSharedReplay,
+      guidedFirstLoopExpected,
+      competeSelected: playMode === 'compete',
+      firstClashStarted: readFirstClashStarted(),
+    })) return
     autoStartedRef.current = true
     markFirstClashStarted()
     recordFunnelEvent('run.autostart', `mode=${playMode}`)
     startMatchRef.current()
-  }, [visualReady, view.phase, isTraining, sharedReplay, tournamentRunning, playMode, guidedFirstLoopExpected])
+  }, [visualReady, view.phase, isTraining, sharedReplay, tournamentRunning, playMode, guidedFirstLoopExpected, bootedSharedReplay])
   const canBroadcast = visualReady && !isTraining && (view.phase === 'ready' || view.phase === 'finished')
   // The gap is read at boot (before the stamp refreshes below); the greeting
   // itself is computed live so a brain trained in a previous session counts
@@ -2849,6 +2886,12 @@ function Workbench({
                     .join(' · ')}
                 </p>
               )}
+              <div className={styles.sharedReplayCta}>
+                <button type="button" className={styles.primaryButton} onClick={trainOwnFromSharedReplay}>
+                  Train your own brain
+                </button>
+                <span>You watched theirs — now raise yours. No wallet or setup.</span>
+              </div>
             </section>
           )}
           {view.phase === 'review' && (
