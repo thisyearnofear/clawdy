@@ -164,7 +164,7 @@ describe('ticksAsSeconds', () => {
   })
 })
 
-const recordingStub = { scenario: { id: 'practice-ep-1' }, checkpoints: [], decisions: [] } as unknown as ArenaRecording
+const recordingStub = { scenario: { id: 'practice-ep-1', edges: [] }, checkpoints: [], decisions: [] } as unknown as ArenaRecording
 
 function comparisonFixture(overrides: Partial<PracticeComparison> = {}): PracticeComparison {
   return {
@@ -239,6 +239,63 @@ describe('LessonComparison presentation', () => {
     expect(html).toContain('Jump to first different decision')
     expect(html).toContain('See what changed')
     expect(html).toContain('Parent replay')
+  })
+
+  it('gives a concrete next coaching move when training does not change decisions', () => {
+    const identical = [{ tick: 20, action: { type: 'wait' as const }, accepted: true }]
+    const html = renderToStaticMarkup(createElement(LessonComparison, {
+      comparison: comparisonFixture({
+        baseline: { ...comparisonFixture().baseline, decisions: identical },
+        trained: { ...comparisonFixture().trained, decisions: identical },
+      }),
+      reviewing: null,
+      onWatch: noop,
+      onJumpToDivergence: noop,
+    }))
+    expect(html).toContain('Next coaching move')
+    expect(html).toContain('Approve one or two more measured lessons')
+    expect(html).toContain('Watch trained re-run')
+    expect(html).not.toContain('Evidence beyond score')
+  })
+
+  it('does not call a stuck-moment improvement a no-change training result', () => {
+    const parentDecisions = [
+      { tick: 20, action: { type: 'wait' as const }, accepted: true },
+      { tick: 25, action: { type: 'wait' as const }, accepted: false },
+    ]
+    const trainedDecisions = [{ tick: 20, action: { type: 'wait' as const }, accepted: true }]
+    const html = renderToStaticMarkup(createElement(LessonComparison, {
+      comparison: comparisonFixture({
+        baseline: { ...comparisonFixture().baseline, decisions: parentDecisions },
+        trained: { ...comparisonFixture().trained, decisions: trainedDecisions },
+      }),
+      reviewing: null,
+      onWatch: noop,
+      onJumpToDivergence: noop,
+    }))
+    expect(html).toContain('fewer stuck moments')
+    expect(html).not.toContain('Next coaching move')
+  })
+
+  it('shows evidence beyond score when supporting outcomes changed', () => {
+    const html = renderToStaticMarkup(createElement(LessonComparison, {
+      comparison: comparisonFixture({
+        baseline: {
+          ...comparisonFixture().baseline,
+          decisions: [{ tick: 40, action: { type: 'bank' }, accepted: true }],
+        },
+        trained: {
+          ...comparisonFixture().trained,
+          decisions: [{ tick: 20, action: { type: 'bank' }, accepted: true }],
+        },
+      }),
+      reviewing: null,
+      onWatch: noop,
+      onJumpToDivergence: noop,
+    }))
+    expect(html).toContain('Evidence beyond score')
+    expect(html).toContain('First bank 1.0s sooner')
+    expect(html).toContain('Parent banked at 2.0s')
   })
 })
 

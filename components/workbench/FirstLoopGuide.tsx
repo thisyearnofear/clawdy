@@ -63,7 +63,7 @@ export function FirstLoopGuide({
 
       {step === 'approve' && (
         <p>
-          <strong>Lessons drafted.</strong> Approve one or two below. Each card is tied to a real moment and shows the measured consequence before you commit it.
+          <strong>Lessons drafted.</strong> Approve one or two below. Each card is tied to a real moment and shows the measured consequence before you commit it. If the first re-run does not visibly change behavior, approve another measured moment and train again.
         </p>
       )}
       {step === 'train' && (

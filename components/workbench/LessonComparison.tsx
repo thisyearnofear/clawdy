@@ -2,6 +2,7 @@
 
 import { GitCompareArrows, Play, RotateCcw } from 'lucide-react'
 import { describeBehaviourChange, summarizeBehaviourChange } from '../../services/behaviourDelta'
+import { deriveComparisonInsights } from '../../services/comparisonInsights'
 import type { PracticeComparison } from '../../services/practiceComparison'
 import styles from '../environment/ArenaScene.module.css'
 import { friendlyActionLabel, routeLabel } from './readouts'
@@ -32,6 +33,10 @@ export function LessonComparison({
   // The learning itself, not just the score: how many decisions actually moved,
   // and which route swaps account for it.
   const behaviour = summarizeBehaviourChange(comparison.baseline.decisions, comparison.trained.decisions)
+  const evidenceFacts = deriveComparisonInsights(comparison).facts
+    .filter(fact => fact.changed)
+    .slice(0, 4)
+  const noVisibleLessonEffect = behaviour.compared > 0 && behaviour.changed === 0 && behaviour.rejectionDelta === 0 && evidenceFacts.length === 0
   const routeSwaps: { tick: number; from: string; to: string }[] = []
   for (const decision of comparison.baseline.decisions) {
     if (!decision.accepted || decision.action.type !== 'move') continue
@@ -63,6 +68,29 @@ export function LessonComparison({
         <strong>What your brain changed</strong>
         {describeBehaviourChange(behaviour)}
       </p>
+      {noVisibleLessonEffect && (
+        <p className={styles.noChangeNote}>
+          <strong>Next coaching move</strong>
+          Approve one or two more measured lessons — especially moments with a non-zero measured consequence — then train again. One example does not always move the whole policy.
+        </p>
+      )}
+      {evidenceFacts.length > 0 && (
+        <div className={styles.comparisonFactsBlock}>
+          <strong>Evidence beyond score</strong>
+          <div className={styles.comparisonFacts}>
+            {evidenceFacts.map(fact => (
+              <span
+                key={fact.key}
+                className={`${styles.comparisonFact} ${fact.direction === 'better' ? styles.factBetter : styles.factWorse}`}
+                title={fact.detail}
+              >
+                <strong>{fact.label}</strong>
+                <span>{fact.text}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
       <div className={styles.trainingResultGrid}>
         <div>
           <span>Parent</span>
@@ -117,7 +145,7 @@ export function LessonComparison({
       )}
       <div className={styles.replayButtons}>
         <button type="button" className={styles.frameCoachButton} onClick={() => onWatch('trained')} aria-pressed={reviewing === 'trained'}>
-          <Play size={13} /> See what changed
+          <Play size={13} /> {noVisibleLessonEffect ? 'Watch trained re-run' : 'See what changed'}
         </button>
         <button type="button" className={styles.frameCoachButton} onClick={() => onWatch('baseline')} aria-pressed={reviewing === 'baseline'}>
           <Play size={13} /> Parent replay

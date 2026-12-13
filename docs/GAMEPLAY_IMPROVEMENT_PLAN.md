@@ -235,3 +235,17 @@ Instrument and review:
 ## Review rule
 
 After each slice lands, record what was verified in the roadmap or the relevant evidence log. After judging, review this plan against actual judge feedback and human playtest evidence; do not rewrite the plan retroactively to make the outcome look better.
+
+## Implementation log
+
+### 2026-12-13 — first comparison-payoff pass
+
+Implemented the first part of Slices 1–2:
+
+- added `services/comparisonInsights.ts`, deriving first-bank timing, sampled flood exposure, flooded-route choices, recovery count, and Rush cargo loss/steal facts from the existing parent/trained comparison recordings;
+- added evidence-beyond-score chips to the lesson comparison so a negative score can still show concrete learned behavior, such as an earlier first bank or reduced flooded-route exposure;
+- added a concrete next-coaching-move state when training produces no visible accepted-decision change, instead of implying that the player should watch a meaningful difference that does not exist.
+
+Verification: comparison-insight and workbench-panel tests pass; a real browser guided-loop run in the Daytona sandbox produced a `-4` score delta while correctly surfacing “First bank 6.5s sooner”, “13.0s less flood exposure”, and “4 fewer flooded-route choices”; a fresh browser boot after the CSS change completed without console errors. Final Daytona regression: lint 0 errors with the existing 6 warnings, 97 test files / 912 tests passed, eval gate PASS with pin `53f3d95c3d9b`, and production build PASS.
+
+Still open: human playtests, ghost/side-by-side replay, stronger first-divergence presentation, decision spotlights, and the training dojo. This pass does not change simulation, training, rules, scoring, or proof behavior.
