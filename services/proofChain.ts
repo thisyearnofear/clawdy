@@ -31,11 +31,11 @@ function bigintEnv(value: string | undefined, fallback: bigint): bigint {
  * Server-only publication configuration. `publisherSecretKey` never leaves the
  * backend action; all user-facing status surfaces receive only the derived address.
  */
-export function proofChainConfigFromEnv(env: Record<string, string | undefined>, testnetPackageId: string): ProofChainConfig {
+export function proofChainConfigFromEnv(env: Record<string, string | undefined>, testnetPackageId: string, mainnetPackageId: string | null = null): ProofChainConfig {
   const network = env.PROOF_PUBLICATION_NETWORK === 'mainnet' ? 'mainnet' : 'testnet'
   return {
     network,
-    packageId: env.PROOF_PUBLICATION_PACKAGE_ID ?? (network === 'testnet' ? testnetPackageId : null),
+    packageId: env.PROOF_PUBLICATION_PACKAGE_ID ?? (network === 'testnet' ? testnetPackageId : mainnetPackageId),
     publisherSecretKey: env.PROOF_PUBLISHER_PRIVATE_KEY ?? null,
     walrusEpochs: integerEnv(env.PROOF_PUBLICATION_WALRUS_EPOCHS, 3, 1, 53),
     maxWalCostBaseUnits: bigintEnv(env.PROOF_PUBLICATION_MAX_WAL_COST, BigInt(25_000_000)),

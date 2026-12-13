@@ -6,15 +6,15 @@ import { sha256Hex, validateAgentProofPackShape, type AgentProofPack } from '../
 import { verifyAgentProofPack, verifyArtifactBytes } from '../services/proofVerification'
 import { parseProofArtifact } from '../services/proofArtifact'
 import { parseResumableWriteBlobStep, preflightProofPublication, proofChainConfigFromEnv, resumableWriteBlobStepJson } from '../services/proofChain'
-import { CLAWDY_PROOF_TESTNET_PACKAGE_ID, executeProofAnchor, proofPublisherFromSecret } from '../services/suiPublication'
+import { CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID, executeProofAnchor, proofPublisherFromSecret } from '../services/suiPublication'
 import { readWalrusBlob } from '../services/walrusPublication'
 import { WALRUS_AGGREGATOR_HOST, walrusClientForNetwork, writeWalrusBlobSigned } from '../services/walrusSignerPublication'
 
 /**
  * Publish one already-generated canonical proof pack. Defaults to testnet and
  * the checked-in testnet package id. Mainnet remains deliberately non-default:
- * it requires PROOF_PUBLICATION_NETWORK=mainnet, a mainnet package id, and an
- * operator-funded key supplied through the environment or key file.
+ * it requires PROOF_PUBLICATION_NETWORK=mainnet and an operator-funded key
+ * supplied through the environment or key file.
  *
  * Usage:
  *   npx tsx scripts/publish-proof-pack.ts <proof-pack.json.gz>
@@ -47,7 +47,7 @@ async function main() {
   const pack = parsed as AgentProofPack
   const artifactSha256 = await sha256Hex(bytes)
 
-  const config = proofChainConfigFromEnv(process.env, CLAWDY_PROOF_TESTNET_PACKAGE_ID)
+  const config = proofChainConfigFromEnv(process.env, CLAWDY_PROOF_TESTNET_PACKAGE_ID, CLAWDY_PROOF_MAINNET_PACKAGE_ID)
   const secret = config.publisherSecretKey ?? publisherSecret()
   if (!config.packageId || !secret) throw new Error('proof-chain-not-configured')
   const keypair = proofPublisherFromSecret(secret)

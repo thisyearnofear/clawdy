@@ -2,7 +2,7 @@ import { ConvexError, v } from 'convex/values'
 import { internal } from './_generated/api'
 import { internalMutation, internalQuery, query } from './_generated/server'
 import type { Doc } from './_generated/dataModel'
-import { CLAWDY_PROOF_TESTNET_PACKAGE_ID } from '../services/proofNetworks'
+import { CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID } from '../services/proofNetworks'
 
 /**
  * Agent-proof publication state/index tables. The public evidence is Walrus +
@@ -99,7 +99,7 @@ export const availability = query({
   }),
   handler: async () => {
     const network: 'testnet' | 'mainnet' = process.env.PROOF_PUBLICATION_NETWORK === 'mainnet' ? 'mainnet' : 'testnet'
-    const packageId = process.env.PROOF_PUBLICATION_PACKAGE_ID ?? (network === 'testnet' ? CLAWDY_PROOF_TESTNET_PACKAGE_ID : null)
+    const packageId = process.env.PROOF_PUBLICATION_PACKAGE_ID ?? (network === 'testnet' ? CLAWDY_PROOF_TESTNET_PACKAGE_ID : CLAWDY_PROOF_MAINNET_PACKAGE_ID)
     return {
       configured: packageId !== null && typeof process.env.PROOF_PUBLISHER_PRIVATE_KEY === 'string' && process.env.PROOF_PUBLISHER_PRIVATE_KEY.length > 0,
       network,

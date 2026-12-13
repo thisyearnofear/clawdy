@@ -4,7 +4,7 @@ import { verifyAgentProofPack, verifyArtifactBytes } from '../services/proofVeri
 import { parseProofArtifact } from '../services/proofArtifact'
 import { readWalrusBlob } from '../services/walrusPublication'
 import { verifyProofAnchorOnChain } from '../services/proofAnchorVerification'
-import { CLAWDY_PROOF_TESTNET_PACKAGE_ID, suiClientForNetwork, type SuiProofNetwork } from '../services/suiPublication'
+import { CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID, suiClientForNetwork, type SuiProofNetwork } from '../services/suiPublication'
 import { canonicalSha256, sha256Hex } from '../services/agentProof'
 
 function usage(): never {
@@ -32,7 +32,7 @@ async function main() {
   const inputIsBlobId = /^[A-Za-z0-9_-]{20,}$/.test(path) && !path.includes('/') && !path.endsWith('.gz')
   const walrusBlobId = inputIsBlobId ? path : flagValue('--walrus-blob')
   if (suiObjectId && !walrusBlobId) throw new Error('chain verification needs the Walrus blob id; pass --walrus-blob when verifying a local file')
-  const packageId = flagValue('--sui-package') ?? (network === 'testnet' ? CLAWDY_PROOF_TESTNET_PACKAGE_ID : null)
+  const packageId = flagValue('--sui-package') ?? (network === 'testnet' ? CLAWDY_PROOF_TESTNET_PACKAGE_ID : CLAWDY_PROOF_MAINNET_PACKAGE_ID)
   const bytes = inputIsBlobId
     ? await readWalrusBlob(path)
     : new Uint8Array(readFileSync(path))

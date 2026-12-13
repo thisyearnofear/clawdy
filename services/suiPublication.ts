@@ -4,7 +4,7 @@ import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519'
 
 export type SuiProofNetwork = 'testnet' | 'mainnet'
 
-export { CLAWDY_PROOF_TESTNET_PACKAGE_ID } from './proofNetworks'
+export { CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID } from './proofNetworks'
 
 const SHA256_HEX = /^[0-9a-f]{64}$/
 

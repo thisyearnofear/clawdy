@@ -15,7 +15,7 @@ import {
   proofChainConfigFromEnv,
   resumableWriteBlobStepJson,
 } from '../services/proofChain'
-import { CLAWDY_PROOF_TESTNET_PACKAGE_ID, executeProofAnchor, proofPublisherFromSecret } from '../services/suiPublication'
+import { CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID, executeProofAnchor, proofPublisherFromSecret } from '../services/suiPublication'
 import { verifyArtifactBytes } from '../services/proofVerification'
 import { encodeProofArtifact } from '../services/proofArtifact'
 import { readWalrusBlob } from '../services/walrusPublication'
@@ -147,7 +147,7 @@ export const process = internalAction({
       const artifactSha256 = await sha256Hex(bytes)
       const packStorageId = await ctx.storage.store(new Blob([bytes as BlobPart], { type: 'application/gzip' }))
 
-      const config = proofChainConfigFromEnv(nodeProcess.env, CLAWDY_PROOF_TESTNET_PACKAGE_ID)
+      const config = proofChainConfigFromEnv(nodeProcess.env, CLAWDY_PROOF_TESTNET_PACKAGE_ID, CLAWDY_PROOF_MAINNET_PACKAGE_ID)
       if (!proofChainConfigured(config) || !config.packageId || !config.publisherSecretKey) {
         throw new Error('proof-chain-not-configured')
       }

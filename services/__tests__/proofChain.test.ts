@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseResumableWriteBlobStep, proofChainConfigFromEnv, proofChainConfigured, resumableWriteBlobStepJson } from '../proofChain'
-import { buildProofAnchorTransaction, CLAWDY_PROOF_TESTNET_PACKAGE_ID, sha256HexToBytes } from '../suiPublication'
+import { buildProofAnchorTransaction, CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID, sha256HexToBytes } from '../suiPublication'
 
 const PACKAGE = `0x${'11'.repeat(32)}`
 const DIGEST_A = '00'.repeat(32)
@@ -57,13 +57,13 @@ describe('proof chain helpers', () => {
     })).toThrow('blob')
   })
 
-  it('uses the deployed testnet package by default but never invents a mainnet package', () => {
-    const testnet = proofChainConfigFromEnv({}, CLAWDY_PROOF_TESTNET_PACKAGE_ID)
+  it('uses the deployed network package by default', () => {
+    const testnet = proofChainConfigFromEnv({}, CLAWDY_PROOF_TESTNET_PACKAGE_ID, CLAWDY_PROOF_MAINNET_PACKAGE_ID)
     expect(testnet.network).toBe('testnet')
     expect(testnet.packageId).toBe(CLAWDY_PROOF_TESTNET_PACKAGE_ID)
     expect(proofChainConfigured(testnet)).toBe(false)
-    const mainnet = proofChainConfigFromEnv({ PROOF_PUBLICATION_NETWORK: 'mainnet' }, CLAWDY_PROOF_TESTNET_PACKAGE_ID)
-    expect(mainnet.packageId).toBeNull()
+    const mainnet = proofChainConfigFromEnv({ PROOF_PUBLICATION_NETWORK: 'mainnet' }, CLAWDY_PROOF_TESTNET_PACKAGE_ID, CLAWDY_PROOF_MAINNET_PACKAGE_ID)
+    expect(mainnet.packageId).toBe(CLAWDY_PROOF_MAINNET_PACKAGE_ID)
   })
 
   it('parses cost and epoch caps with conservative bounds', () => {
