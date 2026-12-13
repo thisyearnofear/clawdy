@@ -1,5 +1,6 @@
 import type { ArenaPhase } from './arenaProtocol'
 import type { CoursePlayMode } from './arenaCourse'
+import type { GuidedFirstLoopStep } from './guidedFirstLoop'
 
 export type NextStepAction =
   | 'retry'
@@ -34,6 +35,8 @@ export interface NextStepInput {
   canEnterSkirmish?: boolean
   /** Current ruleset — Skirmish sessions keep clash-again on Play. */
   rulesetId?: 'skirmish'
+  /** Guided first-loop step; when present it owns the next-step copy. */
+  guidedStep?: GuidedFirstLoopStep | null
 }
 
 export interface NextStepResult {
@@ -63,6 +66,18 @@ export function computeNextStep(state: NextStepInput): NextStepResult {
   const withOptional = (step: { label: string; run: NextStepAction }): NextStepResult => (
     optionalCompare ? { ...step, optionalCompare } : step
   )
+
+  // The guided first loop owns the next-step copy while it is active. This is
+  // deliberately narrow: one doctrine, approve measured lessons, train, then
+  // watch the matched re-run. Other controls remain available, but the rail
+  // must not contradict the one action the guide is teaching.
+  if (state.guidedStep) {
+    if (state.guidedStep === 'doctrine') return withOptional({ label: 'Describe the rover you tried to raise', run: null })
+    if (state.guidedStep === 'approve') return withOptional({ label: 'Approve one measured lesson', run: null })
+    if (state.guidedStep === 'train') return withOptional({ label: 'Train the approved lesson', run: 'train' })
+    if (state.guidedStep === 'training') return withOptional({ label: 'Training real weights…', run: null })
+    return { label: 'See what changed', run: 'watch-lesson' }
+  }
 
   // #7 arena-first: offer Clash when enterable on Training Grounds ready.
   if (

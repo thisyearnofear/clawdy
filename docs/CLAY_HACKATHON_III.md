@@ -1,0 +1,590 @@
+# CLAY Hackathon III — Clawdy Implementation Plan
+
+> Status: **committed plan — build not started** (December 10, 2026).
+> Product authority remains [HACKATHON.md](HACKATHON.md). This file is the execution contract for the CLAY Hackathon III entry and the baseline for the post-event review.
+> Event page: <https://hackathon.lofitheyeti.com>
+
+## Decision and authority
+
+The owner approved entering CLAY Hackathon III with Clawdy and approved the narrow evidence-layer direction described here. This is not permission to revive the retired wallet, auction, lease, token, or financial-agent product.
+
+The entry thesis is:
+
+> **Clawdy: a verifiable agent-training league.** Coach an agent in plain English, train real weights, watch the frozen brain compete without help, then publish a replayable evidence pack stored on Walrus and hash-anchored on Sui.
+
+The chain is proof infrastructure underneath the existing league. It is not the game economy, not a payment rail, and not the player-facing headline.
+
+## Facts and open rule questions
+
+Publicly verified event facts:
+
+- Organizer social posts say submissions close **December 31**; the exact timezone is not clearly published. The current event page does not publish a detailed rulebook or deadline.
+- Prizes: **$1,500 / $700 / $250**.
+- Publicized lanes: mini-game featuring Lofi, AI product, or free entry. The submission form apparently has no separate track selector.
+- Required submission items: project title, description, square logo, public GitHub repository, and a 3–5 minute demo video.
+- Optional but useful: website, additional docs, and an on-chain Package ID.
+- Solo or team entries are allowed.
+
+Open questions for the organizers:
+
+1. Are pre-existing projects eligible if the work built during the hackathon window is substantial and clearly disclosed?
+2. Are testnet Package IDs acceptable, or is mainnet preferred?
+3. Is there an official Lofi brand kit, or should AI-track entries use original art?
+4. What timezone is the December 31 deadline?
+
+Proceed under conservative assumptions while waiting for answers: disclose all pre-existing work, submit early, use original art unless permission is explicit, and do not depend on a second entry.
+
+## Decision status
+
+| Decision | Status |
+| --- | --- |
+| Enter CLAY III with Clawdy | **Approved** |
+| Sui/Walrus used only as an evidence/proof layer | **Approved boundary** |
+| No wallet onboarding, chain selector, token reward, payment, auction, lease, or financial role | **Binding non-goal** |
+| Mainnet package/proof publication | **Pending explicit owner approval after cost dry-run**; no real-money write is authorized by this document |
+| Self-service guest proof publication | **Recommended, but feature-gated and rate-limited**; confirm before exposing publicly |
+| Lofi character/brand use | **Do not use unless organizer permission/brand kit is confirmed**; use an original frost motif if a cosmetic pass earns time |
+
+## Why this shape
+
+The Victoria VR post-mortem found that Clawdy's validation-first architecture was not unique enough by itself. Winning entries put creation in the judge's hands, produced a magic moment quickly, looked polished, framed a broad capability, and kept scope narrow. Proof discipline was table stakes, not the winning edge.
+
+The CLAY entry therefore has two inseparable halves:
+
+1. **First-minute product magic:** the judge types or edits a doctrine, approves measured lessons, trains real weights, and sees behavior change in one short session.
+2. **Portable evidence:** the resulting brain can be published as an evidence pack whose bytes live on Walrus and whose hash is anchored on Sui.
+
+If only the chain layer ships, this is a deep niche demo with a decorative receipt. If only the guided loop ships, it is a good game but weakly Sui-native. Both are required for a competitive entry.
+
+## Binding product boundary
+
+### Allowed for this entry
+
+- Server-side publication of explicit, public evidence packs.
+- Walrus storage for those packs.
+- A minimal Sui Move proof registry.
+- Public proof verification pages and CLI verification.
+- A publish ceremony and league/event surfaces that use the proof artifacts.
+- Optional original frost-themed presentation polish after the core loop is complete.
+
+### Still forbidden
+
+- Wallet connection as onboarding or a requirement to play, coach, train, or compete.
+- Chain selection UI or chain-specific gameplay.
+- Token rewards, payments, auctions, leases, vehicle rentals, or financial-provider roles.
+- NFT badges as the core feature.
+- Full onchain game state or an onchain leaderboard as the primary product.
+- Hidden evaluation seeds, private held-out layouts, raw private coaching notes, emails, account IDs, credentials, or configuration secrets in public immutable artifacts.
+- Arbitrary uploaded-code execution.
+- Terrain, physics, scoring, collision, or ruleset redesign during this entry.
+
+The game must remain fully playable when chain services are absent or degraded. Chain failure can degrade proof publication, never the core Clash → Coach → Train → Prove loop.
+
+## Target judge journey
+
+```text
+Arrive
+→ watch or scrub a generated practice run
+→ type or edit a doctrine in plain English
+→ approve a few measured lessons
+→ train real weights
+→ see before/after behavior
+→ publish proof
+→ server runs a public certification match
+→ evidence pack goes to Walrus
+→ pack hash anchors on Sui
+→ proof page verifies it
+```
+
+No wallet and no chain vocabulary belong at the front door.
+
+## Workstream A — guided first loop and judge-as-creator
+
+This is existing product roadmap work (U2 in [LEAGUE_PLAN.md](LEAGUE_PLAN.md)), compressed for the hackathon.
+
+### Build
+
+- Generate the first practice episode at runtime from the deterministic sim; do not ship a canned recording as an asset.
+- Prompt exactly one coaching action before expanding into the normal workbench.
+- Make doctrine input the protagonist: “What kind of rover did you try to raise?”
+- Provide editable example doctrines, while preserving free text:
+  - “Hug the low road and grab everything, but bank before the flood.”
+  - “Play cautiously, stay dry, and never risk the cargo.”
+  - “Race the rival to every core, even if it costs battery.”
+- Keep the LLM translator optional. `heuristicDoctrine` remains the local fallback; a 503 must never dead-end the surface.
+- Keep every generated lesson tied to a real recorded tick and legal action, with measured rollout deltas and hard vetoes intact.
+- After Train, lead with the outcome-first comparison and the existing lesson-card evidence.
+- Introduce Prove after the first successful Train, without forcing it as the only next action.
+
+### Product guardrails
+
+- Do not add another upfront door or tutorial maze.
+- Do not change arena physics, scoring, scenario splits, trainer settings, or evaluation pins.
+- Keep monotonic disclosure: a returning player never loses an unlocked surface.
+- Extend funnel instrumentation for first Train, proof publication, proof viewed, and replay shared.
+
+### Acceptance
+
+- Under the existing first-loop playtest script, 2 of 3 fresh players finish Clash → Replay/Coach → Train → Prove unaided.
+- A fresh player reaches a visible/measured behavior comparison in one short session.
+- No locked state reads as “broken” in playtesting.
+- Desktop and a 390px-class mobile layout are browser-verified.
+
+## Workstream B — Champion Proof Packs
+
+The proof pack is the Sui/Walrus centerpiece. It must be a real evidence artifact, not a decorative hash of marketing copy.
+
+### Publication flow
+
+1. The player explicitly chooses **Publish proof** after training.
+2. The server validates the checkpoint using the existing checkpoint parser.
+3. The server runs a deterministic two-side certification match against a public house benchmark brain.
+4. The certification uses a dedicated public scenario or public seed, never hidden ladder/evaluation variants.
+5. The server canonicalizes an evidence pack.
+6. The evidence pack is stored on Walrus.
+7. Its strong digest is anchored on Sui through the CLAWDY proof package.
+8. Convex records status and identifiers as an index/cache only.
+9. The UI marks the proof live only after the Walrus bytes are retrievable and the chain transaction/object is confirmed.
+
+### `clawdy-proof-pack.v1` content
+
+One canonical JSON blob is the initial format. Compression or Walrus quilts are later optimizations only if cost or size demands them.
+
+```text
+manifest
+├─ artifact schema/version
+├─ canonicalization version
+├─ git commit or release tag
+├─ rules/controller/physics/collider versions
+├─ subject checkpoint metadata
+├─ opponent/house benchmark metadata
+├─ public certification scenario reference
+├─ result summary
+├─ recording hashes
+├─ training lineage summary
+│  ├─ parent checkpoint id/hash
+│  ├─ approved example count + hashes
+│  └─ doctrine provenance name/hash, if any
+├─ attestation boundary / disclaimers
+└─ timestamps/network/publication identity
+
+embedded evidence
+├─ subject checkpoint JSON
+├─ house benchmark checkpoint JSON or reference identifier
+├─ side-0 recording
+├─ side-1 recording
+└─ verification instructions
+```
+
+### Digest rules
+
+The existing `weightsHash` remains a compatibility fingerprint. It is explicitly not cryptographic and must not be treated as the proof identity.
+
+Add and use strong digests:
+
+- `checkpointSha256` over canonical checkpoint bytes;
+- `canonicalPackSha256` over the exact canonical evidence-pack bytes;
+- `recordingSha256[]` over canonical recording bytes;
+- `manifestSha256` if the manifest is separable from embedded evidence.
+
+The Move anchor uses `canonicalPackSha256`, not the legacy `weightsHash`.
+
+### Privacy rules
+
+Proof packs may include display names, brain names, checkpoint artifacts, public certification data, hashes, counts, and public replay evidence.
+
+Proof packs must not include:
+
+- GitHub user IDs, emails, or account identifiers;
+- raw coaching notes by default;
+- hidden evaluation seeds or private held-out layouts;
+- private replay capability slugs unless intentionally published;
+- secrets or server configuration.
+
+Player-facing copy before publication:
+
+> This proof pack is public. It publishes your brain artifact, certification result, replay evidence, and public lineage metadata.
+
+## Workstream C — independent verifier
+
+This is what turns the chain anchor into a credible technical contribution.
+
+### CLI
+
+Add:
+
+```bash
+npm run proof:verify -- <walrus-blob-id>
+```
+
+Target output shape:
+
+```text
+pack sha256: PASS
+subject checkpoint sha256: PASS
+side 0 replay: PASS — 0 divergences
+side 1 replay: PASS — 0 divergences
+policy decisions reproduced: PASS
+aggregate result reproduced: PASS
+sui anchor hash matches pack: PASS
+overall: PASS
+```
+
+### Verification tiers
+
+1. Download Walrus bytes and recompute `canonicalPackSha256`.
+2. Validate checkpoint schema and recompute `checkpointSha256`.
+3. Re-simulate recordings with the pinned rules and confirm zero divergence.
+4. If feasible, re-run the checkpoint through `ArenaRunner` and confirm the policy reproduces the recorded actions/result, not merely that the action log is internally consistent.
+5. Read the Sui anchor object/event and compare the digest.
+
+If tier 4 is not implemented and passing, remove “policy decisions reproduced” from product and submission copy. Do not imply it.
+
+### Required tests
+
+- Flipping one weight fails verification.
+- Changing one action batch fails verification.
+- Changing the result summary fails verification.
+- Malformed checkpoints are rejected.
+- Hidden/non-public evaluation scenarios are rejected from public proof packs.
+- Canonical serialization is stable regardless of input object key order.
+
+## Workstream D — Sui/Walrus publication architecture
+
+### Backend placement
+
+Preferred owner: `convex/proofs.ts` in the Node runtime, because checkpoint validation, terrain hash checks, deterministic match execution, and replay verification already live beside the league backend.
+
+Day-one spike requirement: confirm whether `@mysten/walrus` and its WASM path can deploy in a Convex Node action. Fallback order:
+
+1. Convex action — preferred if packaging works.
+2. Next.js server route — acceptable fallback; keep Walrus packages external if required by the bundler.
+3. Operator script — emergency fallback for canonical demo proofs only; not sufficient as the user-facing feature.
+
+### State machine
+
+Model proof publication as durable work, not a single fire-and-forget request:
+
+```text
+queued
+→ certifying match
+→ uploading evidence
+→ anchoring on Sui
+→ live
+```
+
+with explicit `failed` and retryable states.
+
+Rules:
+
+- Convex is an index/cache, not the source of truth.
+- Walrus is the artifact store.
+- Sui is the hash anchor.
+- Never mark a proof live before both artifact retrievability and chain confirmation.
+- If Walrus succeeds and anchoring fails, surface `walrus-only` honestly and retry anchoring.
+- Use the Walrus upload relay; direct storage-node fan-out is too request-heavy for a serverless/action environment.
+- Store resumable upload state where the SDK supports it.
+- Sweep stuck jobs the way the Forge sweep rescues stranded generation jobs.
+
+### Abuse controls
+
+Because a backend wallet pays storage/gas:
+
+- dedicated low-balance Clawdy publisher key; never reuse another project's key;
+- per-guest/IP/account rate limits;
+- global daily publication cap;
+- checkpoint and evidence-pack size caps;
+- one active proof job per guest/account;
+- small wallet balance so maximum loss is bounded;
+- optional invite code if public abuse appears.
+
+No key, private key material, or secret endpoint belongs in the repository, client bundle, proof pack, video, screenshots, or submission text.
+
+## Workstream E — minimal Move package
+
+Create `move/clawdy-proof` as a deliberately small registry.
+
+Target shape:
+
+```move
+AgentProof {
+  artifact_sha256,
+  checkpoint_sha256,
+  weights_hash,
+  walrus_blob_id,
+  schema_version,
+  publisher,
+  created_at_ms
+}
+```
+
+`anchor_proof` should:
+
+- create an immutable/frozen proof object;
+- emit a `ProofAnchored` event;
+- store only minimal metadata on-chain;
+- leave full evidence in Walrus.
+
+Do not build token economics, badge ownership, user claims, scoring logic, or a full onchain leaderboard in this package.
+
+## Network plan
+
+Development uses Sui/Walrus testnet. Final canonical judge artifacts should use mainnet only if the owner explicitly approves the cost after a dry-run.
+
+Reason: Walrus testnet is explicitly non-durable and can be wiped. Mainnet requires SUI for gas and WAL for storage, and there is no public unauthenticated mainnet publisher. Use the TypeScript SDK with the public upload relay rather than exposing a publisher service.
+
+Recommended operating posture:
+
+1. Prove the entire pipeline on testnet first.
+2. Run a mainnet cost dry-run.
+3. Present the exact expected cost to the owner.
+4. Only after explicit approval, fund a dedicated low-balance key and publish the canonical judge/demo artifacts.
+5. Label every proof surface accurately as mainnet, testnet, local, or unpublished.
+
+## Workstream F — league/community surfaces
+
+These are valuable only after A–E are real.
+
+Priority order:
+
+1. **Publish ceremony** — brain name, checkpoint digest, certification opponent, proof status, “view proof”, and suggested challenge.
+2. **Spectate-to-play** — shared replay pages gain a clear “Train your own brain” path.
+3. **Flurry League host board** — minimal event/private pool or host view: standings, live pairings, recent replays, proof links.
+4. **Community activation** — create a `FLURRY`/`CLAY-FLURRY` event and invite real Lofi community players. House brains must be labeled as house brains; never invent player counts.
+
+Defer heartbeat, replay-library polish, settings drawer, and event administration unless the proof and guided-loop work is complete early.
+
+## Proposed file map
+
+Names are proposed ownership boundaries, not permission to create parallel engines:
+
+| Area | Proposed files |
+| --- | --- |
+| Canonical proof schema/hashing | `services/agentProof.ts` + tests |
+| Evidence-pack assembly | `services/proofPack.ts` + tests |
+| Replay/policy verification | `services/proofVerification.ts` + tests |
+| CLI verifier | `scripts/verify-proof.ts`; expose as `npm run proof:verify` |
+| Convex state machine | `convex/proofs.ts`, additive rows in `convex/schema.ts` |
+| Walrus/Sui server client | `services/suiProofPublication.ts` or route-local server module |
+| Player proof surface | small proof/ceremony component mounted through existing workbench disclosure flags |
+| Public verification route | `app/proof/[id]/page.tsx` plus focused components |
+| Move package | `move/clawdy-proof/` |
+| Event/host surfaces | follow U1/U3 ownership in [LEAGUE_PLAN.md](LEAGUE_PLAN.md) |
+| Submission/evidence docs | this file plus final README/submission updates |
+
+Before writing Next.js route code, read the installed Next 16 documentation required by the repository environment rather than relying on training-memory conventions.
+
+## Scope cuts
+
+Cut in this order when time pressure appears:
+
+1. Frost/Lofi cosmetic pass.
+2. Event join codes/private pools and host board.
+3. Heartbeat/replay library/settings drawer.
+4. Quilt/compression optimization.
+5. Self-service guest proofs, keeping prepared canonical judge proofs.
+6. Publish ceremony polish, but not the proof page or verifier.
+
+Do not cut:
+
+- claim honesty;
+- privacy rules;
+- hidden-evaluation protection;
+- eval-gate integrity;
+- the difference between testnet, mainnet, local, and mock states;
+- the core guided training loop.
+
+## Three-week execution schedule
+
+Dates are planning targets, not promises; the hard requirement is to submit early enough to leave buffer before December 31.
+
+### Phase 0 — gates and technical spike: Days 0–2
+
+- Record owner approval/boundary in this file.
+- Ask the organizer questions.
+- Install/validate Sui and Walrus tooling; neither CLI is installed on the current machine as of December 10.
+- Spike minimal Move build, Walrus testnet write/read, and Convex packaging.
+- Implement pure proof-pack schema/canonical hashing locally.
+- Decide whether self-service guest proofs are feature-enabled or only prepared canonical proofs are shown.
+
+Exit gate: one testnet blob written/read and one local proof pack verified, or adjust architecture immediately.
+
+### Phase 1 — first-minute product magic: Days 2–7
+
+- Implement the guided first loop.
+- Elevate doctrine input and editable examples.
+- Tighten Train progress and behavior-comparison presentation.
+- Browser-verify desktop and mobile.
+- Extend funnel events.
+
+Exit gate: a fresh player creates a measurable behavior change in one short session without developer explanation.
+
+### Phase 2 — proof pipeline end-to-end: Days 3–10
+
+- Implement certification match.
+- Implement evidence-pack generation.
+- Implement publication state machine.
+- Deploy Move registry to testnet.
+- Implement public proof page.
+- Implement CLI verifier.
+- Add tamper/privacy/schema tests.
+- Deploy to production behind conservative caps.
+
+Exit gate: one real production proof pack is stored on Walrus, anchored on testnet, and independently verified.
+
+### Phase 3 — league/community and chain hardening: Days 8–14
+
+- Publish ceremony.
+- Spectate-to-play CTA.
+- Minimal host board/event pool.
+- Seed labeled house brains.
+- Run mainnet cost dry-run and seek explicit owner approval.
+- If approved, deploy mainnet package and publish canonical judge proof.
+- Perform small-balance/rate-limit operational checks.
+- Visual polish for capture; no gameplay-rule changes.
+
+Exit gate: public host/proof surfaces work, the canonical artifact verifies, and gameplay remains fully usable when chain services are unavailable.
+
+### Phase 4 — freeze, QA, video, submission: Days 14–18
+
+Freeze features, then run:
+
+```bash
+npm run lint
+npm test
+npm run eval:gate
+npm run build
+```
+
+Also complete Convex tests/deploy checks and real-browser desktop/mobile QA. Confirm the eval gate still reproduces pin `53f3d95c3d9b` and that no claims exceed it.
+
+Submission production work:
+
+- record the 3–5 minute demo on production;
+- produce the square logo;
+- finalize title, description, README, and proof links;
+- record package ID/network;
+- document pre-existing versus in-window work;
+- submit by approximately December 28–29, leaving the final days as buffer.
+
+## Demo video shape
+
+Target roughly four minutes:
+
+| Time | Beat |
+| --- | --- |
+| 0:00–0:20 | Hook: “I typed a personality into a machine — here is the receipt.” Live arena, no wallet. |
+| 0:20–1:25 | Judge-as-creator: type/edit doctrine, approve measured lessons, train real weights. |
+| 1:25–2:05 | Before/after behavior and hands-off frozen-brain test; coaching lock is visible. |
+| 2:05–2:50 | Publish proof; certification match; Walrus write; Sui anchor. |
+| 2:50–3:35 | Proof page and verifier output; explain exactly what is and is not proven. |
+| 3:35–4:10 | Flurry League/host board, replay sharing, broader agent-evidence thesis. |
+
+Use prepared fallback captures for chain finality, but record the product path live on production. Captions should carry the story for muted viewing.
+
+## Submission claim language
+
+Use language like:
+
+> Clawdy is an agent-training league where you never drive the rover — you coach it in plain English. Approved lessons become real weight updates; then coaching locks and the frozen brain competes alone. For CLAY III, Clawdy adds Champion Proof Packs: checkpoint lineage, a public certification match, replay files, and evaluation evidence stored on Walrus and hash-anchored on Sui. Anyone can inspect the proof page or run the verifier to re-simulate the evidence and check that the artifact was not altered. No wallet is required to play.
+
+Do not say:
+
+- zkML or trustless training proof;
+- the chain proves the training computation;
+- hidden evaluation results are independently reproducible when their raw seeds/scenarios are not public;
+- wallet/NFT/token functionality exists;
+- testnet artifacts are mainnet artifacts;
+- a mock/local artifact is anchored.
+
+## Risks and mitigations
+
+| Risk | Mitigation |
+| --- | --- |
+| Walrus testnet wipe or expiry | Develop on testnet; seek approval for canonical mainnet artifacts; label network/expiry honestly. |
+| Convex cannot package Walrus/WASM | Day-one spike; fall back to Next route or operator script only for canonical proofs. |
+| Convex action timeout during upload | Use upload relay, small artifact, resumable state machine, sweep/retry. |
+| Public endpoint abuse drains wallet | Dedicated low-balance key, rate limits, global caps, optional invite code, size caps. |
+| Mainnet cost uncertainty | Dry-run first; no real-money write without explicit owner approval. |
+| Hidden evaluation leakage | Dedicated public certification scenario; schema test rejects hidden splits/seeds in public packs. |
+| Privacy leakage through immutable artifacts | Publish hashes/counts and public replay data; exclude raw notes/account identifiers by default. |
+| Proof claims overreach | Verification tiers and copy are explicit; unimplemented tiers are removed from claims. |
+| Guided loop remains too slow | Fast runtime-generated practice episode, minimal approvals, rehearsed example doctrines, playtest pass bar. |
+| Chain outage degrades demo | Core gameplay independent; prepared canonical proof links and fallback captures. |
+| Scope creep | Cut order above; no terrain/rules/physics changes. |
+| Toolchain/disk constraints | Check download sizes before installing large CLIs or Docker images; prefer prebuilt/targeted downloads. |
+
+## Organizer message to send
+
+```text
+Hi — I’m entering CLAY III with an existing open-source project, Clawdy.
+The core AI-training game predates the hackathon, but the Sui/Walrus proof
+layer, certification verifier, league/event surfaces, and demo work are being
+built during the hackathon window and will be clearly disclosed. Is that
+eligible?
+
+Also:
+1. Are testnet Package IDs acceptable, or do you prefer mainnet?
+2. Is there an official Lofi brand kit, or should AI-track entries use original art?
+3. What timezone is the Dec 31 deadline?
+```
+
+## Build evidence log
+
+Fill this in as work lands. Keep it factual; links and commit hashes beat memory.
+
+| Date | Work | Commit/tag | Verification | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-12-10 | Plan written | — | Documentation-only | Build not started |
+| 2026-12-12 | Canonical proof-pack schema, checkpoint/recording digests, publication-safety validation, independent verifier, and `proof:create`/`proof:verify` CLIs | uncommitted working tree | Focused proof tests passed; tamper fixtures fail verification | Training correctness is explicitly not claimed |
+| 2026-12-12 | Walrus testnet connectivity spike with plain HTTP helper | uncommitted working tree | 44-byte payload stored and read back; blob id `PHnPkec2WyZhrkcpmvTPpKsmLOAxRk87rOyoVT_eOaU`; object `0x8788423c53360df6efbdb44c268f71c78d1ce7a0e88d05b7e2ef84ca160f5810`; end epoch 608 | Connectivity only; not a proof-pack upload and no Sui anchor |
+| 2026-12-12 | Guided first coaching loop implemented | uncommitted working tree | Real-browser desktop loop completed through doctrine → approve → train → comparison; mobile verified through training start; focused state-machine tests passed | Practice recording is generated at runtime in the coaching worker, not shipped canned evidence |
+| 2026-12-13 | First-run integration conflicts fixed | uncommitted working tree | Fresh browser boots open the generated guided review; strict-mode double-generation is single-flighted; guide no longer competes with legacy Clash autostart; sticky control bar no longer covers the final CTA in the checked layouts | Desktop completion was re-verified after the layout fix; mobile completion still needs a final end-to-end pass |
+| 2026-12-13 | Move proof registry compile check | uncommitted working tree | `sui move build` passed cleanly for `move/clawdy-proof` | No package publication or anchor transaction yet |
+| 2026-12-13 | Daytona sandbox regression checkpoint | uncommitted working tree in `clawdy-clay` (`sbx_2tkmAFJNLaXsu82qUyBkM7-us-east-ash-1`) | `npm test`: 92 files / 883 tests passed; `npm run lint`: 0 errors, 6 warnings; `npx tsc --noEmit`: passed; `npm run build`: passed; `npm run eval:gate`: PASS with pin `53f3d95c3d9b` | Heavy verification moved off the owner's constrained Mac; no `.env*` secrets copied to the sandbox |
+| 2026-12-13 | Local proof-pack CLI checkpoint | uncommitted working tree in Daytona | `npm run proof:create -- /tmp/clawdy-proof.json` wrote a 1,783,973-byte canonical pack; `npm run proof:verify -- /tmp/clawdy-proof.json` passed artifact, checkpoint, replay, policy-reproduction, and result checks | Canonical pack SHA-256 for this starter fixture: `f0e3f7d0dc5d719bfa6db854a31001874830824f068cb4dfd31c33a8b04dec69`; certification starter 6 vs base 2 |
+
+## Pre-submission checklist
+
+- [ ] Organizer questions asked; answers or conservative assumptions recorded here.
+- [ ] Guided first loop playtested against [PLAYTEST.md](PLAYTEST.md).
+- [ ] Production proof pack created from a trained checkpoint.
+- [ ] Walrus bytes publicly retrievable.
+- [ ] Sui anchor confirmed and Package ID recorded.
+- [ ] CLI verifier passes canonical proof and fails tampered fixtures.
+- [ ] Proof page recomputes hashes and labels network/status accurately.
+- [ ] Privacy scan completed: no raw notes, account IDs, secrets, hidden seeds, or private layouts in pack.
+- [ ] Core game works with proof services disabled/unconfigured.
+- [ ] `npm run lint` passes.
+- [ ] `npm test` passes.
+- [ ] `npm run eval:gate` reproduces pin `53f3d95c3d9b`.
+- [ ] `npm run build` passes.
+- [ ] Desktop browser path verified on production.
+- [ ] Mobile/390px browser path verified on production.
+- [ ] 3–5 minute video recorded on production.
+- [ ] Square logo exported.
+- [ ] Public GitHub repo current.
+- [ ] README/submission copy separates pre-existing and in-window work.
+- [ ] Submission completed early enough to leave deadline buffer.
+
+## Post-event review record
+
+Fill this after judging. Do not rewrite the plan or evidence log to make the outcome look better.
+
+| Field | Record |
+| --- | --- |
+| Submission timestamp | — |
+| Final commit/tag | — |
+| Package ID/network | — |
+| Canonical proof URL/blob/object | — |
+| Demo video URL | — |
+| Outcome | — |
+| Judge/organizer feedback | — |
+| What actually delighted users/judges | — |
+| What was ignored or confusing | — |
+| What proof claims held up | — |
+| What proof claims were too strong or too complex | — |
+| Which built artifacts should remain in the product | — |
+| Which hackathon-only surfaces should be retired | — |
+| Follow-up product work justified by evidence | — |
+| Lessons for the next external opportunity | — |

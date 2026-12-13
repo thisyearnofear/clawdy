@@ -1,4 +1,5 @@
 import { ARENA_RULES, ArenaEpisode, type ArenaRecording, type ArenaSnapshot } from './arenaEpisode'
+import { canonicalJson } from './agentProof'
 import type { ArenaMotion } from './arenaPhysics'
 
 /**
@@ -35,7 +36,7 @@ export function replayArenaEpisode(recording: ArenaRecording, motion?: ArenaMoti
   if (recording.controllerVersion !== wantController && !rotationEquivalent) {
     throw new Error(`controller-mismatch (got ${recording.controllerVersion}, want ${wantController})`)
   }
-  const stateKey = (state: ArenaSnapshot) => JSON.stringify(rotationEquivalent ? withoutRotation(state) : state)
+  const stateKey = (state: ArenaSnapshot) => canonicalJson(rotationEquivalent ? withoutRotation(state) : state)
   const episode = new ArenaEpisode(recording.scenario, motion)
   if (!Number.isSafeInteger(recording.finalTick) || recording.finalTick < 0 || recording.finalTick > recording.scenario.durationTicks) {
     throw new Error('Invalid replay length')

@@ -14,7 +14,7 @@
  * collider typed arrays over the boundary (megabytes of vertex data we would
  * only pay for once, lazily, on the first job).
  */
-import type { ArenaScenario } from './arenaEpisode'
+import type { ArenaRecording, ArenaScenario } from './arenaEpisode'
 import type { EntrantPolicyOption } from './arenaPolicy'
 import type { MatchMoment } from './matchTimeline'
 import type { PracticeComparison } from './practiceComparison'
@@ -40,14 +40,23 @@ export interface TimelineJobPayload {
   options: Record<string, EntrantPolicyOption>
 }
 
+export interface PracticeRecordingJobPayload {
+  checkpoint: PolicyCheckpoint
+  scenario: ArenaScenario
+  rival: EntrantPolicyOption
+  controllerVersion: string
+}
+
 export type TrainingWorkerRequest =
   | { kind: 'train'; id: number; payload: TrainJobPayload }
   | { kind: 'compare'; id: number; payload: ComparisonJobPayload }
   | { kind: 'timeline'; id: number; payload: TimelineJobPayload }
+  | { kind: 'practice'; id: number; payload: PracticeRecordingJobPayload }
 
 export type TrainingWorkerResponse =
   | { kind: 'train'; id: number; checkpoint: PolicyCheckpoint }
   | { kind: 'compare'; id: number; comparison: PracticeComparison }
   | { kind: 'timeline'; id: number; moments: MatchMoment[] }
+  | { kind: 'practice'; id: number; recording: ArenaRecording }
   | { kind: 'failure'; id: number; error: string }
   | { kind: 'ready' }

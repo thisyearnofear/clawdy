@@ -95,6 +95,34 @@ describe('computeNextStep — golden branch order (mirrors the pre-extraction Ar
     })
   })
 
+
+  it('lets the guided first loop own the next-step copy without adding more coaching actions', () => {
+    expect(step({ phase: 'review', studioOpen: true, guidedStep: 'doctrine' })).toEqual({
+      label: 'Describe the rover you tried to raise',
+      run: null,
+    })
+    expect(step({ phase: 'review', studioOpen: true, guidedStep: 'approve' })).toEqual({
+      label: 'Approve one measured lesson',
+      run: null,
+    })
+    expect(step({ phase: 'review', studioOpen: true, approvedCount: 1, guidedStep: 'train' })).toEqual({
+      label: 'Train the approved lesson',
+      run: 'train',
+    })
+    expect(step({ phase: 'review', studioOpen: true, approvedCount: 1, guidedStep: 'training' })).toEqual({
+      label: 'Training real weights…',
+      run: null,
+    })
+    expect(step({ phase: 'review', studioOpen: true, approvedCount: 1, guidedStep: 'compare' })).toEqual({
+      label: 'See what changed',
+      run: 'watch-lesson',
+    })
+    expect(step({ phase: 'review', studioOpen: true, approvedCount: 1, guidedStep: 'compare', hasUnwatchedComparison: true })).toEqual({
+      label: 'See what changed',
+      run: 'watch-lesson',
+    })
+  })
+
   it('fallback line covers review+studio+locked combos', () => {
     expect(step({ phase: 'review', studioOpen: true, coachingLocked: true, approvedCount: 3 })).toEqual({
       label: 'Clash → Coach → Train → Match',

@@ -9,7 +9,7 @@ import { replayArenaEpisode } from './arenaReplay'
 import { importCheckpointJson } from './checkpointStorage'
 import { scoreCheckpoint, type EsContext, type EsScore, type EsTask } from './policyES'
 import type { PolicyCheckpoint } from './policyModel'
-import { rushVariant, swapSides } from './rushVariants'
+import { rushVariant, swapSides, type RushVariantKind } from './rushVariants'
 import { SEASON_0_STARTER_CHECKPOINT } from './starterCheckpoint'
 import { createWorldSurface } from './worldSurface'
 
@@ -194,11 +194,18 @@ function playSide(scenario: ArenaScenario, champion: MatchEntrant, rival: MatchE
  * recording is re-simulated before it is returned, so a stored replay is
  * always a faithful receipt.
  */
-export function runMatch(a: MatchEntrant, b: MatchEntrant, base: ArenaScenario, seed: number, rulesetId?: RulesetId): MatchResult {
+function runMatchWithVariant(
+  a: MatchEntrant,
+  b: MatchEntrant,
+  base: ArenaScenario,
+  seed: number,
+  variantKind: RushVariantKind,
+  rulesetId?: RulesetId,
+): MatchResult {
   if (!Number.isSafeInteger(seed)) throw new Error('Match seed must be an integer')
   // The tag rides in the scenario, hence in both stored recordings: a replay
   // names the ruleset it was played under and re-simulates from its own traits.
-  const variant = { ...rushVariant(base, 'hidden', seed), ...(rulesetId ? { rulesetId } : {}) }
+  const variant = { ...rushVariant(base, variantKind, seed), ...(rulesetId ? { rulesetId } : {}) }
   const first = playSide(variant, a, b)
   const second = playSide(swapSides(variant), b, a)
   const banked = { a: first.banked[0] + second.banked[1], b: first.banked[1] + second.banked[0] }
@@ -216,4 +223,17 @@ export function runMatch(a: MatchEntrant, b: MatchEntrant, base: ArenaScenario, 
     rulesVersion: ARENA_RULES.version,
     replayVerified: true,
   }
+}
+
+export function runMatch(a: MatchEntrant, b: MatchEntrant, base: ArenaScenario, seed: number, rulesetId?: RulesetId): MatchResult {
+  return runMatchWithVariant(a, b, base, seed, 'hidden', rulesetId)
+}
+
+/**
+ * Public certification uses the train/public variant family rather than the
+ * ladder's hidden evaluation family. The evidence may therefore be published
+ * verbatim without disclosing held-out layouts or seeds.
+ */
+export function runPublicCertificationMatch(a: MatchEntrant, b: MatchEntrant, base: ArenaScenario, seed: number, rulesetId?: RulesetId): MatchResult {
+  return runMatchWithVariant(a, b, base, seed, 'train', rulesetId)
 }

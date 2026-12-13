@@ -16,6 +16,9 @@ const securityHeaders = [
 ]
 
 const baseConfig: NextConfig = {
+  // Walrus ships Node/WASM bindings that must be loaded through native
+  // Node resolution rather than bundled into a route.
+  serverExternalPackages: ['@mysten/walrus', '@mysten/walrus-wasm'],
   headers: async () => [
     { source: '/(.*)', headers: securityHeaders },
   ],

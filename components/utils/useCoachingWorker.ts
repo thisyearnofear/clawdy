@@ -1,11 +1,13 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import type { MatchMoment } from '../../services/matchTimeline'
 import type { PolicyCheckpoint } from '../../services/policyModel'
 import type { PracticeComparison } from '../../services/practiceComparison'
+import type { ArenaRecording } from '../../services/arenaEpisode'
 import type {
   ComparisonJobPayload,
+  PracticeRecordingJobPayload,
   TimelineJobPayload,
   TrainJobPayload,
   TrainingWorkerRequest,
@@ -43,6 +45,7 @@ function ensureWorker(): Worker {
     }
     if (message.kind === 'train') entry.resolve(message.checkpoint as never)
     else if (message.kind === 'compare') entry.resolve(message.comparison as never)
+    else if (message.kind === 'practice') entry.resolve(message.recording as never)
     else entry.resolve(message.moments as never)
   })
   worker.addEventListener('error', event => {
@@ -96,5 +99,10 @@ export function useCoachingWorker() {
     [],
   )
 
-  return { train, compare, timeline }
+  const practice = useCallback(
+    (payload: PracticeRecordingJobPayload) => request<ArenaRecording>(id => ({ kind: 'practice', id, payload })),
+    [],
+  )
+
+  return useMemo(() => ({ train, compare, timeline, practice }), [train, compare, timeline, practice])
 }

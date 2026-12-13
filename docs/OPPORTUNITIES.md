@@ -1,32 +1,56 @@
 # External Opportunity Register
 
-> Status: **active portfolio register** — updated Nov 27, 2026.
+> Status: **active portfolio register** — updated Dec 10, 2026.
 > Product authority remains [HACKATHON.md](HACKATHON.md). External opportunities are campaigns that should compound the same product spine; they are not permission to build parallel products.
 
 ## Operating rule
 
-Clawdy is participating in the current Tripo, Vast, and Kaggle opportunities, but the long-term asset is the shared training league:
+Clawdy is participating in CLAY Hackathon III and the Kaggle Smart Buildings competition. Tripo Canvas and Vast are closed build windows; their results and lessons remain useful artifacts. The long-term asset is the shared training league:
 
 **watch → coach → approve examples → train → compete → replay → improve.**
 
 Every external entry must produce at least one reusable artifact that strengthens that loop after the deadline has passed. If an opportunity cannot produce such an artifact, it is marketing only and should be timeboxed hard.
 
-| Opportunity | Deadline | Status (Nov 27) | Long-term artifact it must leave behind |
+| Opportunity | Deadline | Status (Dec 10) | Long-term artifact it must leave behind |
 | --- | --- | --- | --- |
-| [Tripo Agentic Canvas Workflow Challenge](#tripo-agentic-canvas-workflow-challenge) | Nov 27, 2026, 23:59 UTC | **Committed micro-entry; not yet submitted** | A current, safe Tripo asset-production path: v3 Forge migration plan/pilot plus a reusable game-and-print workflow pattern |
-| [Vast.ai Fall Showcase](#vastai-fall-showcase) | Nov 29, 2026, 11:59 PM PT (Nov 30, 07:59 UTC) | **Committed; pipeline built and locally verified, cloud run not started** | A remote-GPU training pipeline that can produce/evaluate a checkpoint artifact and report cost per champion |
+| [CLAY Hackathon III](#clay-hackathon-iii) | Dec 31, 2026 | **Committed; execution plan written, build not started** | A durable evidence layer for trained agents: canonical proof packs, independent replay/policy verification, guided first loop, publish ceremony and league/host surfaces |
 | [Kaggle NeurIPS 2026 Smart Buildings](#kaggle-neurips-2026-smart-buildings) | Jan 15, 2027, 17:59 UTC | **Committed; research done, build not started** | A generalization/control research track: certified domain randomization, held-out evaluation discipline, and optionally an OpenReview paper |
+| [Tripo Agentic Canvas Workflow Challenge](#tripo-agentic-canvas-workflow-challenge) | Closed Nov 27, 2026 | **Archived — submitted; outcome not recorded in this register** | Export-rights/credit-ledger lessons and the still-open need to migrate Forge to the current Tripo API |
+| [Vast.ai Fall Showcase](#vastai-fall-showcase) | Closed Nov 29, 2026 | **Archived — cloud run complete and cost results measured; submission/outcome not recorded in this register** | A remote-training pipeline and measured cost-per-champion artifact (~$0.09 per selected champion in the recorded run) |
 | [Victoria VR AI Builder Hackathon](#victoria-vr-ai-builder-hackathon-archive) | Closed; winners Nov 25, 2026 | **Archived — submitted, did not win or place** | Winner-informed post-mortem lessons; keep the useful prompt-to-world/certificate work as product evidence |
 | [Tripothon S1](TRIPOTHON.md) | Closed Oct 5, 2026 | **Archived** | Historical tool-use and provenance record only |
 
 ## Portfolio sequencing
 
-1. **Now: documentation consolidation.** Align the repo around this register, archive Victoria VR, and remove stale “active opportunity” claims.
-2. **Victoria VR post-mortem: complete.** Winner research and lessons are recorded in the [archive section](#victoria-vr-ai-builder-hackathon-archive); the headline lessons feed how the three active entries are framed.
-3. **Deadline-critical micro-entry: Tripo.** If the Canvas preflight passes, submit a narrow workflow today; otherwise record the abort reason and move on without sunk-cost escalation.
-4. **Weekend sprint: Vast.** Scope the smallest GPU training artifact that is genuinely new after Nov 4, prove it working, and capture evidence before the Nov 29 PT deadline.
-5. **After Vast: Kaggle foundation.** Build the environment adapter and baseline before committing deep training compute. The paper track starts as a method outline in December, not as a January rescue.
-6. **Independent product maintenance: Tripo v3 migration.** Migrate and pilot the Forge API path because the production integration depends on it, not because the Canvas challenge exists.
+1. **Now: CLAY execution.** Build against [CLAY_HACKATHON_III.md](CLAY_HACKATHON_III.md). Priority is the guided first loop plus a genuinely load-bearing Sui/Walrus proof layer, not a wallet or cosmetic chain integration.
+2. **Independent product maintenance: Tripo v3 migration.** Migrate and pilot the Forge API path because the production integration depends on it, not because the Canvas challenge remains active.
+3. **After the CLAY submission freeze: Kaggle foundation.** Build the environment adapter and baseline before committing deep training compute. The paper track starts as a method outline, not as a January rescue.
+4. **Closed windows stay closed.** Tripo Canvas, Vast, Victoria VR, and Tripothon artifacts inform execution but do not create new scope unless a documented outcome or obligation appears.
+
+## CLAY Hackathon III
+
+Detailed execution contract, acceptance gates, risk register, and post-event review template: [CLAY_HACKATHON_III.md](CLAY_HACKATHON_III.md).
+
+- Event page: <https://hackathon.lofitheyeti.com>
+- Submissions close Dec 31, 2026; exact timezone still needs organizer confirmation.
+- Required submission items: project title, description, square logo, public GitHub repository, and a 3–5 minute demo video.
+- Optional but useful: website, additional docs, and an on-chain Package ID.
+- Publicized lanes: mini-game featuring Lofi, AI product, or free entry. Clawdy is positioned as an AI product/free-entry hybrid rather than a Lofi mini-game.
+
+### Long-term build intent
+
+The reusable artifact is a portable evidence layer for trained agents:
+
+- canonical checkpoint/evidence-pack schemas and strong digests;
+- a public certification match format that does not leak hidden evaluation material;
+- independent replay/policy verification outside the browser UI;
+- Walrus-backed artifact storage with a minimal Sui hash anchor;
+- publish ceremony, proof viewing, and host/league surfaces that make the league more legible;
+- the guided first coaching loop that the product roadmap already needs.
+
+### Binding boundary
+
+The chain layer is evidence infrastructure only. It must not reintroduce wallet onboarding, chain selection, payments, auctions, token rewards, financial roles, or a gameplay dependency on chain availability. Mainnet writes require separate owner approval after a cost dry-run; this register does not authorize spending.
 
 ## Tripo Agentic Canvas Workflow Challenge
 

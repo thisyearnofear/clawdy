@@ -1270,3 +1270,86 @@ a.secondaryButton { text-decoration: none; }
 
 .buildReadout { margin: 0; font-size: 11px; line-height: 1.45; color: var(--ink); }
 .buildErrors { margin: 0; padding-left: 16px; font-size: 11px; color: #a33; }
+
+/* Guided first loop — one doctrine, measured lessons, then a real brain update. */
+.firstLoopGuide {
+  padding: 14px;
+  border: 1px solid #b8d1ad;
+  border-radius: 6px;
+  background: #f2f8eb;
+  color: var(--ink);
+  margin-bottom: 12px;
+  scroll-margin-top: 92px;
+}
+.firstLoopGuide p {
+  margin: 8px 0 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.firstLoopGuide small {
+  display: block;
+  margin-top: 8px;
+  font-size: 9px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.firstLoopHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #3f6b39;
+}
+.firstLoopHead strong {
+  font: 9px var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.firstLoopDismiss {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px;
+}
+.firstLoopDismiss:hover { color: var(--ink); }
+.doctrineExamples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.doctrineExamples button {
+  border: 1px solid #cbd9c0;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 7px 8px;
+  text-align: left;
+}
+.doctrineExamples button:hover,
+.doctrineExamples button:focus-visible {
+  background: #edf5e5;
+  border-color: #7fa171;
+}
+.guidedDoctrineInput {
+  flex: 1;
+  min-height: 64px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .doctrineExamples { grid-template-columns: 1fr; }
+}

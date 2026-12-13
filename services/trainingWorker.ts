@@ -3,10 +3,11 @@
  * Coaching worker: runs the CPU-bound half of the coach loop off the main
  * thread.
  *
- * Three jobs live here, all of which used to block the render loop:
+ * Four jobs live here, all of which used to block the render loop:
  *  - `train`   — 60-epoch supervised backprop on the approved notes.
  *  - `compare` — two full 1200-tick practice matches, parent vs child.
  *  - `timeline` — a headless clone of the whole match to place presentation beats.
+ *  - `practice` — the runtime-generated recording used by the guided first loop.
  *
  * The worker rebuilds its own Rapier world from the pinned terrain GLB (hash
  * verified on load), so the collider is fetched once and shared across jobs
@@ -19,6 +20,7 @@ import { loadArenaTerrain, disposeArenaTerrain } from './arenaTerrain'
 import { createWorldSurface } from './worldSurface'
 import { ARENA_WORLD } from './arenaCourse'
 import { comparePracticeCheckpoints } from './practiceComparison'
+import { generatePracticeRecording } from './practiceRecording'
 import { trainPolicyCheckpoint } from './policyTrainer'
 import { buildMatchTimeline } from './matchTimeline'
 import type { TrainingWorkerRequest, TrainingWorkerResponse } from './trainingProtocol'
@@ -87,6 +89,20 @@ scope.addEventListener('message', (event: MessageEvent<TrainingWorkerRequest>) =
           const createMotion = await collider()
           const moments = buildMatchTimeline(request.payload.scenario, request.payload.options, createMotion)
           post({ kind: 'timeline', id: request.id, moments })
+          return
+        }
+        case 'practice': {
+          const createMotion = await collider()
+          const recording = await generatePracticeRecording(
+            request.payload.checkpoint,
+            request.payload.scenario,
+            createMotion,
+            {
+              rival: request.payload.rival,
+              controllerVersion: request.payload.controllerVersion,
+            },
+          )
+          post({ kind: 'practice', id: request.id, recording })
           return
         }
       }

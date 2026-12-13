@@ -20,6 +20,7 @@
 
 # production
 /build
+move/*/build/
 
 # generated training artifacts
 # (starter/champion-checkpoint.json is now TRACKED on purpose: it is bundled

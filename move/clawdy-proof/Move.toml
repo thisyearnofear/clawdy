@@ -1,0 +1,8 @@
+[package]
+name = "clawdy-proof"
+version = "0.1.0"
+edition = "2024"
+
+
+[addresses]
+clawdy_proof = "0x0"

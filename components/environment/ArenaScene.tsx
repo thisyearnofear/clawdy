@@ -29,6 +29,7 @@ import { useCoachingWorker } from '../utils/useCoachingWorker'
 import { liveCallContext, resolveLiveCallPreference, type LiveCallContext } from '../../services/liveCall'
 import { engagementView, heroLedeMode } from '../../services/engagement'
 import { loadEngagementProgress, returnVisitGapHours, saveEngagementProgress } from '../../services/engagementProgress'
+import { GUIDED_FIRST_LOOP_STORAGE_KEY, guidedFirstLoopStep, parseGuidedFirstLoopState, shouldReserveGuidedFirstLoop, shouldStartGuidedFirstLoop, type GuidedFirstLoopUiStatus } from '../../services/guidedFirstLoop'
 import { reentryView } from '../../services/reentryView'
 import {
   FIRST_RUN_PLAY_SPEED,
@@ -100,6 +101,7 @@ import { BeatTimeline } from '../workbench/BeatTimeline'
 import { BootScreen } from '../workbench/BootScreen'
 import { BrandHeader } from '../workbench/BrandHeader'
 import { CoachPanel } from '../workbench/CoachPanel'
+import { FirstLoopGuide } from '../workbench/FirstLoopGuide'
 import { alignBuildToForgedLook, type ForgedLook } from '../../services/forgeView'
 import { LessonComparison } from '../workbench/LessonComparison'
 import { LiveCallPrompt } from '../workbench/LiveCallPrompt'
@@ -374,6 +376,18 @@ function Workbench({
   const proposeBusyRef = useRef(false)
   const [clashText, setClashText] = useState('')
   const [doctrineText, setDoctrineText] = useState('')
+  const [bootedSharedReplay] = useState(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('replay'),
+  )
+  const [guidedLoopStatus, setGuidedLoopStatus] = useState<GuidedFirstLoopUiStatus>(() => {
+    if (typeof window === 'undefined') return 'idle'
+    const stored = parseGuidedFirstLoopState(window.localStorage.getItem(GUIDED_FIRST_LOOP_STORAGE_KEY))
+    return stored === 'unseen' ? 'idle' : stored
+  })
+  const [guidedLessonsDrafted, setGuidedLessonsDrafted] = useState(0)
+  const guidedJobStartedRef = useRef(false)
+  const guidedCancelledRef = useRef(false)
+  const worldForgeRef = useRef(worldForge)
   /** Track A: serializes the async describe-a-Clash translation. */
   const describeClashBusyRef = useRef(false)
   /** Track D: one caster call at a time, throttled between casts. */
@@ -471,6 +485,63 @@ function Workbench({
     return startArenaSync(convex)
   }, [session, convex])
 
+  useEffect(() => { worldForgeRef.current = worldForge })
+  useEffect(() => {
+    guidedCancelledRef.current = false
+    return () => { guidedCancelledRef.current = true }
+  }, [])
+
+  const guidedFirstLoopEligible = shouldStartGuidedFirstLoop({
+    storedState: 'unseen',
+    hasCompletedRun,
+    hasOwnBrain,
+    bootedSharedReplay,
+  })
+  const guidedFirstLoopExpected = shouldReserveGuidedFirstLoop({
+    status: guidedLoopStatus,
+    eligible: guidedFirstLoopEligible,
+    authoredWorld: world.kind === 'authored',
+  })
+
+  // Guided first loop: build the prepared practice episode at runtime in the
+  // coaching worker, then open it as review. It is deterministic sim output,
+  // not a shipped canned recording, and it never interrupts a player who chose
+  // Play (or a generated world) before the background job returned.
+  useEffect(() => {
+    if (guidedJobStartedRef.current || guidedLoopStatus !== 'idle' || !visualReady || world.kind !== 'authored') return
+    if (!guidedFirstLoopExpected) return
+
+    guidedJobStartedRef.current = true
+    const controllerVersion = session.getSnapshot().episode.controllerVersion
+    const practiceJob = coachWorker.practice
+    void practiceJob({
+      checkpoint: structuredClone(activeCheckpoint),
+      scenario: structuredClone(activeCourse.scenario),
+      rival: 'poach',
+      controllerVersion,
+    }).then(recording => {
+      if (guidedCancelledRef.current) return
+      if (session.getSnapshot().phase !== 'ready') {
+        setGuidedLoopStatus('inactive')
+        return
+      }
+      try {
+        session.reviewFrom(recording)
+        if (worldForgeRef.current.open) worldForgeRef.current.onDismiss()
+        setStudioOpen(true)
+        setGuidedLoopStatus('active')
+        recordFunnelEvent('first_loop.ready', `ticks=${recording.finalTick}`)
+      } catch (error) {
+        setGuidedLoopStatus('inactive')
+        setTrainMessage(`The guided practice run would not open: ${error instanceof Error ? error.message : 'unknown error'}. Press Play instead.`)
+      }
+    }).catch(error => {
+      if (guidedCancelledRef.current) return
+      setGuidedLoopStatus('inactive')
+      setTrainMessage(`The guided practice run did not finish: ${error instanceof Error ? error.message : 'unknown error'}. Press Play instead.`)
+    })
+  }, [activeCheckpoint, activeCourse.scenario, coachWorker, guidedFirstLoopExpected, guidedLoopStatus, session, visualReady, world.kind])
+
   // Return-visit funnel stamp. Read-then-write order matters: on a same-session
   // remount (React strict-mode double effect, HMR) the fresh stamp computes a
   // ~zero gap, so the event fires once per qualifying gap, not once per mount.
@@ -505,7 +576,7 @@ function Workbench({
       }
       try {
         const doc = await convex.query(api.league.viewReplay, { shareId })
-        if (cancelled) return
+        if (guidedCancelledRef.current) return
         if (!doc) {
           setTrainMessage('That replay link does not point at a saved match.')
           recordFunnelEvent('share.open-fail', 'not-found')
@@ -523,7 +594,7 @@ function Workbench({
           }
           return parsed
         }))
-        if (cancelled) return
+        if (guidedCancelledRef.current) return
         if (recordings.length === 0) {
           setTrainMessage('That replay link has no playable recording yet.')
           recordFunnelEvent('share.open-fail', 'empty')
@@ -1044,7 +1115,7 @@ function Workbench({
     }
     let cancelled = false
     void coachWorker.timeline({ scenario, options }).then(moments => {
-      if (cancelled) return
+      if (guidedCancelledRef.current) return
       setDirector({ matchId, moments })
     }).catch(() => {
       // No forecast, no problem — Skip still falls through to the finish.
@@ -1322,12 +1393,12 @@ function Workbench({
   const autoStartedRef = useRef(false)
   useEffect(() => {
     if (autoStartedRef.current || !visualReady || view.phase !== 'ready' || isTraining || sharedReplay || tournamentRunning) return
-    if (playMode === 'compete' || readFirstClashStarted()) return
+    if (guidedFirstLoopExpected || playMode === 'compete' || readFirstClashStarted()) return
     autoStartedRef.current = true
     markFirstClashStarted()
     recordFunnelEvent('run.autostart', `mode=${playMode}`)
     startMatchRef.current()
-  }, [visualReady, view.phase, isTraining, sharedReplay, tournamentRunning, playMode])
+  }, [visualReady, view.phase, isTraining, sharedReplay, tournamentRunning, playMode, guidedFirstLoopExpected])
   const canBroadcast = visualReady && !isTraining && (view.phase === 'ready' || view.phase === 'finished')
   // The gap is read at boot (before the stamp refreshes below); the greeting
   // itself is computed live so a brain trained in a previous session counts
@@ -1618,6 +1689,7 @@ function Workbench({
         return
       }
       setExamples(prev => [...expansion.examples, ...prev])
+      if (guidedLoopStatus === 'active') setGuidedLessonsDrafted(expansion.examples.length)
       recordFunnelEvent('example.draft', `doctrine:${spec.name}`)
       setDoctrineText('')
       setStudioOpen(true)
@@ -2269,6 +2341,29 @@ function Workbench({
     playMode === 'compete' || hasOwnBrain ? 'prove'
     : hasCompletedRun || world.kind === 'generated' ? 'coach'
     : 'describe'
+  const guidedStep = guidedLoopStatus === 'active'
+    ? guidedFirstLoopStep({
+      exampleCount: guidedLessonsDrafted,
+      approvedCount,
+      isTraining,
+      hasComparison: comparison !== null,
+    })
+    : null
+  const dismissGuidedLoop = () => {
+    try { window.localStorage.setItem(GUIDED_FIRST_LOOP_STORAGE_KEY, 'dismissed') } catch { /* best-effort */ }
+    setGuidedLoopStatus('dismissed')
+    recordFunnelEvent('first_loop.dismiss')
+  }
+  const watchComparisonRun = (which: 'baseline' | 'trained') => {
+    reviewComparisonRun(which)
+    setComparisonWatched(true)
+    if (guidedLoopStatus === 'active') {
+      try { window.localStorage.setItem(GUIDED_FIRST_LOOP_STORAGE_KEY, 'done') } catch { /* best-effort */ }
+      setGuidedLoopStatus('done')
+      recordFunnelEvent('first_loop.complete')
+    }
+  }
+
   const nextStep = computeNextStep({
     visualReady,
     phase: view.phase,
@@ -2279,6 +2374,7 @@ function Workbench({
     hasUnwatchedComparison: comparison !== null && !comparisonWatched,
     canEnterSkirmish: disclosure.canSelect || disclosure.canSkip,
     rulesetId,
+    guidedStep,
   })
 
   const runNextStep = (action: string | null) => {
@@ -2291,7 +2387,7 @@ function Workbench({
       case 'teach': resetForTeaching(); break
       case 'coach': setStudioOpen(true); break
       case 'train': handleTrain(); break
-      case 'watch-lesson': reviewComparisonRun('trained'); setComparisonWatched(true); break
+      case 'watch-lesson': watchComparisonRun('trained'); break
       case 'skip-skirmish': skipToSkirmish(); break
     }
   }
@@ -2303,9 +2399,11 @@ function Workbench({
           <p className={styles.eyebrow}>TRAIN YOUR CHAMPION</p>
           <h1>Watch it play. Then teach it.</h1>
           <p className={styles.lede}>
-            {heroLedeMode(engagement) === 'loop-only'
-              ? <>Clash first: <strong>Skip to Clash</strong> for an unranked race, or Press <strong>Play</strong>. Prove locks coaching on a held-out Match.</>
-              : <>A trained rover races for cores on its own — and Orbis broadcasts the match live as generated video. Hit <strong>Watch it broadcast live</strong>, or Play to replay a mistake, approve a fix and train a new brain.</>}
+            {guidedFirstLoopExpected
+              ? <>We already raced your starter brain in practice. Type one doctrine, approve a measured lesson, and train real weights — no wallet, no setup.</>
+              : heroLedeMode(engagement) === 'loop-only'
+                ? <>Clash first: <strong>Skip to Clash</strong> for an unranked race, or Press <strong>Play</strong>. Prove locks coaching on a held-out Match.</>
+                : <>A trained rover races for cores on its own — and Orbis broadcasts the match live as generated video. Hit <strong>Watch it broadcast live</strong>, or Play to replay a mistake, approve a fix and train a new brain.</>}
           </p>
         </div>
         <div className={styles.introAside}>
@@ -2451,11 +2549,21 @@ function Workbench({
           )}
         </div>
       </div>
+      {guidedStep && guidedStep !== 'compare' && (
+        <FirstLoopGuide
+          step={guidedStep}
+          doctrineText={doctrineText}
+          onDoctrineTextChange={setDoctrineText}
+          onSubmitDoctrine={handleDescribeDoctrine}
+          onDismiss={dismissGuidedLoop}
+          statusMessage={trainMessage}
+        />
+      )}
       <div
         className={styles.workbench}
         data-mode={playMode}
         data-world-ready={visualReady}
-        data-coach={studioOpen}
+        data-coach={studioOpen && guidedStep !== 'doctrine'}
         data-live={view.phase === 'running' || view.phase === 'paused' || undefined}
       >
         <section className={styles.viewport} aria-label="Generated world and autonomous rovers">
@@ -2809,7 +2917,7 @@ function Workbench({
             <div className={styles.legend}><span><i />High route</span><span><i />Floodable route</span></div>
           </div>
         </aside>
-        {studioOpen && (
+        {studioOpen && guidedStep !== 'doctrine' && (
           <div className={styles.coachColumn}>
             <CoachPanel
               activeCheckpoint={activeCheckpoint}
@@ -2874,7 +2982,7 @@ function Workbench({
           <LessonComparison
             comparison={comparison}
             reviewing={comparisonReviewing}
-            onWatch={(which) => { reviewComparisonRun(which); setComparisonWatched(true) }}
+            onWatch={watchComparisonRun}
             onJumpToDivergence={jumpToDivergence}
             onRecompare={recompare}
             recompareBusy={recompareBusy}
