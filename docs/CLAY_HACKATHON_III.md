@@ -570,6 +570,7 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 | 2026-12-13 | Production mobile proof path verified | `f03f917` | 390px production browser completed guided doctrine → approve 3 lessons → train; after reload the trained brain still showed the publish card without ephemeral comparison state; Vercel deployment `3Kvyjdwaxh5XTCqm2oAMndKYXh5H` succeeded; canonical proof page rendered `VERIFIED` with `innerWidth=390`, `bodyScrollWidth=390`, no horizontal overflow | Root mobile obstruction was `.stageEnter` retaining an identity transform and making `position:fixed` controls relative to the stage rather than the viewport; after the fix the control bar bottom was exactly 844px and the publish button had 112px clearance |
 | 2026-12-13 | 3–5 minute demo video produced and uploaded | `c462605` | HyperFrames check passed with 0 errors; rendered 1920×1080/30fps H.264+AAC at 3m21s; hook, guided loop, comparison, proof page, verifier card, evidence chain, boundary card, and end card frame-QC passed; YouTube playback page verified as unlisted with correct title and 3:21 duration | demo video https://youtu.be/1xw-kWYm89E; MP4 SHA-256 `19af6f13b69a7968890492d1355ca38c02f89e8b0ffe8a25cd7146309e4d9520`; integrated music loudness -20.2 LUFS; the comparison intentionally shows honest behavior change with a temporary score dip rather than a fake victory |
 | 2026-12-13 | Final pre-submission regression | `c462605` | In Daytona: `npm run lint` 0 errors/6 existing warnings; `npm test` 96 files / 904 tests passed; `npm run eval:gate` PASS 16/16 abstract + 8/8 grounded + 16/16 family legs with pin `53f3d95c3d9b`; `npm run build` passed; canonical mainnet `proof:verify` PASS including Sui object readback | Documentation-only commits after `c462605` do not change application code |
+| 2026-12-13 | CLAY submission completed | `560454f` | Live submission form returned “Project Submitted! … the Lofi team will be in touch at the email you provided.” | Submitted with owner-provided team/contact details; personal contact values are intentionally not duplicated in this public document. Referral source entered as Twitter. |
 
 ## Pre-submission checklist
 
@@ -592,7 +593,7 @@ Fill this in as work lands. Keep it factual; links and commit hashes beat memory
 - [x] Square logo exported.
 - [x] Public GitHub repo current.
 - [x] README/submission copy separates pre-existing and in-window work.
-- [ ] Submission completed early enough to leave deadline buffer.
+- [x] Submission completed early enough to leave deadline buffer.
 
 ## Post-event review record
 
@@ -600,8 +601,8 @@ Fill this after judging. Do not rewrite the plan or evidence log to make the out
 
 | Field | Record |
 | --- | --- |
-| Submission timestamp | — |
-| Final commit/tag | — |
+| Submission timestamp | 2026-12-13 20:59 UTC |
+| Final commit/tag | `560454f` at submission time; later documentation commits may record the submission itself |
 | Package ID/network | `0x25207be9b7a3814e018c5fbb608dd83374de49faad0b2bdfdaa2740c46c979c7` on Sui mainnet |
 | Canonical proof URL/blob/object | https://clawdy.trustfall.xyz/proof/a0wTdHPS6Fa- · blob `c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA` · object `0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5` |
 | Demo video URL | https://youtu.be/1xw-kWYm89E |
