@@ -884,7 +884,7 @@ a.secondaryButton { text-decoration: none; }
 }
 
 @media (max-width: 760px) {
-  .shell { padding-inline: 16px; padding-bottom: 120px; }
+  .shell { padding-inline: 16px; padding-bottom: calc(220px + env(safe-area-inset-bottom)); }
   .header { height: 68px; }
   .edition { display: none; }
   .buildBadge { font-size: 8px; padding: 7px; }
