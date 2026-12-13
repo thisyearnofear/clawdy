@@ -37,6 +37,24 @@ Measured on the current build: 16–160 ms to generate and certify, 0 refusals a
 
 After training, the lesson card leads with **what your brain actually changed** — how many decisions moved, which route swaps account for it, and whether it got stuck less — alongside the score delta. The weights are a small MLP and cannot be read directly, so this is where the learning becomes visible.
 
+## Public proof publication
+
+After training, **Publish public proof** makes the evidence inspectable without requiring the player to connect a wallet. The server re-runs a public certification match against the frozen brain, rebuilds the canonical evidence pack, stores the gzip artifact on Walrus, verifies the bytes it reads back, and anchors the exact artifact SHA-256 in a minimal Move registry on Sui.
+
+Canonical CLAY mainnet proof: [proof `a0wTdHPS6Fa-`](https://clawdy.trustfall.xyz/proof/a0wTdHPS6Fa-). Mainnet package: `0x25207be9b7a3814e018c5fbb608dd83374de49faad0b2bdfdaa2740c46c979c7`.
+
+Independent verification is a CLI command, not a server-rendered badge:
+
+```bash
+npm run proof:verify -- \
+  c9Cwyn4S5cfqJ4osOMGFD6BI8t94lq6GPSK_LE3A-zA \
+  56aac255eb0ab909b3a3472454c24bafecfde3f5520daa0054beae02aaffda85 \
+  --network mainnet \
+  --sui-object 0xa1dc7bfb3232c2bab33cdfe6d338e5e6da05fe57c1507b3c4123672b46ed77e5
+```
+
+The verifier proves artifact integrity, checkpoint identity, replay validity, frozen-policy reproduction of the recorded match, and agreement with the Sui anchor. It does **not** claim cryptographic proof that the original training computation executed correctly; training lineage is public evidence, not zero-knowledge training.
+
 ## Two Entry Paths, One Entrant Format
 
 - **Player path** — web app. Clash / Prove doors, replay scrub + cinematic reel, seeded tournament brackets vs the house field, Coach panel, browser `localStorage` checkpoints, JSON import/export.

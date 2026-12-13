@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { verifyAgentProofPack, verifyArtifactBytes } from '../services/proofVerification'
 import { parseProofArtifact } from '../services/proofArtifact'
-import { readWalrusBlob } from '../services/walrusPublication'
+import { readWalrusBlob, WALRUS_MAINNET_AGGREGATOR } from '../services/walrusPublication'
 import { verifyProofAnchorOnChain } from '../services/proofAnchorVerification'
 import { CLAWDY_PROOF_MAINNET_PACKAGE_ID, CLAWDY_PROOF_TESTNET_PACKAGE_ID, suiClientForNetwork, type SuiProofNetwork } from '../services/suiPublication'
 import { canonicalSha256, sha256Hex } from '../services/agentProof'
@@ -34,7 +34,7 @@ async function main() {
   if (suiObjectId && !walrusBlobId) throw new Error('chain verification needs the Walrus blob id; pass --walrus-blob when verifying a local file')
   const packageId = flagValue('--sui-package') ?? (network === 'testnet' ? CLAWDY_PROOF_TESTNET_PACKAGE_ID : CLAWDY_PROOF_MAINNET_PACKAGE_ID)
   const bytes = inputIsBlobId
-    ? await readWalrusBlob(path)
+    ? await readWalrusBlob(path, network === 'mainnet' ? { aggregatorUrl: WALRUS_MAINNET_AGGREGATOR } : {})
     : new Uint8Array(readFileSync(path))
   const artifactSha256 = await sha256Hex(bytes)
   let parsed: unknown

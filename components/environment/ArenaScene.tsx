@@ -346,6 +346,9 @@ function Workbench({
   const engagement = engagementView({ hasCompletedRun, hasOwnBrain })
   const setCheckpoints = useArenaStore(state => state.setCheckpoints)
   const activeCheckpoint = useArenaStore(state => state.activeCheckpoint)
+  const activeIsOwnBrain = isExecutableCheckpoint(activeCheckpoint)
+    && !isBundledStarter(activeCheckpoint)
+    && activeCheckpoint.id !== SEASON_0_BASE_CHECKPOINT.id
   const setActiveCheckpoint = useArenaStore(state => state.setActiveCheckpoint)
   const examples = useArenaStore(state => state.examples)
   const setExamples = useArenaStore(state => state.setExamples)
@@ -3031,8 +3034,11 @@ function Workbench({
             onRecompare={recompare}
             recompareBusy={recompareBusy}
           />
-          <ProofPublicationCard key={activeCheckpoint.weightsHash} checkpoint={activeCheckpoint} />
         </div>
+      )}
+
+      {activeIsOwnBrain && (
+        <ProofPublicationCard key={activeCheckpoint.weightsHash} checkpoint={activeCheckpoint} />
       )}
 
       {engagement.showTournamentTeaser && !engagement.showTournament && (
