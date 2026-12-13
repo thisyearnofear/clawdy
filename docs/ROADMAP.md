@@ -2,6 +2,8 @@
 
 **North star:** a league of coached machines — limited time forces specialization, encounters make that specialization *felt*, and a champion is something you **own** (brain + look + record) and can gift, print, or pit against others.
 
+Post-CLAY execution priority: [GAMEPLAY_IMPROVEMENT_PLAN.md](GAMEPLAY_IMPROVEMENT_PLAN.md) — improve coaching payoff, spectator legibility, and human validation before expanding content.
+
 Season 0 keeps the spine: **Play → Replay → Coach → Train → Match**, with real weight updates and held-out evaluation. Everything below extends that spine; it does not replace it with prompt-chat or wallet clutter.
 
 Live exhibition: [https://clawdy.trustfall.xyz/](https://clawdy.trustfall.xyz/).
