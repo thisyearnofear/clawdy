@@ -29,6 +29,7 @@ import { useCoachingWorker } from '../utils/useCoachingWorker'
 import { liveCallContext, resolveLiveCallPreference, type LiveCallContext } from '../../services/liveCall'
 import { engagementView, heroLedeMode } from '../../services/engagement'
 import { loadEngagementProgress, returnVisitGapHours, saveEngagementProgress } from '../../services/engagementProgress'
+import { getOrCreateGuestKey } from '../../services/guestIdentity'
 import { GUIDED_FIRST_LOOP_STORAGE_KEY, guidedFirstLoopStep, parseGuidedFirstLoopState, shouldAutoStartFirstClash, shouldReserveGuidedFirstLoop, shouldStartGuidedFirstLoop, type GuidedFirstLoopUiStatus } from '../../services/guidedFirstLoop'
 import { reentryView } from '../../services/reentryView'
 import {
@@ -1979,6 +1980,20 @@ function Workbench({
       trainingBusyRef.current = false
       setIsTraining(false)
       setTrainMessage(message)
+      // Supermemory coach memory (Build Break): remember what this training
+      // taught so the Coach panel can recall it next visit. Fire-and-forget —
+      // memory is context for the player, never input to the sim or trainer.
+      const lessonBits = approved.map(example => example.rationale).filter(Boolean).slice(0, 3)
+      const memoryText = [
+        `Trained brain "${trained.name}" from "${parent.name}" on ${approved.length} approved lesson${approved.length === 1 ? '' : 's'}.`,
+        focusLine ? `Focus: ${focusLine}` : '',
+        lessonBits.length ? `Lessons: ${lessonBits.join(' | ')}` : '',
+      ].filter(Boolean).join(' ')
+      void fetch('/api/coach-memory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scope: getOrCreateGuestKey(), content: memoryText, id: `train-${trained.id}` }),
+      }).catch(() => {})
       // First-train handoff: the meta loop is learned by doing, so Prove is
       // introduced only once the player owns a trained brain — and only until
       // they've tried it once.

@@ -19,6 +19,7 @@ import styles from '../environment/ArenaScene.module.css'
 import { SyncStatusChip } from './SyncStatusChip'
 import { classifyStatusTone, friendlyActionLabel, isExecutableCheckpoint } from './readouts'
 import { COACH_GUIDANCE_HINT, coachPanelView } from '../../services/coachPanelView'
+import { getOrCreateGuestKey } from '../../services/guestIdentity'
 
 const STATUS_TONE_ICON = {
   success: CheckCircle2,
@@ -112,6 +113,22 @@ export function CoachPanel({
   const recorderRef = useRef<MediaRecorder | null>(null)
   const chunksRef = useRef<Blob[]>([])
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [memories, setMemories] = useState<string[]>([])
+
+  // Supermemory coach memory (Build Break): recall what this device's coach
+  // already learned. Silent no-op when the route is unconfigured or empty.
+  useEffect(() => {
+    let cancelled = false
+    const scope = getOrCreateGuestKey()
+    fetch(`/api/coach-memory?scope=${encodeURIComponent(scope)}`, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (cancelled || d?.configured !== true || !Array.isArray(d.memories)) return
+        setMemories(d.memories.filter((m: unknown): m is string => typeof m === 'string').slice(0, 5))
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -220,6 +237,15 @@ export function CoachPanel({
 
       {view.showGuidanceHint && !coachingLocked && (
         <p className={styles.coachingHint}>{COACH_GUIDANCE_HINT}</p>
+      )}
+
+      {memories.length > 0 && (
+        <details className={styles.guidanceDetails}>
+          <summary>Your coach remembers ({memories.length})</summary>
+          <ul className={styles.memoryList}>
+            {memories.map((memory, index) => <li key={index}>{memory}</li>)}
+          </ul>
+        </details>
       )}
 
       <details className={styles.guidanceDetails}>

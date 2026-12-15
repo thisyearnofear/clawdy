@@ -41,7 +41,7 @@
 | # | Workstream | Effort | Blocker |
 | --- | --- | --- | --- |
 | 1 | ~~AssemblyAI voice coach~~ — **implemented Dec 15**: `/api/coach-transcribe` + mic in Coach panel; verified end-to-end on Daytona sandbox (real transcript returned); 8 new tests, tsc/eslint/vitest clean | S | ~~API key~~ done — needs `ASSEMBLYAI_API_KEY` on Vercel prod env + commit/deploy |
-| 2 | Supermemory coach memory (store/recall per-player coaching context in Convex actions) | M | API key + account (owner) |
+| 2 | ~~Supermemory coach memory~~ — **implemented Dec 15**: `/api/coach-memory` + save-on-train + "Your coach remembers" recall in Coach panel; guest-key namespaced; tsc/eslint/926 tests clean on Daytona | S | needs `SUPERMEMORY_API_KEY` on Vercel prod env + commit/deploy |
 | 3 | ~~Revyl CI QA OR Daytona remote-eval~~ — **chose Daytona, implemented Dec 15**: `npm run eval:remote` runs held-out evals in a Daytona sandbox; verified end-to-end | S | — |
 | 4 | `hackathon.md` stays current via `/buildbreak` after each landing | S | — |
 | 5 | Submit at buildbreak.sh in Week 2 window; re-enter Weeks 3–5 | S | items 1–3 optional for first entry |

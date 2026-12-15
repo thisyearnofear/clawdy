@@ -8,7 +8,7 @@
 - **Frontend:** Vercel
 - **Convex deployment:** https://accomplished-capybara-638.convex.cloud
 - **Components:** none
-- **Partner stack:** convex, sentry, assemblyai, daytona
+- **Partner stack:** convex, sentry, assemblyai, daytona, supermemory
 - **Convex features:** schema + indexes, queries, mutations, actions, HTTP actions, crons, scheduled functions, Convex Auth, realtime queries, offline-first sync
 - **Auth:** Convex Auth
 - **AI models:** OpenAI-compatible chat models via env-configured provider chain (default `gpt-4o-mini`) for coach-intent, doctrine, arena-intent, world-intent and caster routes; fal video model for steal-highlight clips
@@ -21,6 +21,7 @@
 - **Sentry:** error monitoring and session replay in the Next.js client and server (`sentry.client.config.ts`, `sentry.server.config.ts`, `sentry.edge.config.ts`, `next.config.ts`, `@sentry/nextjs`); active in production when `NEXT_PUBLIC_SENTRY_DSN` is set
 - **AssemblyAI:** pre-recorded transcription for coach voice notes — browser records a clip, `/api/coach-transcribe` uploads to AssemblyAI and returns editable note text (`services/voiceTranscription.ts`, `app/api/coach-transcribe/route.ts`, `components/workbench/CoachPanel.tsx`); hidden when `ASSEMBLYAI_API_KEY` is unset
 - **Daytona:** build tooling — `npm run eval:remote` creates a Daytona sandbox, clones the repo, runs the held-out eval suite and pulls the JSON artifact back (`scripts/eval-remote.sh`, `package.json`)
+- **Supermemory:** per-player coach memory — a compact fact is saved when a brain finishes training and recalled facts surface in the Coach panel, namespaced per guest key (`services/coachMemory.ts`, `app/api/coach-memory/route.ts`, `components/workbench/CoachPanel.tsx`, `components/environment/ArenaScene.tsx`); hidden when `SUPERMEMORY_API_KEY` is unset
 
 ## Log
 
@@ -32,3 +33,6 @@ Added coach voice notes for Build Break: the Coach panel records a short clip in
 
 ### 2026-12-15 - working tree
 Added `npm run eval:remote` (Daytona): creates a sandbox from the node22 image, clones the repo at a ref, installs deps, runs the held-out eval suite and copies the resulting `eval-*.json` artifact back to `docs/`, then deletes the sandbox. Verified end-to-end — a full `eval:holdout` run completed remotely and its artifact was pulled back locally.
+
+### 2026-12-15 - working tree
+Added coach memory via Supermemory: when a brain finishes training the app saves a compact fact (brain name, parent, lesson count, focus, top rationales) through `/api/coach-memory`, and the Coach panel recalls stored facts on open under "Your coach remembers". Scoped per guest key; presentation/context only — never sim or training input. Hidden when `SUPERMEMORY_API_KEY` is unset.
