@@ -99,7 +99,8 @@ Product, contract, demo, and submission materials live in `/docs`:
 - [Implementation contract](AGENT.md) — module boundaries and verification rules.
 - [Compatibility policy](docs/COMPATIBILITY.md) — versioned rules, schemas, worlds, and checkpoints.
 - [Authentication and ladder](docs/AUTH.md) — Convex Auth (GitHub OAuth), guest claims, and server-verified Rush ladder.
-- [External opportunity register](docs/OPPORTUNITIES.md) — active portfolio covering CLAY Hackathon III plus archived hackathon outcomes and post-mortems.
+- [External opportunity register](docs/OPPORTUNITIES.md) — active portfolio covering submitted CLAY work, committed Kaggle scope, the dormant Snapmaker fallback, and archived hackathon outcomes/post-mortems.
+- [Snapmaker U1 fallback plan](docs/SNAPMAKER_U1_FALLBACK.md) — contingency-only ForgePrint U1 scope, activation gates, and honest print-pipeline limits.
 - [CLAY Hackathon III execution log](docs/CLAY_HACKATHON_III.md) and [form-ready submission copy](docs/CLAY_SUBMISSION_COPY.md) — proof-layer scope, evidence, cost measurements, and claim boundaries.
 - [Gameplay improvement plan](docs/GAMEPLAY_IMPROVEMENT_PLAN.md) — post-submission product priorities for coaching payoff, spectator legibility, retention, and validation.
 - [Victoria VR AI Builder archive](docs/AI_BUILDER_HACKATHON.md) — submitted Nov 11, 2026; no win or placement. Winner-informed post-mortem is pending owner input. [Tripothon S1](docs/TRIPOTHON.md) is also closed and archived.

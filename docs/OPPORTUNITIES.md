@@ -1,19 +1,21 @@
 # External Opportunity Register
 
-> Status: **active portfolio register** — updated Dec 10, 2026.
+> Status: **active portfolio register** — updated Dec 14, 2026.
 > Product authority remains [HACKATHON.md](HACKATHON.md). External opportunities are campaigns that should compound the same product spine; they are not permission to build parallel products.
 
 ## Operating rule
 
-Clawdy is participating in CLAY Hackathon III and the Kaggle Smart Buildings competition. Tripo Canvas and Vast are closed build windows; their results and lessons remain useful artifacts. The long-term asset is the shared training league:
+Clawdy has submitted CLAY Hackathon III and remains committed to the Kaggle Smart Buildings competition. Snapmaker U1 is dormant fallback scope only. Tripo Canvas and Vast are closed build windows; their results and lessons remain useful artifacts. The long-term asset is the shared training league:
 
 **watch → coach → approve examples → train → compete → replay → improve.**
 
 Every external entry must produce at least one reusable artifact that strengthens that loop after the deadline has passed. If an opportunity cannot produce such an artifact, it is marketing only and should be timeboxed hard.
 
-| Opportunity | Deadline | Status (Dec 10) | Long-term artifact it must leave behind |
+| Opportunity | Deadline | Status (Dec 14) | Long-term artifact it must leave behind |
 | --- | --- | --- | --- |
-| [CLAY Hackathon III](#clay-hackathon-iii) | Dec 31, 2026 | **Committed; execution plan written, build not started** | A durable evidence layer for trained agents: canonical proof packs, independent replay/policy verification, guided first loop, publish ceremony and league/host surfaces |
+| [CLAY Hackathon III](#clay-hackathon-iii) | Dec 31, 2026 | **Submitted Dec 13; post-event review pending** | A durable evidence layer for trained agents: canonical proof packs, independent replay/policy verification, guided first loop, publish ceremony and league/host surfaces |
+| [Build Break (Convex)](BUILD_BREAK.md) | Jan 15, 2027 (weekly prizes) | **Entered Dec 15; first submission targeted Week 2 (Dec 21–27), re-enter weekly** | Partner integrations that are real product features (voice coaching, coach memory, verification infra) plus the `hackathon.md` public build log |
+| [Snapmaker U1 Innovation Fund](#snapmaker-u1-innovation-fund-fallback) | Dec 24, 2026, 23:59 UTC | **Fallback only — not active unless SolderSight aborts** | Manufacturing-aware printability/materialization diagnostics for generated game assets; no permission to become a generic CAD tool |
 | [Kaggle NeurIPS 2026 Smart Buildings](#kaggle-neurips-2026-smart-buildings) | Jan 15, 2027, 17:59 UTC | **Committed; research done, build not started** | A generalization/control research track: certified domain randomization, held-out evaluation discipline, and optionally an OpenReview paper |
 | [Tripo Agentic Canvas Workflow Challenge](#tripo-agentic-canvas-workflow-challenge) | Closed Nov 27, 2026 | **Archived — submitted; outcome not recorded in this register** | Export-rights/credit-ledger lessons and the still-open need to migrate Forge to the current Tripo API |
 | [Vast.ai Fall Showcase](#vastai-fall-showcase) | Closed Nov 29, 2026 | **Archived — cloud run complete and cost results measured; submission/outcome not recorded in this register** | A remote-training pipeline and measured cost-per-champion artifact (~$0.09 per selected champion in the recorded run) |
@@ -22,10 +24,22 @@ Every external entry must produce at least one reusable artifact that strengthen
 
 ## Portfolio sequencing
 
-1. **Now: CLAY execution.** Build against [CLAY_HACKATHON_III.md](CLAY_HACKATHON_III.md). Priority is the guided first loop plus a genuinely load-bearing Sui/Walrus proof layer, not a wallet or cosmetic chain integration.
-2. **Independent product maintenance: Tripo v3 migration.** Migrate and pilot the Forge API path because the production integration depends on it, not because the Canvas challenge remains active.
-3. **After the CLAY submission freeze: Kaggle foundation.** Build the environment adapter and baseline before committing deep training compute. The paper track starts as a method outline, not as a January rescue.
-4. **Closed windows stay closed.** Tripo Canvas, Vast, Victoria VR, and Tripothon artifacts inform execution but do not create new scope unless a documented outcome or obligation appears.
+1. **CLAY is submitted; do not reopen it casually.** The submission completion is recorded in [CLAY_HACKATHON_III.md](CLAY_HACKATHON_III.md). Only critical correctness fixes, organizer requests, or post-event review work should touch that track now.
+2. **Build Break runs alongside product work.** Entered Dec 15; first submission Week 2 (Dec 21–27) with Convex + Sentry, then weekly re-entries as AssemblyAI voice coaching, Supermemory coach memory, and one verification-infra partner land. See [BUILD_BREAK.md](BUILD_BREAK.md). Integrations must be real product features — the gameplay plan's P0/P1 items take precedence over judge-bait.
+3. **Snapmaker stays dormant unless explicitly activated.** SolderSight is the owner's priority Snapmaker submission in another repository. Clawdy's U1 fallback activates only if that benchmark hits an early abort gate and the owner chooses the narrower [ForgePrint U1 scope](SNAPMAKER_U1_FALLBACK.md); otherwise do not spend product time on it.
+4. **Independent product maintenance: Tripo v3 migration.** Migrate and pilot the Forge API path because the production integration depends on it, not because the Canvas challenge remains active.
+5. **After the CLAY submission freeze: Kaggle foundation.** Build the environment adapter and baseline before committing deep training compute. The paper track starts as a method outline, not as a January rescue.
+6. **Closed windows stay closed.** Tripo Canvas, Vast, Victoria VR, and Tripothon artifacts inform execution but do not create new scope unless a documented outcome or obligation appears.
+
+## Snapmaker U1 Innovation Fund fallback
+
+Detailed activation contract, competitive read, scope, and abort gates: [SNAPMAKER_U1_FALLBACK.md](SNAPMAKER_U1_FALLBACK.md).
+
+- Forum submissions close Dec 24, 2026, 23:59 UTC.
+- Owner has no U1 access, so any entry is U1 Hardware Sponsorship, not Cash Fund.
+- The existing GLB→STL print kit is evidence of groundwork, not a competitive submission.
+- Fallback thesis: ForgePrint U1 — AI-generated game assets converted into manufacturing-aware, material-assigned print packages.
+- Hard rule: this is a contingency, not a parallel startup. If the narrow multi-material/package validation cannot be shown, skip the competition.
 
 ## CLAY Hackathon III
 

@@ -3,6 +3,11 @@
 A physical gift from the world: the in-game champion rover as a 3D-printable STL,
 exported from the Mint-generated "Emerald Canopy Rover" GLB that the game renders.
 
+> **Snapmaker U1 fallback note (Dec 14, 2026):** this kit is groundwork, not a
+> competition-ready U1 project. The STLs are monochrome, multi-shell, and not
+> test-printed. Any Snapmaker Innovation Fund use must follow the activation
+> and abort gates in [SNAPMAKER_U1_FALLBACK.md](SNAPMAKER_U1_FALLBACK.md).
+
 ## Files
 
 | File | Source | Triangles | Size |
