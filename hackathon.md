@@ -36,3 +36,6 @@ Added `npm run eval:remote` (Daytona): creates a sandbox from the node22 image, 
 
 ### 2026-12-15 - working tree
 Added coach memory via Supermemory: when a brain finishes training the app saves a compact fact (brain name, parent, lesson count, focus, top rationales) through `/api/coach-memory`, and the Coach panel recalls stored facts on open under "Your coach remembers". Scoped per guest key; presentation/context only — never sim or training input. Hidden when `SUPERMEMORY_API_KEY` is unset.
+
+### 2026-12-15 - working tree
+Verified coach memory end-to-end against the live Supermemory API and fixed recall: document search uses `searchMode: "hybrid"` (the `"memories"` mode only returns asynchronously extracted memories and stays empty for short facts) and results parse the `chunk` field hybrid search returns (`services/coachMemory.ts`). A real save→recall round-trip returned the stored fact.

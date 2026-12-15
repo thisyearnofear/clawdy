@@ -65,7 +65,7 @@ export function parseMemoryResults(payload: unknown, limit: number): string[] {
     if (facts.length >= limit) break
     if (typeof item !== 'object' || item === null) continue
     const record = item as Record<string, unknown>
-    const candidates = [record.memory, record.content, record.text, record.fact]
+    const candidates = [record.memory, record.content, record.text, record.fact, record.chunk]
     for (const candidate of candidates) {
       if (typeof candidate === 'string' && candidate.trim().length > 0) {
         facts.push(candidate.trim().slice(0, 280))
@@ -107,9 +107,11 @@ export async function recallCoachMemories(
   const namespace = memoryNamespace(scope)
   if (!apiKey) return { kind: 'unconfigured' }
   if (!namespace) return { kind: 'upstream' }
+  // hybrid returns stored passages immediately; "memories" only surfaces
+  // extracted memories, which lag or never fire for short one-off facts.
   const payload = await supermemoryPost(apiKey, `/ns/${namespace}/search`, {
     query: query.slice(0, 500),
-    searchMode: 'memories',
+    searchMode: 'hybrid',
     limit,
   })
   if (payload === null) return { kind: 'upstream' }

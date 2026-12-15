@@ -33,12 +33,14 @@ describe('parseMemoryResults', () => {
         { content: 'Prefers the ridge road.' },
         { unrelated: true },
         { text: 'Banks early before floods.' },
+        { chunk: 'Hybrid search returns stored passages in chunk.' },
       ],
     }
     expect(parseMemoryResults(payload, 5)).toEqual([
       'Trained brain "Ash" on flood timing.',
       'Prefers the ridge road.',
       'Banks early before floods.',
+      'Hybrid search returns stored passages in chunk.',
     ])
   })
 
