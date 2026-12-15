@@ -15,6 +15,7 @@
     "print:stl:chassis": "for n in scout hauler raider; do python3 scripts/export-print-stl.py public/assets/tripo/chassis-$n.glb public/prints/chassis-$n.stl; done",
     "eval:holdout": "tsx scripts/eval-holdout.ts",
     "eval:gate": "tsx scripts/eval-gate.ts",
+    "eval:remote": "bash scripts/eval-remote.sh",
     "analyze:legs": "tsx scripts/analyze-legs.ts",
     "terrain:build": "blender --background --factory-startup --python scripts/build-arena-terrain.py",
     "terrain:build:visual": "blender --background --factory-startup --python scripts/build-arena-terrain.py -- --visual",

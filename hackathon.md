@@ -8,7 +8,7 @@
 - **Frontend:** Vercel
 - **Convex deployment:** https://accomplished-capybara-638.convex.cloud
 - **Components:** none
-- **Partner stack:** convex, sentry, assemblyai
+- **Partner stack:** convex, sentry, assemblyai, daytona
 - **Convex features:** schema + indexes, queries, mutations, actions, HTTP actions, crons, scheduled functions, Convex Auth, realtime queries, offline-first sync
 - **Auth:** Convex Auth
 - **AI models:** OpenAI-compatible chat models via env-configured provider chain (default `gpt-4o-mini`) for coach-intent, doctrine, arena-intent, world-intent and caster routes; fal video model for steal-highlight clips
@@ -20,6 +20,7 @@
 - **Convex:** schema, indexes, queries, mutations, actions, HTTP actions, crons (6-hour league rounds, forge sweep, proof-publication sweep), Convex Auth, offline-first client sync (`convex/schema.ts`, `convex/sync.ts`, `convex/crons.ts`, `convex/http.ts`, `convex/auth.ts`, `convex/auth.config.ts`, `components/ConvexClientProvider.tsx`, `services/syncEngine.ts`)
 - **Sentry:** error monitoring and session replay in the Next.js client and server (`sentry.client.config.ts`, `sentry.server.config.ts`, `sentry.edge.config.ts`, `next.config.ts`, `@sentry/nextjs`); active in production when `NEXT_PUBLIC_SENTRY_DSN` is set
 - **AssemblyAI:** pre-recorded transcription for coach voice notes — browser records a clip, `/api/coach-transcribe` uploads to AssemblyAI and returns editable note text (`services/voiceTranscription.ts`, `app/api/coach-transcribe/route.ts`, `components/workbench/CoachPanel.tsx`); hidden when `ASSEMBLYAI_API_KEY` is unset
+- **Daytona:** build tooling — `npm run eval:remote` creates a Daytona sandbox, clones the repo, runs the held-out eval suite and pulls the JSON artifact back (`scripts/eval-remote.sh`, `package.json`)
 
 ## Log
 
@@ -28,3 +29,6 @@ Clawdy predates Build Break. The repo's Git history was recovered once already (
 
 ### 2026-12-15 - working tree
 Added coach voice notes for Build Break: the Coach panel records a short clip in the browser, POSTs the audio to a new `/api/coach-transcribe` route, and AssemblyAI returns the transcript as editable note text that flows through the same coach-intent path as typed notes. The mic button only appears when `ASSEMBLYAI_API_KEY` is configured; typed coaching is unchanged.
+
+### 2026-12-15 - working tree
+Added `npm run eval:remote` (Daytona): creates a sandbox from the node22 image, clones the repo at a ref, installs deps, runs the held-out eval suite and copies the resulting `eval-*.json` artifact back to `docs/`, then deletes the sandbox. Verified end-to-end — a full `eval:holdout` run completed remotely and its artifact was pulled back locally.

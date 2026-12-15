@@ -1,0 +1,1068 @@
+{
+  "generatedAt": "2026-12-15T08:48:20.191Z",
+  "baseCheckpoint": {
+    "id": "champion-baseline-s0",
+    "weightsHash": "a4d4de133bf4",
+    "note": "Randomly initialized base; safe collector is the meaningful baseline."
+  },
+  "trainedCheckpoint": {
+    "id": "checkpoint-mxoglnx1-5c3d9b",
+    "name": "Champion v1 (+158 synthetic examples)",
+    "weightsHash": "53f3d95c3d9b",
+    "trainingSummary": {
+      "epochs": 60,
+      "loss": 0.1759,
+      "sampleCount": 158,
+      "datasetHash": "ds:82a0ee95:158",
+      "accuracy": 0.981
+    }
+  },
+  "examples": [
+    {
+      "id": "distill-builder-course-01-35",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 35,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-50",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 50,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-01-55",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 55,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-01-75",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 75,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-01-110",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 110,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-01-195",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 195,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-01-220",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 220,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-01-225",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 225,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-02-35",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 35,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-55",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 55,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-70",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 70,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-180",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 180,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-02-205",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 205,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-02-210",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 210,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-02-235",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 235,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-02-275",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 275,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-35",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 35,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-55",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 55,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-70",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 70,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-225",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 225,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-03-230",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 230,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-03-235",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 235,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-builder-course-03-425",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 425,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-455",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 455,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-35",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 35,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-55",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 55,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-60",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 60,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-65",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 65,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-70",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 70,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-75",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 75,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-80",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 80,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-85",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 85,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-35",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 35,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-295",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 295,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-300",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 300,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-305",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 305,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-310",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 310,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-315",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 315,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-320",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 320,
+      "rationale": "Patience oracle would wait out the flood with cargo aboard (measured)."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-735",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 735,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-06-contention-35",
+      "sourceEpisodeId": "builder-course-06-contention",
+      "tick": 35,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-06-contention-55",
+      "sourceEpisodeId": "builder-course-06-contention",
+      "tick": 55,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-06-contention-340",
+      "sourceEpisodeId": "builder-course-06-contention",
+      "tick": 340,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-06-contention-735",
+      "sourceEpisodeId": "builder-course-06-contention",
+      "tick": 735,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-06-contention-760",
+      "sourceEpisodeId": "builder-course-06-contention",
+      "tick": 760,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-06-contention-785",
+      "sourceEpisodeId": "builder-course-06-contention",
+      "tick": 785,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-0",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 0,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-25",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 25,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-01-30",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 30,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-01-115",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 115,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-150",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 150,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-190",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 190,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-01-335",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 335,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-01-340",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 340,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-01-345",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 345,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-385",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 385,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-01-390",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 390,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-01-395",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 395,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-01-560",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 560,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-01-565",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 565,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-01-570",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 570,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-615",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 615,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-01-675",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 675,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-695",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 695,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-01-730",
+      "sourceEpisodeId": "builder-course-01",
+      "tick": 730,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-0",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 0,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-25",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 25,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-02-30",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 30,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-02-50",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 50,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-02-95",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 95,
+      "rationale": "Safe collector would bank."
+    },
+    {
+      "id": "distill-builder-course-02-100",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 100,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-135",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 135,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-175",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 175,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-02-310",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 310,
+      "rationale": "Safe collector would bank."
+    },
+    {
+      "id": "distill-builder-course-02-315",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 315,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-02-320",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 320,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-390",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 390,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-02-395",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 395,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-02-510",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 510,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-02-515",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 515,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-02-520",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 520,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-02-785",
+      "sourceEpisodeId": "builder-course-02",
+      "tick": 785,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-0",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 0,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-25",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 25,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-03-50",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 50,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-03-95",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 95,
+      "rationale": "Safe collector would bank."
+    },
+    {
+      "id": "distill-builder-course-03-100",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 100,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-185",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 185,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-03-345",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 345,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-420",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 420,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-03-450",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 450,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-03-475",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 475,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-640",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 640,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-03-645",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 645,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-03-650",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 650,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-695",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 695,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-03-700",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 700,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-03-705",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 705,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-755",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 755,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-03-780",
+      "sourceEpisodeId": "builder-course-03",
+      "tick": 780,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-0",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 0,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-25",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 25,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-30",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 30,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-50",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 50,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-235",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 235,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-310",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 310,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-315",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 315,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-460",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 460,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-465",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 465,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-470",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 470,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-510",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 510,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-515",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 515,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-520",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 520,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-670",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 670,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-695",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 695,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-705",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 705,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-04-early-flood-715",
+      "sourceEpisodeId": "builder-course-04-early-flood",
+      "tick": 715,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-0",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 0,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-25",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 25,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-30",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 30,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-115",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 115,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-150",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 150,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-190",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 190,
+      "rationale": "Safe collector would collect."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-335",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 335,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-340",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 340,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-345",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 345,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-390",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 390,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-395",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 395,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-400",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 400,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-565",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 565,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-builder-course-05-long-flood-570",
+      "sourceEpisodeId": "builder-course-05-long-flood",
+      "tick": 570,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-sandstone-practice-01-160",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 160,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01-180",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 180,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01-545",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 545,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01-670",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 670,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01-255",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 255,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01-325",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 325,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01-995",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 995,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01-100",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 100,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-sandstone-practice-01-105",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 105,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-sandstone-practice-01-110",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 110,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-0",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 0,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-145",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 145,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-225",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 225,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-260",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 260,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-300",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 300,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-660",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 660,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-710",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 710,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-775",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 775,
+      "rationale": "Weather oracle restrains drain at the station; routing/collecting beats 2 energy + 50 ticks (measured)."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-40",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 40,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-80",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 80,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-100",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 100,
+      "rationale": "Safe collector would wait."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-550",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 550,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-875",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 875,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-1025",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 1025,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:swapped-1080",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 1080,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-deep-01:student-465",
+      "sourceEpisodeId": "sandstone-practice-deep-01",
+      "tick": 465,
+      "rationale": "Safe collector would move along a non-floodable route when applicable."
+    },
+    {
+      "id": "distill-sandstone-practice-01:argmax-415",
+      "sourceEpisodeId": "sandstone-practice-01",
+      "tick": 415,
+      "rationale": "Measured consequence (physics): same-class road cross-vc-cc out-banks the safe teacher's pick at the 120- and 240-tick horizons on the real collider (+8.25)."
+    }
+  ],
+  "perScenario": [
+    {
+      "scenarioId": "builder-course-heldout-01",
+      "baseline": {
+        "scenarioId": "builder-course-heldout-01",
+        "split": "evaluation",
+        "banked": 6,
+        "winner": "rival",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "candidate": {
+        "scenarioId": "builder-course-heldout-01",
+        "split": "evaluation",
+        "banked": 6,
+        "winner": "rival",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "delta": 0
+    },
+    {
+      "scenarioId": "builder-course-heldout-02",
+      "baseline": {
+        "scenarioId": "builder-course-heldout-02",
+        "split": "evaluation",
+        "banked": 5,
+        "winner": "champion",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "candidate": {
+        "scenarioId": "builder-course-heldout-02",
+        "split": "evaluation",
+        "banked": 5,
+        "winner": "champion",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "delta": 0
+    },
+    {
+      "scenarioId": "builder-course-heldout-03",
+      "baseline": {
+        "scenarioId": "builder-course-heldout-03",
+        "split": "evaluation",
+        "banked": 3,
+        "winner": null,
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "candidate": {
+        "scenarioId": "builder-course-heldout-03",
+        "split": "evaluation",
+        "banked": 2,
+        "winner": "rival",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "delta": -1
+    },
+    {
+      "scenarioId": "builder-course-heldout-04",
+      "baseline": {
+        "scenarioId": "builder-course-heldout-04",
+        "split": "evaluation",
+        "banked": 5,
+        "winner": "champion",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "candidate": {
+        "scenarioId": "builder-course-heldout-04",
+        "split": "evaluation",
+        "banked": 5,
+        "winner": "champion",
+        "recoveries": 0,
+        "weatherDrains": 0
+      },
+      "delta": 0
+    }
+  ],
+  "aggregate": {
+    "baselineTotal": 19,
+    "candidateTotal": 18,
+    "totalDelta": -1,
+    "scenariosWonByTrained": 0,
+    "scenariosWonByBaseline": 1,
+    "draws": 3,
+    "candidateBeatsRival": 2,
+    "baselineBeatsRival": 2
+  },
+  "notes": [
+    "Baseline uses the rule-based safe collector; rival uses the rule-based greedy collector.",
+    "Training data is oracle-routed consequence supervision across the 6-board abstract practice syllabus plus ≤12 labels from the practice-split physical course (sandstone-practice-01; never compete/family/held-out).",
+    "No held-out scenario is used for training. The split is enforced by services/arenaScenarios.ts and GROUNDED_PRACTICE_IDS.",
+    "Numbers are reproducible: same base seed + same examples + same collider → same weightsHash → same evaluation output."
+  ]
+}
