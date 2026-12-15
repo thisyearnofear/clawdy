@@ -449,6 +449,11 @@ a.secondaryButton { text-decoration: none; }
   gap: 8px;
 }
 
+.secondaryButton[data-state='recording'] {
+  border-color: #b3402f;
+  color: #b3402f;
+}
+
 .promptInput {
   flex: 1;
   border: 1px solid var(--line);

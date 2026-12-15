@@ -1,7 +1,8 @@
 'use client'
 
 import type React from 'react'
-import { AlertTriangle, CheckCircle2, Download, Loader2, Sparkles, Upload, XCircle } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AlertTriangle, CheckCircle2, Download, Loader2, Mic, Sparkles, Square, Upload, XCircle } from 'lucide-react'
 import { COACHING_RULES, SPECIALIZATION_CHIPS } from '../../services/coachingEngine'
 import { BuildScreen } from './BuildScreen'
 import { TrainingControls } from './TrainingControls'
@@ -25,6 +26,10 @@ const STATUS_TONE_ICON = {
   error: XCircle,
   busy: Loader2,
 } as const
+
+/** Ordered by preference; MediaRecorder picks the first the browser supports. */
+const VOICE_MIME_CANDIDATES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+const VOICE_NOTE_MAX_SECONDS = 60
 
 export function CoachPanel({
   activeCheckpoint,
@@ -101,6 +106,91 @@ export function CoachPanel({
   onForgedLookChange?: (look: ForgedLook | null) => void
 }) {
   const busy = isTraining || phase === 'running'
+  const [voiceState, setVoiceState] = useState<'idle' | 'recording' | 'transcribing'>('idle')
+  const [voiceAvailable, setVoiceAvailable] = useState(false)
+  const [voiceError, setVoiceError] = useState<string | null>(null)
+  const recorderRef = useRef<MediaRecorder | null>(null)
+  const chunksRef = useRef<Blob[]>([])
+  const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    const supported = typeof navigator !== 'undefined'
+      && !!navigator.mediaDevices?.getUserMedia
+      && typeof MediaRecorder !== 'undefined'
+    if (!supported) return
+    fetch('/api/coach-transcribe', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (!cancelled && d?.configured === true) setVoiceAvailable(true) })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      if (recorderRef.current && recorderRef.current.state !== 'inactive') recorderRef.current.stop()
+      if (stopTimerRef.current) clearTimeout(stopTimerRef.current)
+    }
+  }, [])
+
+  async function uploadVoiceNote(blob: Blob) {
+    try {
+      const res = await fetch('/api/coach-transcribe', {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type || 'application/octet-stream' },
+        body: blob,
+      })
+      const data = (await res.json().catch(() => null)) as { text?: string; error?: string } | null
+      if (res.ok && typeof data?.text === 'string' && data.text.trim()) {
+        const note = data.text.trim()
+        onPromptTextChange(promptText.trim() ? `${promptText.trim()} ${note}` : note)
+        setVoiceError(null)
+      } else {
+        setVoiceError(
+          data?.error === 'no-speech-detected'
+            ? 'Didn’t catch that — try again or type your note.'
+            : 'Voice transcription is unavailable — type your note instead.',
+        )
+      }
+    } catch {
+      setVoiceError('Voice transcription is unavailable — type your note instead.')
+    } finally {
+      setVoiceState('idle')
+      recorderRef.current = null
+    }
+  }
+
+  async function toggleVoiceNote() {
+    if (voiceState === 'recording') {
+      recorderRef.current?.stop()
+      return
+    }
+    if (voiceState !== 'idle' || !navigator.mediaDevices?.getUserMedia) return
+    setVoiceError(null)
+    let stream: MediaStream
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    } catch {
+      setVoiceError('Microphone unavailable — allow mic access or type your note.')
+      return
+    }
+    const mimeType = VOICE_MIME_CANDIDATES.find(t => MediaRecorder.isTypeSupported(t)) ?? ''
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined)
+    chunksRef.current = []
+    recorder.ondataavailable = e => { if (e.data.size > 0) chunksRef.current.push(e.data) }
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop())
+      const type = recorder.mimeType || mimeType || 'audio/webm'
+      const blob = new Blob(chunksRef.current, { type })
+      chunksRef.current = []
+      setVoiceState('transcribing')
+      void uploadVoiceNote(blob)
+    }
+    recorderRef.current = recorder
+    recorder.start()
+    setVoiceState('recording')
+    stopTimerRef.current = setTimeout(() => {
+      if (recorder.state !== 'inactive') recorder.stop()
+    }, VOICE_NOTE_MAX_SECONDS * 1000)
+  }
+
   const teachableChips = SPECIALIZATION_CHIPS.filter(chip => chip.id !== 'bank-cargo' && chip.id !== 'grab-cores')
   const teachableRules = COACHING_RULES.filter(rule => rule.id !== 'bank-at-capacity' && rule.id !== 'quick-collect')
   const view = coachPanelView({
@@ -321,10 +411,25 @@ export function CoachPanel({
               disabled={busy || coachingLocked}
               onChange={e => onPromptTextChange(e.target.value)}
             />
+            {voiceAvailable && (
+              <button
+                type="button"
+                className={styles.secondaryButton}
+                onClick={() => void toggleVoiceNote()}
+                disabled={busy || coachingLocked || voiceState === 'transcribing'}
+                aria-label={voiceState === 'recording' ? 'Stop voice note' : 'Record a voice note'}
+                title={voiceState === 'recording' ? 'Stop recording' : 'Speak your coaching note — it lands in the note field for review'}
+                data-state={voiceState}
+              >
+                {voiceState === 'recording' ? <Square size={13} /> : voiceState === 'transcribing' ? <Loader2 size={13} className={styles.statusIconSpin} /> : <Mic size={13} />}
+                {voiceState === 'recording' ? 'Stop' : voiceState === 'transcribing' ? 'Hearing…' : 'Voice'}
+              </button>
+            )}
             <button className={styles.secondaryButton} type="submit" disabled={!promptText.trim() || busy || coachingLocked}>
               Propose
             </button>
           </form>
+          {voiceError && <p className={styles.correctionNote} role="alert">{voiceError}</p>}
         </div>
       </details>
 
