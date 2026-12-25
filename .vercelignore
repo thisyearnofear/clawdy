@@ -1,0 +1,10 @@
+# Upload exclusions — Git integration rebuilds from tracked files, but CLI
+# deploys upload from this working tree. Keep local bulk out of the upload.
+# Do NOT ignore starter/ (services/starterCheckpoint.ts imports it by design)
+# or convex/ (deployment surface).
+/docs/
+/vast-out-cloud/
+/research/
+/runs/
+/videos/
+sonilo-bank/

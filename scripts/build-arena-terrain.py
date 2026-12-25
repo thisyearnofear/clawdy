@@ -8,7 +8,7 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "public", "terrain")
 GLB_PATH = os.path.join(OUT_DIR, "sandstone-basin.glb")
-BLEND_PATH = os.path.join(OUT_DIR, "sandstone-basin.blend")
+BLEND_PATH = os.path.join(REPO_ROOT, "scripts", "assets", "sandstone-basin.blend")
 VISUAL_GLB_PATH = os.path.join(OUT_DIR, "sandstone-basin-visual.glb")
 # World units per texture repeat for the render-only mesh's UVs.
 UV_TILE = 4.0
